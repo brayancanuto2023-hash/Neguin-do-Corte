@@ -5,18 +5,18 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>NEGUIN DO CORTE | Qualidade no corte, sempre!!</title>
 
-  <!-- Google Fonts: Oswald (estilo urbano/impacto) & Inter (leitura limpa) -->
+  <!-- Google Fonts: Oswald (Street/Impacto) & Inter (Leitura) -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Oswald:wght@600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Oswald:wght@600;700&display=swap" rel="stylesheet" />
 
   <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
 
-  <!-- Font Awesome Icons -->
+  <!-- Font Awesome -->
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
 
-  <!-- Three.js para cenário 3D interativo -->
+  <!-- Three.js para Cenário 3D -->
   <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 
   <script>
@@ -28,16 +28,16 @@
             sans: ['Inter', 'sans-serif'],
           },
           colors: {
-            asphalt: '#06070a',
-            surface: '#0d111a',
-            electric: '#0055ff',
+            obsidian: '#05070c',
+            carddark: '#0b0f19',
+            electric: '#0066ff',
             neonblue: '#00a2ff',
             barberred: '#e6192e',
-            chrome: '#d4d8e2',
+            silver: '#d4d8e2',
           },
           boxShadow: {
             neon: '0 0 25px rgba(0, 162, 255, 0.45)',
-            neonStrong: '0 0 40px rgba(0, 85, 255, 0.75)',
+            neonStrong: '0 0 42px rgba(0, 102, 255, 0.75)',
             redGlow: '0 0 25px rgba(230, 25, 46, 0.45)',
           }
         }
@@ -46,9 +46,8 @@
   </script>
 
   <style>
-    /* Estilo base e scrollbar personalizada */
     body {
-      background-color: #06070a;
+      background-color: #05070c;
       color: #f8fafc;
       font-family: 'Inter', sans-serif;
       overflow-x: hidden;
@@ -56,44 +55,45 @@
 
     ::-webkit-scrollbar {
       width: 8px;
+      height: 8px;
     }
     ::-webkit-scrollbar-track {
-      background: #06070a;
+      background: #05070c;
     }
     ::-webkit-scrollbar-thumb {
-      background: linear-gradient(180deg, #0055ff, #00a2ff);
+      background: linear-gradient(180deg, #0066ff, #00a2ff);
       border-radius: 9999px;
     }
 
-    /* Efeito metálico cromado no texto */
+    /* Tipografia metálica cromada */
     .chrome-text {
-      background: linear-gradient(180deg, #ffffff 0%, #d4d8e2 48%, #7a8599 52%, #e2e8f0 100%);
+      background: linear-gradient(180deg, #ffffff 0%, #e2e8f0 46%, #7d899e 51%, #f1f5f9 100%);
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
-      filter: drop-shadow(0 4px 12px rgba(0, 162, 255, 0.35));
+      filter: drop-shadow(0 4px 14px rgba(0, 162, 255, 0.35));
     }
 
-    /* Efeito 3D Tilt nos cards */
+    /* Efeito Tilt 3D nos Cards */
     .tilt-card {
       transform-style: preserve-3d;
-      transition: transform 0.18s ease-out, box-shadow 0.3s ease;
+      transition: transform 0.16s ease-out, box-shadow 0.3s ease, border-color 0.3s ease;
       will-change: transform;
     }
     .tilt-card-inner {
-      transform: translateZ(24px);
+      transform: translateZ(20px);
     }
 
-    /* Gradiente de fundo urbano com brilho azul elétrico */
-    .urban-grid-bg {
+    /* Fundo Street com grade sutil e brilho azul */
+    .street-bg {
       background-image:
-        radial-gradient(circle at 20% 20%, rgba(0, 85, 255, 0.18), transparent 45%),
-        radial-gradient(circle at 80% 70%, rgba(0, 162, 255, 0.14), transparent 45%),
-        linear-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
-      background-size: 100% 100%, 100% 100%, 36px 36px, 36px 36px;
+        radial-gradient(circle at 18% 18%, rgba(0, 102, 255, 0.22), transparent 44%),
+        radial-gradient(circle at 82% 72%, rgba(0, 162, 255, 0.16), transparent 44%),
+        linear-gradient(rgba(255, 255, 255, 0.025) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.025) 1px, transparent 1px);
+      background-size: 100% 100%, 100% 100%, 38px 38px, 38px 38px;
     }
 
-    /* Borda estilo Barber Pole animada */
+    /* Faixa Barber Pole animada */
     .barber-stripe {
       background: repeating-linear-gradient(
         -45deg,
@@ -101,161 +101,164 @@
         #e6192e 12px,
         #ffffff 12px,
         #ffffff 24px,
-        #0055ff 24px,
-        #0055ff 36px,
+        #0066ff 24px,
+        #0066ff 36px,
         #ffffff 36px,
         #ffffff 48px
       );
       background-size: 200% 200%;
-      animation: barberMove 6s linear infinite;
+      animation: barberSlide 5s linear infinite;
     }
-    @keyframes barberMove {
+    @keyframes barberSlide {
       0% { background-position: 0% 0%; }
       100% { background-position: 100% 100%; }
     }
 
-    /* Animação suave de flutuação */
-    @keyframes floatSlow {
+    @keyframes floatY {
       0%, 100% { transform: translateY(0px); }
       50% { transform: translateY(-10px); }
     }
     .animate-float {
-      animation: floatSlow 4.5s ease-in-out infinite;
+      animation: floatY 4.5s ease-in-out infinite;
     }
 
-    /* Canvas 3D do Hero */
     #hero-canvas-container canvas {
       display: block;
       width: 100% !important;
       height: 100% !important;
     }
   </style>
+
+  <!-- BANCO DE IMAGENS EMBUTIDAS (Atualizado automaticamente ao exportar o HTML definitivo) -->
+  <script id="embedded-images-script">
+    window.BARBER_IMAGES = {
+      logo: "",
+      tabela: "",
+      reflexo: "",
+      corte: "",
+      nevou1: "",
+      nevou2: ""
+    };
+  </script>
 </head>
 <body class="antialiased selection:bg-electric selection:text-white">
 
-  <!-- Faixa Superior Barber Pole -->
+  <!-- Barra Superior Barber Pole -->
   <div class="h-1.5 w-full barber-stripe fixed top-0 left-0 z-50"></div>
 
   <!-- NAVBAR FIXA -->
-  <header class="fixed top-1.5 left-0 right-0 z-40 bg-asphalt/85 backdrop-blur-xl border-b border-white/10">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
-      <!-- Logo & Nome -->
-      <a href="#inicio" class="flex items-center gap-3 group">
-        <div class="relative w-12 h-12 rounded-2xl overflow-hidden border-2 border-neonblue/70 shadow-neon group-hover:scale-105 transition-transform bg-black">
-          <img
-            src="GEM_PHOTO_3DCE18B9-4ABB-4194-B943-1873A5F3DA65_L0_001_recent_photo_4636AD59-AEAB-488D-A213-F2179969CEE9.jpg"
-            alt="Logo NEGUIN DO CORTE"
-            onerror="this.src='https://placehold.co/200x200/06070a/00a2ff?text=NEGUIN+DO+CORTE'"
-            class="w-full h-full object-cover"
-          />
+  <header class="fixed top-1.5 left-0 right-0 z-40 bg-obsidian/90 backdrop-blur-xl border-b border-white/10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between gap-3">
+      <!-- Marca & Mini Logo -->
+      <a href="#inicio" class="flex items-center gap-3 group shrink-0">
+        <div id="nav-logo-box" class="relative w-12 h-12 rounded-2xl overflow-hidden border-2 border-neonblue/80 shadow-neon group-hover:scale-105 transition-transform bg-black flex items-center justify-center">
+          <!-- Preenchido via JS (Foto embutida ou SVG oficial) -->
         </div>
         <div>
           <span class="font-display text-xl sm:text-2xl font-bold tracking-wider chrome-text block leading-none">
             NEGUIN DO CORTE
           </span>
-          <span class="text-[11px] uppercase tracking-widest text-neonblue font-semibold">
+          <span class="text-[10px] sm:text-[11px] uppercase tracking-widest text-neonblue font-bold">
             Qualidade no corte, sempre!!
           </span>
         </div>
       </a>
 
-      <!-- Links Desktop -->
-      <nav class="hidden lg:flex items-center gap-7 text-sm font-semibold text-slate-300">
+      <!-- Navegação Desktop -->
+      <nav class="hidden xl:flex items-center gap-6 text-sm font-semibold text-slate-300">
         <a href="#inicio" class="hover:text-neonblue transition-colors">Início 3D</a>
         <a href="#galeria" class="hover:text-neonblue transition-colors">Cortes & Estilos</a>
         <a href="#tabela" class="hover:text-neonblue transition-colors">Tabela & Preços</a>
         <a href="#agendamento" class="hover:text-neonblue transition-colors">Agendar Horário</a>
         <button
-          onclick="openAdminModal()"
-          class="flex items-center gap-2 px-3.5 py-2 rounded-xl bg-surface border border-neonblue/40 text-neonblue hover:bg-electric hover:text-white transition-all shadow-neon"
+          type="button"
+          onclick="openAdminModal('fotos')"
+          class="flex items-center gap-2 px-3.5 py-2 rounded-xl bg-carddark border border-neonblue/50 text-neonblue hover:bg-electric hover:text-white transition-all shadow-neon"
         >
-          <i class="fa-solid fa-chart-line"></i>
-          <span>Painel Financeiro</span>
+          <i class="fa-solid fa-sliders"></i>
+          <span>Painel Financeiro & Fotos</span>
         </button>
       </nav>
 
-      <!-- Botões Rápidos Direita -->
-      <div class="flex items-center gap-2.5">
+      <!-- Botões Sociais & Ação -->
+      <div class="flex items-center gap-2 sm:gap-2.5">
         <a
           href="https://www.instagram.com/_neguinh.du.corte?knvt=MjFsYW9vYjBqN2dq"
           target="_blank"
           rel="noopener noreferrer"
-          aria-label="Instagram oficial NEGUIN DO CORTE"
-          class="p-2.5 sm:px-3.5 sm:py-2.5 rounded-xl bg-gradient-to-tr from-pink-600 via-purple-600 to-amber-500 text-white font-semibold text-sm flex items-center gap-2 hover:opacity-90 transition shadow-lg"
+          aria-label="Instagram @_neguinh.du.corte"
+          class="p-2.5 sm:px-3.5 sm:py-2.5 rounded-xl bg-gradient-to-tr from-pink-600 via-purple-600 to-amber-500 text-white font-bold text-xs sm:text-sm flex items-center gap-2 hover:opacity-90 transition shadow-lg"
         >
-          <i class="fa-brands fa-instagram text-lg"></i>
-          <span class="hidden sm:inline">@_neguinh.du.corte</span>
+          <i class="fa-brands fa-instagram text-base sm:text-lg"></i>
+          <span class="hidden md:inline">@_neguinh.du.corte</span>
         </a>
 
         <a
-          href="https://wa.me/5522997129948?text=Salve%20Neguin%20do%20Corte!%20Vim%20pelo%20site%20e%20quero%20marcar%20um%20hor%C3%A1rio."
+          href="https://api.whatsapp.com/send?phone=5522997129948&text=Salve%20Neguin%20do%20Corte!%20Vim%20pelo%20site%20e%20quero%20agendar%20um%20hor%C3%A1rio."
           target="_blank"
           rel="noopener noreferrer"
-          class="p-2.5 sm:px-4 sm:py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-sm flex items-center gap-2 transition shadow-lg"
+          class="p-2.5 sm:px-4 sm:py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-xs sm:text-sm flex items-center gap-2 transition shadow-lg"
         >
-          <i class="fa-brands fa-whatsapp text-lg"></i>
-          <span class="hidden md:inline">WhatsApp</span>
+          <i class="fa-brands fa-whatsapp text-base sm:text-lg"></i>
+          <span class="hidden sm:inline">(22) 99712-9948</span>
         </a>
 
-        <!-- Menu Mobile Button -->
         <button
-          id="mobile-menu-btn"
+          type="button"
           onclick="toggleMobileMenu()"
-          class="lg:hidden p-2.5 rounded-xl bg-surface border border-white/15 text-white hover:border-neonblue"
-          aria-label="Abrir Menu"
+          aria-label="Menu"
+          class="xl:hidden p-2.5 rounded-xl bg-carddark border border-white/15 text-white hover:border-neonblue"
         >
           <i class="fa-solid fa-bars text-lg"></i>
         </button>
       </div>
     </div>
 
-    <!-- Menu Mobile Dropdown -->
-    <div id="mobile-menu" class="hidden lg:hidden bg-surface/95 backdrop-blur-xl border-b border-white/10 px-4 pt-3 pb-5 space-y-2.5">
+    <!-- Menu Mobile -->
+    <div id="mobile-menu" class="hidden xl:hidden bg-carddark/95 backdrop-blur-xl border-b border-white/10 px-4 pt-3 pb-5 space-y-2">
       <a href="#inicio" onclick="toggleMobileMenu()" class="block py-2.5 px-3 rounded-xl hover:bg-white/5 font-semibold">Início 3D</a>
       <a href="#galeria" onclick="toggleMobileMenu()" class="block py-2.5 px-3 rounded-xl hover:bg-white/5 font-semibold">Cortes & Estilos</a>
       <a href="#tabela" onclick="toggleMobileMenu()" class="block py-2.5 px-3 rounded-xl hover:bg-white/5 font-semibold">Tabela & Preços</a>
       <a href="#agendamento" onclick="toggleMobileMenu()" class="block py-2.5 px-3 rounded-xl hover:bg-white/5 font-semibold">Agendar Horário</a>
       <button
-        onclick="toggleMobileMenu(); openAdminModal();"
+        type="button"
+        onclick="toggleMobileMenu(); openAdminModal('fotos');"
         class="w-full text-left py-3 px-3.5 rounded-xl bg-electric/20 border border-neonblue/50 text-neonblue font-bold flex items-center gap-2"
       >
-        <i class="fa-solid fa-chart-line"></i>
-        <span>Painel Financeiro do Barbeiro</span>
+        <i class="fa-solid fa-camera-retro"></i>
+        <span>Adicionar Fotos / Painel Financeiro</span>
       </button>
     </div>
   </header>
 
-  <!-- HERO SECTION COM CENÁRIO 3D THREE.JS INTERATIVO -->
-  <section id="inicio" class="relative min-h-screen pt-28 pb-16 flex items-center overflow-hidden urban-grid-bg">
-    <!-- Canvas 3D WebGL em Background Interativo -->
-    <div id="hero-canvas-container" class="absolute inset-0 z-0 opacity-90"></div>
-
-    <!-- Vinheta escura nas bordas para contraste de leitura -->
-    <div class="absolute inset-0 bg-gradient-to-b from-asphalt/70 via-asphalt/40 to-asphalt z-0 pointer-events-none"></div>
+  <!-- SEÇÃO 1: HERO 3D INTERATIVO -->
+  <section id="inicio" class="relative min-h-screen pt-28 pb-16 flex items-center overflow-hidden street-bg">
+    <!-- Canvas 3D Three.js -->
+    <div id="hero-canvas-container" class="absolute inset-0 z-0"></div>
+    <div class="absolute inset-0 bg-gradient-to-b from-obsidian/70 via-obsidian/45 to-obsidian z-0 pointer-events-none"></div>
 
     <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full">
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
-        <!-- Coluna Esquerda: Headline, Slogan e CTAs -->
+        <!-- Texto & CTAs -->
         <div class="lg:col-span-7 text-center lg:text-left space-y-6">
-          <div class="inline-flex items-center gap-2.5 px-4 py-2 rounded-full bg-electric/20 border border-neonblue/40 text-neonblue text-xs sm:text-sm font-bold uppercase tracking-wider shadow-neon">
+          <div class="inline-flex items-center gap-2.5 px-4 py-2 rounded-full bg-electric/20 border border-neonblue/50 text-neonblue text-xs sm:text-sm font-bold uppercase tracking-wider shadow-neon">
             <span class="w-2.5 h-2.5 rounded-full bg-neonblue animate-ping"></span>
-            <span>Experiência 3D • Estilo Urbano & Navalhado</span>
+            <span>Experiência 3D • Estilo Street & Navalhado</span>
           </div>
 
           <h1 class="font-display text-5xl sm:text-6xl lg:text-7xl font-bold uppercase tracking-tight leading-[0.95]">
             <span class="chrome-text block">NEGUIN</span>
-            <span class="text-white block mt-1">DO <span class="text-neonblue drop-shadow-[0_0_20px_rgba(0,162,255,0.8)]">CORTE</span></span>
+            <span class="text-white block mt-1">DO <span class="text-neonblue drop-shadow-[0_0_24px_rgba(0,162,255,0.85)]">CORTE</span></span>
           </h1>
 
-          <p class="text-xl sm:text-2xl font-display italic text-chrome tracking-wide">
+          <p class="text-xl sm:text-2xl font-display italic text-silver tracking-wide">
             “Qualidade no corte, <span class="text-neonblue font-bold underline decoration-barberred decoration-2 underline-offset-4">sempre!!</span>”
           </p>
 
           <p class="text-slate-300 text-base sm:text-lg max-w-xl mx-auto lg:mx-0 leading-relaxed">
-            Do degradê na régua ao <strong class="text-white">Nevou</strong> e <strong class="text-white">Reflexo</strong> alinhado. Escolha seu estilo no nosso catálogo 3D, agende seu horário em segundos ou chame direto no WhatsApp.
+            Do degradê na régua ao <strong class="text-white">Nevou</strong> e <strong class="text-white">Reflexo</strong> alinhado. Escolha seu estilo nos quadros abaixo, digite o horário desejado e confirme direto no WhatsApp.
           </p>
 
-          <!-- Botões Principais -->
           <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4 pt-2">
             <a
               href="#agendamento"
@@ -269,338 +272,146 @@
               href="https://www.instagram.com/_neguinh.du.corte?knvt=MjFsYW9vYjBqN2dq"
               target="_blank"
               rel="noopener noreferrer"
-              class="w-full sm:w-auto px-6 py-4 rounded-2xl bg-surface/90 hover:bg-white/10 border border-white/20 hover:border-neonblue text-white font-bold text-base flex items-center justify-center gap-3 transition-all backdrop-blur-md"
+              class="w-full sm:w-auto px-6 py-4 rounded-2xl bg-carddark/90 hover:bg-white/10 border border-white/20 hover:border-neonblue text-white font-bold text-base flex items-center justify-center gap-3 transition-all backdrop-blur-md"
             >
               <i class="fa-brands fa-instagram text-xl text-pink-500"></i>
-              <span>Seguir no Instagram</span>
+              <span>@_neguinh.du.corte</span>
             </a>
           </div>
 
-          <!-- Status / Contato Direto -->
-          <div class="pt-4 flex flex-wrap items-center justify-center lg:justify-start gap-6 text-sm text-slate-300">
-            <a href="https://wa.me/5522997129948" target="_blank" rel="noopener noreferrer" class="flex items-center gap-2 hover:text-emerald-400 transition">
+          <div class="pt-3 flex flex-wrap items-center justify-center lg:justify-start gap-6 text-sm text-slate-300">
+            <a href="https://api.whatsapp.com/send?phone=5522997129948" target="_blank" rel="noopener noreferrer" class="flex items-center gap-2 hover:text-emerald-400 transition">
               <span class="w-8 h-8 rounded-xl bg-emerald-500/20 border border-emerald-500/40 flex items-center justify-center text-emerald-400">
                 <i class="fa-brands fa-whatsapp"></i>
               </span>
-              <span class="font-semibold">(22) 99712-9948</span>
+              <span class="font-bold">(22) 99712-9948</span>
             </a>
 
             <div class="flex items-center gap-2">
               <span class="w-8 h-8 rounded-xl bg-electric/20 border border-neonblue/40 flex items-center justify-center text-neonblue">
                 <i class="fa-solid fa-cube"></i>
               </span>
-              <span>Arraste o fundo 3D para girar</span>
+              <span>Arraste o cenário 3D para girar</span>
             </div>
           </div>
         </div>
 
-        <!-- Coluna Direita: Logo Principal em Card 3D Flutuante -->
-        <div class="lg:col-span-5 flex justify-center">
+        <!-- Card Principal 3D da Logo -->
+        <div class="lg:col-span-5 flex flex-col items-center">
           <div
-            class="tilt-card relative w-full max-w-md rounded-3xl p-2 bg-gradient-to-br from-neonblue via-white/20 to-barberred shadow-neonStrong animate-float cursor-pointer"
-            onclick="openLightbox('GEM_PHOTO_3DCE18B9-4ABB-4194-B943-1873A5F3DA65_L0_001_recent_photo_4636AD59-AEAB-488D-A213-F2179969CEE9.jpg', 'NEGUIN DO CORTE — Identidade Oficial', 'Qualidade no corte, sempre!!')"
+            class="tilt-card relative w-full max-w-md rounded-3xl p-2 bg-gradient-to-br from-neonblue via-white/25 to-barberred shadow-neonStrong animate-float cursor-pointer"
+            onclick="openLightboxByKey('logo', 'NEGUIN DO CORTE — Identidade Oficial', 'Qualidade no corte, sempre!!')"
           >
-            <div class="relative rounded-2xl overflow-hidden bg-black aspect-square">
-              <img
-                src="GEM_PHOTO_3DCE18B9-4ABB-4194-B943-1873A5F3DA65_L0_001_recent_photo_4636AD59-AEAB-488D-A213-F2179969CEE9.jpg"
-                alt="NEGUIN DO CORTE - Logo Principal"
-                onerror="this.src='https://placehold.co/600x600/06070a/00a2ff?text=NEGUIN+DO+CORTE'"
-                class="w-full h-full object-cover"
-              />
-              <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent flex items-end justify-between p-5">
-                <div>
-                  <span class="px-3 py-1 rounded-lg bg-electric text-white text-xs font-bold uppercase tracking-wider">
-                    Oficial
-                  </span>
-                  <p class="font-display text-xl text-white mt-1">NEGUIN DO CORTE</p>
-                </div>
-                <span class="w-10 h-10 rounded-xl bg-white/15 backdrop-blur-md flex items-center justify-center text-white border border-white/20">
-                  <i class="fa-solid fa-expand"></i>
-                </span>
-              </div>
+            <div id="hero-logo-container" class="relative rounded-2xl overflow-hidden bg-black aspect-square flex items-center justify-center">
+              <!-- Preenchido dinamicamente via JS com imagem embutida ou arte SVG oficial -->
             </div>
           </div>
+          <button
+            type="button"
+            onclick="openAdminModal('fotos')"
+            class="mt-4 text-xs text-slate-400 hover:text-neonblue flex items-center gap-1.5 transition"
+          >
+            <i class="fa-solid fa-camera"></i>
+            <span>Trocar / Embutir fotos reais nos quadros</span>
+          </button>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- SEÇÃO 2: GALERIA 3D DE CORTES REAIS -->
-  <section id="galeria" class="py-20 relative border-t border-white/10 bg-surface/60">
+  <!-- SEÇÃO 2: OS 4 QUADROS DE CORTES & ESTILOS -->
+  <section id="galeria" class="py-20 relative border-t border-white/10 bg-carddark/70">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <!-- Cabeçalho da Seção -->
       <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
         <div>
           <span class="text-neonblue font-bold uppercase tracking-widest text-xs sm:text-sm">Portfólio Real • Vitrine 3D</span>
           <h2 class="font-display text-4xl sm:text-5xl font-bold uppercase chrome-text mt-1">
-            Trabalhos & Estilos
+            Cortes & Estilos
           </h2>
           <p class="text-slate-400 mt-2 max-w-xl">
-            Passe o mouse ou toque nos cards para sentir o efeito 3D, clique para ampliar em tela cheia ou selecione o corte direto para agendar.
+            Passe o mouse ou toque nos quadros para ver o efeito 3D, clique para ampliar em tela cheia ou selecione o estilo direto para agendar.
           </p>
         </div>
 
-        <!-- Filtros Interativos -->
+        <!-- Filtros -->
         <div class="flex flex-wrap gap-2" id="gallery-filters">
-          <button onclick="filterGallery('todos', this)" class="filter-btn active px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold uppercase tracking-wider bg-electric text-white shadow-neon transition">
+          <button type="button" onclick="filterGallery('todos', this)" class="filter-btn active px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold uppercase tracking-wider bg-electric text-white shadow-neon transition">
             Todos (4)
           </button>
-          <button onclick="filterGallery('nevou', this)" class="filter-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold uppercase tracking-wider bg-asphalt border border-white/15 text-slate-300 hover:border-neonblue transition">
+          <button type="button" onclick="filterGallery('nevou', this)" class="filter-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold uppercase tracking-wider bg-obsidian border border-white/15 text-slate-300 hover:border-neonblue transition">
             Nevou
           </button>
-          <button onclick="filterGallery('reflexo', this)" class="filter-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold uppercase tracking-wider bg-asphalt border border-white/15 text-slate-300 hover:border-neonblue transition">
+          <button type="button" onclick="filterGallery('reflexo', this)" class="filter-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold uppercase tracking-wider bg-obsidian border border-white/15 text-slate-300 hover:border-neonblue transition">
             Reflexo
           </button>
-          <button onclick="filterGallery('corte', this)" class="filter-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold uppercase tracking-wider bg-asphalt border border-white/15 text-slate-300 hover:border-neonblue transition">
+          <button type="button" onclick="filterGallery('corte', this)" class="filter-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold uppercase tracking-wider bg-obsidian border border-white/15 text-slate-300 hover:border-neonblue transition">
             Corte
           </button>
         </div>
       </div>
 
-      <!-- Grid de Cards 3D com TODAS as fotos enviadas -->
+      <!-- Grid dos 4 Quadros -->
       <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-7" id="gallery-grid">
-        <!-- Card 1: Reflexo -->
-        <div data-category="reflexo" class="gallery-item tilt-card group rounded-3xl bg-asphalt border border-white/15 hover:border-neonblue overflow-hidden shadow-xl flex flex-col justify-between">
-          <div>
-            <div class="relative aspect-[3/4] overflow-hidden bg-black cursor-pointer"
-                 onclick="openLightbox('GEM_PHOTO_C771660D-7ECB-41CC-8D2D-72D56DC3A1D2_L0_001_recent_photo_ACB6578F-80EB-43C4-9645-368D33801084.jpg', 'Reflexo — R$ 85,00', 'Descoloração com padrão texturizado contrastante e acabamento limpo nas laterais e nuca.')">
-              <img
-                src="GEM_PHOTO_C771660D-7ECB-41CC-8D2D-72D56DC3A1D2_L0_001_recent_photo_ACB6578F-80EB-43C4-9645-368D33801084.jpg"
-                alt="Reflexo - NEGUIN DO CORTE"
-                onerror="this.src='https://placehold.co/500x650/0d111a/00a2ff?text=Reflexo+R$+85'"
-                class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
-              />
-              <div class="absolute top-3 left-3 px-3 py-1 rounded-xl bg-electric/90 backdrop-blur-md text-white font-display font-bold text-sm shadow-neon">
-                R$ 85,00
-              </div>
-              <button
-                type="button"
-                aria-label="Ampliar foto Reflexo"
-                class="absolute top-3 right-3 w-9 h-9 rounded-xl bg-black/60 backdrop-blur-md text-white flex items-center justify-center border border-white/20 hover:bg-neonblue transition"
-              >
-                <i class="fa-solid fa-magnifying-glass-plus text-sm"></i>
-              </button>
-            </div>
-            <div class="p-5 tilt-card-inner">
-              <div class="flex items-center justify-between">
-                <h3 class="font-display text-2xl font-bold uppercase text-white">Reflexo</h3>
-                <span class="text-xs font-bold px-2.5 py-1 rounded-lg bg-neonblue/15 text-neonblue border border-neonblue/30">Destaque</span>
-              </div>
-              <p class="text-slate-400 text-sm mt-2 leading-relaxed">
-                Luzes/reflexo alinhado com contraste marcante e degradê limpo nas laterais e nuca.
-              </p>
-            </div>
-          </div>
-          <div class="px-5 pb-5">
-            <button
-              onclick="selectServiceAndScroll('Reflexo')"
-              class="w-full py-3 rounded-xl bg-gradient-to-r from-electric to-neonblue hover:opacity-95 text-white font-bold text-sm uppercase tracking-wider shadow-neon transition flex items-center justify-center gap-2"
-            >
-              <i class="fa-solid fa-scissors"></i>
-              <span>Agendar Reflexo</span>
-            </button>
-          </div>
-        </div>
-
-        <!-- Card 2: Corte -->
-        <div data-category="corte" class="gallery-item tilt-card group rounded-3xl bg-asphalt border border-white/15 hover:border-neonblue overflow-hidden shadow-xl flex flex-col justify-between">
-          <div>
-            <div class="relative aspect-[3/4] overflow-hidden bg-black cursor-pointer"
-                 onclick="openLightbox('GEM_PHOTO_C2C50DED-B8E4-4BD9-A982-9374579F63BE_L0_001_recent_photo_50B15541-5291-40F0-BA7F-814041C259CD.jpg', 'Corte — R$ 25,00', 'Corte curto alinhado com degradê suave e pezinho bem definido.')">
-              <img
-                src="GEM_PHOTO_C2C50DED-B8E4-4BD9-A982-9374579F63BE_L0_001_recent_photo_50B15541-5291-40F0-BA7F-814041C259CD.jpg"
-                alt="Corte - NEGUIN DO CORTE"
-                onerror="this.src='https://placehold.co/500x650/0d111a/00a2ff?text=Corte+R$+25'"
-                class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
-              />
-              <div class="absolute top-3 left-3 px-3 py-1 rounded-xl bg-electric/90 backdrop-blur-md text-white font-display font-bold text-sm shadow-neon">
-                R$ 25,00
-              </div>
-              <button
-                type="button"
-                aria-label="Ampliar foto Corte"
-                class="absolute top-3 right-3 w-9 h-9 rounded-xl bg-black/60 backdrop-blur-md text-white flex items-center justify-center border border-white/20 hover:bg-neonblue transition"
-              >
-                <i class="fa-solid fa-magnifying-glass-plus text-sm"></i>
-              </button>
-            </div>
-            <div class="p-5 tilt-card-inner">
-              <div class="flex items-center justify-between">
-                <h3 class="font-display text-2xl font-bold uppercase text-white">Corte</h3>
-                <span class="text-xs font-bold px-2.5 py-1 rounded-lg bg-white/10 text-chrome border border-white/20">Clássico</span>
-              </div>
-              <p class="text-slate-400 text-sm mt-2 leading-relaxed">
-                Disfarce limpo nas laterais e nuca, topo texturizado e contorno na régua.
-              </p>
-            </div>
-          </div>
-          <div class="px-5 pb-5">
-            <button
-              onclick="selectServiceAndScroll('Corte')"
-              class="w-full py-3 rounded-xl bg-gradient-to-r from-electric to-neonblue hover:opacity-95 text-white font-bold text-sm uppercase tracking-wider shadow-neon transition flex items-center justify-center gap-2"
-            >
-              <i class="fa-solid fa-scissors"></i>
-              <span>Agendar Corte</span>
-            </button>
-          </div>
-        </div>
-
-        <!-- Card 3: Nevou (Foto 1) -->
-        <div data-category="nevou" class="gallery-item tilt-card group rounded-3xl bg-asphalt border border-white/15 hover:border-neonblue overflow-hidden shadow-xl flex flex-col justify-between">
-          <div>
-            <div class="relative aspect-[3/4] overflow-hidden bg-black cursor-pointer"
-                 onclick="openLightbox('GEM_PHOTO_53C7A8F9-092E-4B65-893D-A4D5184A0D40_L0_001_recent_photo_46DE39E9-DF9C-481B-B34E-0C19BE04CC94.jpg', 'Nevou — R$ 90,00', 'Platinado global branco neve uniforme com acabamento impecável.')">
-              <img
-                src="GEM_PHOTO_53C7A8F9-092E-4B65-893D-A4D5184A0D40_L0_001_recent_photo_46DE39E9-DF9C-481B-B34E-0C19BE04CC94.jpg"
-                alt="Nevou Perfil - NEGUIN DO CORTE"
-                onerror="this.src='https://placehold.co/500x650/0d111a/00a2ff?text=Nevou+R$+90'"
-                class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
-              />
-              <div class="absolute top-3 left-3 px-3 py-1 rounded-xl bg-electric/90 backdrop-blur-md text-white font-display font-bold text-sm shadow-neon">
-                R$ 90,00
-              </div>
-              <button
-                type="button"
-                aria-label="Ampliar foto Nevou"
-                class="absolute top-3 right-3 w-9 h-9 rounded-xl bg-black/60 backdrop-blur-md text-white flex items-center justify-center border border-white/20 hover:bg-neonblue transition"
-              >
-                <i class="fa-solid fa-magnifying-glass-plus text-sm"></i>
-              </button>
-            </div>
-            <div class="p-5 tilt-card-inner">
-              <div class="flex items-center justify-between">
-                <h3 class="font-display text-2xl font-bold uppercase text-white">Nevou</h3>
-                <span class="text-xs font-bold px-2.5 py-1 rounded-lg bg-neonblue/15 text-neonblue border border-neonblue/30">Platinado</span>
-              </div>
-              <p class="text-slate-400 text-sm mt-2 leading-relaxed">
-                Descoloração global branquinha uniforme sem manchas e pezinho marcado.
-              </p>
-            </div>
-          </div>
-          <div class="px-5 pb-5">
-            <button
-              onclick="selectServiceAndScroll('Nevou')"
-              class="w-full py-3 rounded-xl bg-gradient-to-r from-electric to-neonblue hover:opacity-95 text-white font-bold text-sm uppercase tracking-wider shadow-neon transition flex items-center justify-center gap-2"
-            >
-              <i class="fa-solid fa-scissors"></i>
-              <span>Agendar Nevou</span>
-            </button>
-          </div>
-        </div>
-
-        <!-- Card 4: Nevou (Foto 2 - Ângulo Superior) -->
-        <div data-category="nevou" class="gallery-item tilt-card group rounded-3xl bg-asphalt border border-white/15 hover:border-neonblue overflow-hidden shadow-xl flex flex-col justify-between">
-          <div>
-            <div class="relative aspect-[3/4] overflow-hidden bg-black cursor-pointer"
-                 onclick="openLightbox('GEM_PHOTO_F6F78F6F-97FA-43C4-A187-D6E8A1443FDC_L0_001_recent_photo_0EB9E13C-A262-427C-B51F-68B8A52D9005.jpg', 'Nevou Texturizado — R$ 90,00', 'Detalhe da textura e cobertura platinada uniforme de raiz às pontas.')">
-              <img
-                src="GEM_PHOTO_F6F78F6F-97FA-43C4-A187-D6E8A1443FDC_L0_001_recent_photo_0EB9E13C-A262-427C-B51F-68B8A52D9005.jpg"
-                alt="Nevou Superior - NEGUIN DO CORTE"
-                onerror="this.src='https://placehold.co/500x650/0d111a/00a2ff?text=Nevou+Pro+R$+90'"
-                class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
-              />
-              <div class="absolute top-3 left-3 px-3 py-1 rounded-xl bg-electric/90 backdrop-blur-md text-white font-display font-bold text-sm shadow-neon">
-                R$ 90,00
-              </div>
-              <button
-                type="button"
-                aria-label="Ampliar foto Nevou Superior"
-                class="absolute top-3 right-3 w-9 h-9 rounded-xl bg-black/60 backdrop-blur-md text-white flex items-center justify-center border border-white/20 hover:bg-neonblue transition"
-              >
-                <i class="fa-solid fa-magnifying-glass-plus text-sm"></i>
-              </button>
-            </div>
-            <div class="p-5 tilt-card-inner">
-              <div class="flex items-center justify-between">
-                <h3 class="font-display text-2xl font-bold uppercase text-white">Nevou Pro</h3>
-                <span class="text-xs font-bold px-2.5 py-1 rounded-lg bg-neonblue/15 text-neonblue border border-neonblue/30">Acabamento</span>
-              </div>
-              <p class="text-slate-400 text-sm mt-2 leading-relaxed">
-                Cobertura completa da raiz às pontas com textura natural preservada.
-              </p>
-            </div>
-          </div>
-          <div class="px-5 pb-5">
-            <button
-              onclick="selectServiceAndScroll('Nevou')"
-              class="w-full py-3 rounded-xl bg-gradient-to-r from-electric to-neonblue hover:opacity-95 text-white font-bold text-sm uppercase tracking-wider shadow-neon transition flex items-center justify-center gap-2"
-            >
-              <i class="fa-solid fa-scissors"></i>
-              <span>Agendar Nevou</span>
-            </button>
-          </div>
-        </div>
+        <!-- Renderizado dinamicamente via JS com suporte a fotos reais embutidas + fallback SVG -->
       </div>
     </div>
   </section>
 
-  <!-- SEÇÃO 3: TABELA OFICIAL DE PREÇOS + BANNER ORIGINAL -->
-  <section id="tabela" class="py-20 relative urban-grid-bg border-t border-white/10">
+  <!-- SEÇÃO 3: TABELA OFICIAL DE PREÇOS -->
+  <section id="tabela" class="py-20 relative street-bg border-t border-white/10">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       <div class="text-center max-w-2xl mx-auto mb-14">
         <span class="text-neonblue font-bold uppercase tracking-widest text-xs sm:text-sm">Tabela Oficial • Preços Justos</span>
         <h2 class="font-display text-4xl sm:text-5xl font-bold uppercase chrome-text mt-1">
-          Catálogo de Serviços
+          Tabela & Preços
         </h2>
         <p class="text-slate-400 mt-2">
-          Clique em qualquer serviço abaixo para adicioná-lo direto ao seu agendamento.
+          Clique em qualquer serviço da tabela para adicioná-lo automaticamente ao seu agendamento.
         </p>
       </div>
 
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
-        <!-- Coluna Esquerda (5 cols): Arte Original da Tabela com Zoom -->
+        <!-- Coluna Esquerda: Banner da Tabela Oficial -->
         <div class="lg:col-span-5">
           <div
             class="tilt-card rounded-3xl p-2 bg-gradient-to-b from-neonblue via-electric to-black shadow-neonStrong cursor-pointer group"
-            onclick="openLightbox('GEM_PHOTO_213C0CC9-2A5F-48B6-9AD5-CAE2C12F8BB6_L0_001_recent_photo_91A0C9A4-20B0-46FA-9943-761132BF2932.jpg', 'Tabela Oficial — NEGUIN DO CORTE', 'Qualidade no corte, sempre!!')"
+            onclick="openLightboxByKey('tabela', 'Tabela Oficial — NEGUIN DO CORTE', 'Qualidade no corte, sempre!!')"
           >
-            <div class="relative rounded-2xl overflow-hidden bg-black">
-              <img
-                src="GEM_PHOTO_213C0CC9-2A5F-48B6-9AD5-CAE2C12F8BB6_L0_001_recent_photo_91A0C9A4-20B0-46FA-9943-761132BF2932.jpg"
-                alt="Tabela de Preços NEGUIN DO CORTE"
-                onerror="this.src='https://placehold.co/600x900/06070a/00a2ff?text=TABELA+NEGUIN+DO+CORTE'"
-                class="w-full h-auto object-cover group-hover:scale-[1.02] transition-transform duration-500"
-              />
-              <div class="absolute bottom-4 inset-x-4 py-3 px-4 rounded-xl bg-black/80 backdrop-blur-md border border-neonblue/40 flex items-center justify-between">
-                <span class="text-xs sm:text-sm font-bold text-white flex items-center gap-2">
-                  <i class="fa-solid fa-expand text-neonblue"></i>
-                  Toque para ampliar a tabela oficial
-                </span>
-                <span class="text-xs font-extrabold text-neonblue uppercase">HD</span>
-              </div>
+            <div id="tabela-image-container" class="relative rounded-2xl overflow-hidden bg-black aspect-[3/4] flex items-center justify-center">
+              <!-- Preenchido via JS (Foto oficial da tabela ou arte vetorial fiel) -->
             </div>
           </div>
         </div>
 
-        <!-- Coluna Direita (7 cols): Lista Interativa dos 10 Serviços -->
+        <!-- Coluna Direita: Lista Interativa dos 10 Serviços -->
         <div class="lg:col-span-7 space-y-3" id="services-list-container">
-          <!-- Renderizado dinamicamente via JS com os 10 serviços exatos -->
+          <!-- Renderizado via JS -->
         </div>
       </div>
     </div>
   </section>
 
-  <!-- SEÇÃO 4: AGENDAMENTO ONLINE + INTEGRAÇÃO WHATSAPP -->
-  <section id="agendamento" class="py-20 relative bg-surface/80 border-t border-white/10">
+  <!-- SEÇÃO 4: AGENDAMENTO MANUAL & CONFIRMAÇÃO WHATSAPP 100% FUNCIONAL -->
+  <section id="agendamento" class="py-20 relative bg-carddark/80 border-t border-white/10">
     <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="rounded-3xl bg-asphalt border border-neonblue/40 shadow-neonStrong overflow-hidden">
+      <div class="rounded-3xl bg-obsidian border border-neonblue/50 shadow-neonStrong overflow-hidden">
         <div class="h-2 w-full barber-stripe"></div>
         <div class="p-6 sm:p-10">
           <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-8 border-b border-white/10">
             <div>
-              <span class="text-neonblue font-bold uppercase tracking-widest text-xs">Reserva Rápida • Sem Fila</span>
+              <span class="text-neonblue font-bold uppercase tracking-widest text-xs">Reserva Rápida • Horário Livre</span>
               <h2 class="font-display text-3xl sm:text-4xl font-bold uppercase chrome-text mt-1">
                 Agendar Horário
               </h2>
             </div>
-            <div class="px-4 py-2.5 rounded-2xl bg-electric/15 border border-neonblue/40 text-right">
-              <span class="text-xs text-slate-400 block">Total Estimado</span>
+            <div class="px-5 py-3 rounded-2xl bg-electric/15 border border-neonblue/50 text-right">
+              <span class="text-xs text-slate-400 block">Valor Total Estimado</span>
               <span id="booking-total-display" class="font-display text-2xl sm:text-3xl font-bold text-neonblue">R$ 0,00</span>
             </div>
           </div>
 
-          <form id="booking-form" onsubmit="handleBookingSubmit(event)" class="mt-8 space-y-6">
-            <!-- Seleção múltipla de serviços -->
+          <div class="mt-8 space-y-6">
+            <!-- 1. Seleção múltipla de serviços -->
             <div>
               <label class="block text-sm font-bold uppercase tracking-wider text-slate-300 mb-3">
                 1. Selecione os Serviços Desejados
@@ -610,7 +421,7 @@
               </div>
             </div>
 
-            <!-- Dados do Cliente -->
+            <!-- 2 e 3. Dados do Cliente -->
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div>
                 <label for="client-name" class="block text-xs font-bold uppercase tracking-wider text-slate-300 mb-2">
@@ -619,22 +430,26 @@
                 <input
                   type="text"
                   id="client-name"
-                  required
+                  oninput="updateWhatsAppBookingLink()"
                   placeholder="Ex: João Silva"
-                  class="w-full px-4 py-3.5 rounded-xl bg-surface border border-white/15 focus:border-neonblue focus:outline-none text-white placeholder-slate-500"
+                  class="w-full px-4 py-3.5 rounded-xl bg-carddark border border-white/15 focus:border-neonblue focus:outline-none text-white placeholder-slate-500"
                 />
               </div>
               <div>
                 <label for="client-phone" class="block text-xs font-bold uppercase tracking-wider text-slate-300 mb-2">
-                  3. Seu WhatsApp *
+                  3. Seu WhatsApp (Opcional)
                 </label>
                 <input
                   type="tel"
                   id="client-phone"
-                  required
+                  oninput="updateWhatsAppBookingLink()"
                   placeholder="(22) 99999-9999"
-                  class="w-full px-4 py-3.5 rounded-xl bg-surface border border-white/15 focus:border-neonblue focus:outline-none text-white placeholder-slate-500"
-            <!-- Data e Horário Manual -->
+                  class="w-full px-4 py-3.5 rounded-xl bg-carddark border border-white/15 focus:border-neonblue focus:outline-none text-white placeholder-slate-500"
+                />
+              </div>
+            </div>
+
+            <!-- 4 e 5. Data e Horário Manual -->
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div>
                 <label for="booking-date" class="block text-xs font-bold uppercase tracking-wider text-slate-300 mb-2">
@@ -643,98 +458,167 @@
                 <input
                   type="date"
                   id="booking-date"
-                  required
-                  class="w-full px-4 py-3.5 rounded-xl bg-surface border border-white/15 focus:border-neonblue focus:outline-none text-white"
+                  onchange="onBookingDateChange()"
+                  class="w-full px-4 py-3.5 rounded-xl bg-carddark border border-white/15 focus:border-neonblue focus:outline-none text-white"
                 />
               </div>
+
               <div>
-                <label for="booking-time" class="block text-xs font-bold uppercase tracking-wider text-slate-300 mb-2">
+                <label for="booking-time-manual" class="block text-xs font-bold uppercase tracking-wider text-slate-300 mb-2">
                   5. Horário Manual (Digite ou Escolha) *
                 </label>
-                <div class="relative flex items-center gap-2">
-                  <input
-                    type="time"
-                    id="booking-time"
-                    required
-                    value="15:00"
-                    class="w-full px-4 py-3.5 rounded-xl bg-surface border border-white/15 focus:border-neonblue focus:outline-none text-white font-bold tracking-wider"
-                  />
+                <div class="flex items-center gap-2">
                   <input
                     type="text"
                     id="booking-time-manual"
                     maxlength="5"
+                    value="15:00"
                     placeholder="Ex: 14:30"
-                    oninput="syncManualTimeInput(this)"
-                    aria-label="Digitar horário manualmente"
-                    class="w-32 px-3.5 py-3.5 rounded-xl bg-surface border border-neonblue/40 focus:border-neonblue focus:outline-none text-white text-center font-bold placeholder-slate-500"
+                    oninput="handleManualTimeTyping(this)"
+                    class="flex-1 px-4 py-3.5 rounded-xl bg-carddark border-2 border-neonblue/60 focus:border-neonblue focus:outline-none text-white font-display text-xl font-bold tracking-widest text-center"
+                  />
+                  <input
+                    type="time"
+                    id="booking-time-picker"
+                    value="15:00"
+                    aria-label="Seletor visual de horário"
+                    onchange="handleTimePickerChange(this)"
+                    class="w-32 px-3 py-3.5 rounded-xl bg-carddark border border-white/15 focus:border-neonblue focus:outline-none text-white font-bold"
                   />
                 </div>
-                <span class="text-[11px] text-slate-400 mt-1 block">
-                  Escolha no relógio ou digite o horário livremente (ex: 14:30, 19:15).
+                <span class="text-[11px] text-slate-400 mt-1.5 block">
+                  Digite livremente qualquer horário (ex: <strong>14:30</strong>, <strong>19:15</strong>) ou toque em um horário liberado abaixo:
                 </span>
               </div>
             </div>
 
-            <!-- Botões de Ação -->
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2">
-              <button
-                type="submit"
-                class="w-full py-4 px-6 rounded-2xl bg-gradient-to-r from-electric to-neonblue hover:opacity-95 text-white font-extrabold uppercase tracking-wider shadow-neon transition flex items-center justify-center gap-2.5"
-              >
-                <i class="fa-solid fa-check-circle text-lg"></i>
-                <span>Confirmar no Sistema</span>
-              </button>
-
-              <button
-                type="button"
-                onclick="sendBookingToWhatsApp()"
-                class="w-full py-4 px-6 rounded-2xl bg-emerald-600 hover:bg-emerald-500 text-white font-extrabold uppercase tracking-wider shadow-lg transition flex items-center justify-center gap-2.5"
-              >
-                <i class="fa-brands fa-whatsapp text-xl"></i>
-                <span>Enviar Direto no WhatsApp</span>
-              </button>
+            <!-- Horários cadastrados/disponíveis do barbeiro para a data selecionada -->
+            <div id="public-available-slots-wrap" class="hidden p-4 rounded-2xl bg-carddark/80 border border-white/10">
+              <span class="text-xs font-bold uppercase tracking-wider text-neonblue block mb-2">
+                <i class="fa-solid fa-clock mr-1"></i> Horários Cadastrados pelo Barbeiro nesta Data:
+              </span>
+              <div id="public-available-slots" class="flex flex-wrap gap-2"></div>
             </div>
-          </form>
+
+            <!-- Observações -->
+            <div>
+              <label for="booking-notes" class="block text-xs font-bold uppercase tracking-wider text-slate-300 mb-2">
+                6. Observações do Corte (Opcional)
+              </label>
+              <input
+                type="text"
+                id="booking-notes"
+                oninput="updateWhatsAppBookingLink()"
+                placeholder="Ex: Degradê na zero, risco na sobrancelha..."
+                class="w-full px-4 py-3 rounded-xl bg-carddark border border-white/15 focus:border-neonblue focus:outline-none text-white placeholder-slate-500 text-sm"
+              />
+            </div>
+
+            <!-- BOTÕES DE CONFIRMAÇÃO (LINK REAL DIRETO PARA WHATSAPP + REGISTRO INTERNO) -->
+            <div class="pt-2 space-y-3">
+              <a
+                id="btnConfirmarWhats"
+                href="https://api.whatsapp.com/send?phone=5522997129948&text=Salve%20NEGUIN%20DO%20CORTE!"
+                target="_blank"
+                rel="noopener noreferrer"
+                onclick="return handleConfirmWhatsAppClick(event)"
+                class="w-full py-4 px-6 rounded-2xl bg-gradient-to-r from-emerald-600 to-emerald-500 hover:from-emerald-500 hover:to-emerald-400 text-white font-extrabold text-base sm:text-lg uppercase tracking-wider shadow-[0_0_30px_rgba(16,185,129,0.55)] transition-all transform hover:-translate-y-0.5 flex items-center justify-center gap-3 cursor-pointer"
+              >
+                <i class="fa-brands fa-whatsapp text-2xl"></i>
+                <span>Confirmar e Enviar no WhatsApp</span>
+              </a>
+
+              <div class="flex flex-col sm:flex-row gap-3">
+                <button
+                  type="button"
+                  onclick="saveBookingOnly()"
+                  class="flex-1 py-3 px-5 rounded-xl bg-electric/20 hover:bg-electric border border-neonblue/50 text-neonblue hover:text-white font-bold text-xs sm:text-sm uppercase tracking-wider transition flex items-center justify-center gap-2"
+                >
+                  <i class="fa-solid fa-bookmark"></i>
+                  <span>Apenas Salvar na Agenda do Site</span>
+                </button>
+
+                <button
+                  type="button"
+                  onclick="copyBookingMessage()"
+                  class="flex-1 py-3 px-5 rounded-xl bg-carddark hover:bg-white/10 border border-white/15 text-slate-300 font-bold text-xs sm:text-sm uppercase tracking-wider transition flex items-center justify-center gap-2"
+                >
+                  <i class="fa-regular fa-copy"></i>
+                  <span>Copiar Mensagem do Agendamento</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- Card de Confirmação & Links Alternativos pós-clique -->
+            <div id="booking-confirmation-card" class="hidden p-5 rounded-2xl bg-emerald-950/50 border border-emerald-500/50 space-y-3">
+              <div class="flex items-start justify-between gap-3">
+                <div>
+                  <h4 class="font-display text-xl font-bold text-emerald-400 uppercase flex items-center gap-2">
+                    <i class="fa-solid fa-circle-check"></i> Agendamento Registrado!
+                  </h4>
+                  <p id="booking-confirmation-summary" class="text-xs sm:text-sm text-slate-200 mt-1"></p>
+                </div>
+                <button type="button" onclick="document.getElementById('booking-confirmation-card').classList.add('hidden')" class="text-slate-400 hover:text-white">
+                  <i class="fa-solid fa-xmark"></i>
+                </button>
+              </div>
+              <div class="flex flex-wrap gap-2.5 pt-1">
+                <a
+                  id="alt-wa-me-link"
+                  href="https://wa.me/5522997129948"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold uppercase tracking-wider inline-flex items-center gap-2"
+                >
+                  <i class="fa-brands fa-whatsapp"></i> Abrir via wa.me
+                </a>
+                <button
+                  type="button"
+                  onclick="copyBookingMessage()"
+                  class="px-4 py-2 rounded-xl bg-white/10 hover:bg-white/20 text-white text-xs font-bold uppercase tracking-wider inline-flex items-center gap-2"
+                >
+                  <i class="fa-regular fa-copy"></i> Copiar Texto
+                </button>
+              </div>
+            </div>
+          </div>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- FOOTER COM ASSINATURA BRAYAN.SISTEMY -->
+  <!-- FOOTER COM ASSINATURA DISCRETA brayan.sistemy -->
   <footer class="bg-black border-t border-white/10 pt-14 pb-10">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       <div class="grid grid-cols-1 md:grid-cols-3 gap-10 pb-10 border-b border-white/10 items-center">
         <!-- Marca -->
         <div class="flex items-center gap-4">
-          <img
-            src="GEM_PHOTO_3DCE18B9-4ABB-4194-B943-1873A5F3DA65_L0_001_recent_photo_4636AD59-AEAB-488D-A213-F2179969CEE9.jpg"
-            alt="Logo NEGUIN DO CORTE"
-            onerror="this.src='https://placehold.co/150x150/06070a/00a2ff?text=NC'"
-            class="w-16 h-16 rounded-2xl object-cover border border-neonblue/60 shadow-neon"
-          />
+          <div id="footer-logo-box" class="w-16 h-16 rounded-2xl overflow-hidden border border-neonblue/60 shadow-neon bg-obsidian flex items-center justify-center shrink-0">
+            <!-- Preenchido via JS -->
+          </div>
           <div>
             <h3 class="font-display text-2xl font-bold chrome-text">NEGUIN DO CORTE</h3>
             <p class="text-sm text-neonblue font-semibold">Qualidade no corte, sempre!!</p>
           </div>
         </div>
 
-        <!-- Links Sociais & Contato -->
+        <!-- Links Sociais -->
         <div class="flex flex-col sm:flex-row md:justify-center gap-3">
           <a
             href="https://www.instagram.com/_neguinh.du.corte?knvt=MjFsYW9vYjBqN2dq"
             target="_blank"
             rel="noopener noreferrer"
-            class="px-5 py-3 rounded-2xl bg-surface border border-white/15 hover:border-pink-500 text-white font-semibold text-sm flex items-center justify-center gap-2.5 transition"
+            class="px-5 py-3 rounded-2xl bg-carddark border border-white/15 hover:border-pink-500 text-white font-semibold text-sm flex items-center justify-center gap-2.5 transition"
           >
             <i class="fa-brands fa-instagram text-pink-500 text-lg"></i>
             <span>@_neguinh.du.corte</span>
           </a>
 
           <a
-            href="https://wa.me/5522997129948"
+            href="https://api.whatsapp.com/send?phone=5522997129948"
             target="_blank"
             rel="noopener noreferrer"
-            class="px-5 py-3 rounded-2xl bg-surface border border-white/15 hover:border-emerald-500 text-white font-semibold text-sm flex items-center justify-center gap-2.5 transition"
+            class="px-5 py-3 rounded-2xl bg-carddark border border-white/15 hover:border-emerald-500 text-white font-semibold text-sm flex items-center justify-center gap-2.5 transition"
           >
             <i class="fa-brands fa-whatsapp text-emerald-400 text-lg"></i>
             <span>(22) 99712-9948</span>
@@ -744,11 +628,12 @@
         <!-- Acesso Painel -->
         <div class="md:text-right">
           <button
-            onclick="openAdminModal()"
+            type="button"
+            onclick="openAdminModal('financeiro')"
             class="px-5 py-3 rounded-2xl bg-electric/15 border border-neonblue/40 hover:bg-electric text-neonblue hover:text-white font-bold text-sm transition inline-flex items-center gap-2"
           >
             <i class="fa-solid fa-lock"></i>
-            <span>Área do Barbeiro / Financeiro</span>
+            <span>Painel do Barbeiro / Financeiro</span>
           </button>
         </div>
       </div>
@@ -765,38 +650,39 @@
 
   <!-- BOTÃO FLUTUANTE WHATSAPP -->
   <a
-    href="https://wa.me/5522997129948?text=Salve%20Neguin%20do%20Corte!%20Quero%20agendar%20um%20hor%C3%A1rio."
+    href="https://api.whatsapp.com/send?phone=5522997129948&text=Salve%20Neguin%20do%20Corte!%20Quero%20agendar%20um%20hor%C3%A1rio."
     target="_blank"
     rel="noopener noreferrer"
-    aria-label="Chamar no WhatsApp"
-    class="fixed bottom-5 right-5 z-40 w-14 h-14 rounded-2xl bg-emerald-500 hover:bg-emerald-400 text-white flex items-center justify-center shadow-[0_0_25px_rgba(16,185,129,0.6)] transition-transform hover:scale-110"
+    aria-label="WhatsApp NEGUIN DO CORTE"
+    class="fixed bottom-5 right-5 z-40 w-14 h-14 rounded-2xl bg-emerald-500 hover:bg-emerald-400 text-white flex items-center justify-center shadow-[0_0_25px_rgba(16,185,129,0.65)] transition-transform hover:scale-110"
   >
     <i class="fa-brands fa-whatsapp text-3xl"></i>
   </a>
 
-  <!-- MODAL LIGHTBOX PARA AMPLIAR IMAGENS -->
-  <div id="lightbox-modal" class="fixed inset-0 z-50 hidden bg-black/90 backdrop-blur-xl flex items-center justify-center p-4" onclick="closeLightbox(event)">
-    <div class="relative max-w-3xl w-full bg-surface border border-neonblue/50 rounded-3xl overflow-hidden shadow-neonStrong" onclick="event.stopPropagation()">
+  <!-- MODAL LIGHTBOX -->
+  <div id="lightbox-modal" class="fixed inset-0 z-50 hidden bg-black/90 backdrop-blur-xl flex items-center justify-center p-4" onclick="closeLightbox()">
+    <div class="relative max-w-3xl w-full bg-carddark border border-neonblue/50 rounded-3xl overflow-hidden shadow-neonStrong" onclick="event.stopPropagation()">
       <button
+        type="button"
         onclick="closeLightbox()"
-        aria-label="Fechar imagem"
-        class="absolute top-4 right-4 z-10 w-10 h-10 rounded-xl bg-black/70 text-white hover:bg-barberred flex items-center justify-center border border-white/20 transition"
+        aria-label="Fechar"
+        class="absolute top-4 right-4 z-10 w-10 h-10 rounded-xl bg-black/75 text-white hover:bg-barberred flex items-center justify-center border border-white/20 transition"
       >
         <i class="fa-solid fa-xmark text-lg"></i>
       </button>
-      <div class="max-h-[75vh] overflow-hidden bg-black flex items-center justify-center">
-        <img id="lightbox-img" src="" alt="Visualização ampliada" class="max-h-[75vh] w-auto object-contain" />
+      <div id="lightbox-media-box" class="max-h-[75vh] overflow-hidden bg-black flex items-center justify-center p-2">
+        <!-- Imagem ou SVG ampliado -->
       </div>
-      <div class="p-5 bg-asphalt border-t border-white/10">
+      <div class="p-5 bg-obsidian border-t border-white/10">
         <h3 id="lightbox-title" class="font-display text-2xl font-bold text-white"></h3>
         <p id="lightbox-desc" class="text-slate-400 text-sm mt-1"></p>
       </div>
     </div>
   </div>
 
-  <!-- MODAL NOTIFICAÇÃO CUSTOMIZADA (Substitui alert) -->
-  <div id="toast-box" class="fixed top-24 right-4 z-50 max-w-sm w-full transform translate-x-[120%] transition-transform duration-300">
-    <div class="rounded-2xl bg-surface border border-neonblue shadow-neonStrong p-4 flex items-start gap-3">
+  <!-- TOAST CUSTOMIZADO -->
+  <div id="toast-box" class="fixed top-24 right-4 z-50 max-w-sm w-full transform translate-x-[125%] transition-transform duration-300 pointer-events-none">
+    <div class="rounded-2xl bg-carddark border border-neonblue shadow-neonStrong p-4 flex items-start gap-3 pointer-events-auto">
       <div id="toast-icon" class="w-9 h-9 rounded-xl bg-electric/20 text-neonblue flex items-center justify-center shrink-0 mt-0.5">
         <i class="fa-solid fa-check"></i>
       </div>
@@ -804,327 +690,325 @@
         <h4 id="toast-title" class="font-bold text-sm text-white">Sucesso!</h4>
         <p id="toast-msg" class="text-xs text-slate-300 mt-0.5"></p>
       </div>
-      <button onclick="hideToast()" class="text-slate-400 hover:text-white">
+      <button type="button" onclick="hideToast()" class="text-slate-400 hover:text-white">
         <i class="fa-solid fa-xmark"></i>
       </button>
     </div>
   </div>
 
-  <!-- MODAL PAINEL FINANCEIRO COMPLETO DO BARBEIRO -->
-  <div id="admin-modal" class="fixed inset-0 z-50 hidden bg-black/90 backdrop-blur-xl overflow-y-auto p-3 sm:p-6">
-    <div class="max-w-6xl mx-auto bg-asphalt border border-neonblue/50 rounded-3xl shadow-neonStrong overflow-hidden my-4">
+  <!-- MODAL PAINEL ADMINISTRATIVO: FOTOS + HORÁRIOS + FINANCEIRO -->
+  <div id="admin-modal" class="fixed inset-0 z-50 hidden bg-black/92 backdrop-blur-xl overflow-y-auto p-3 sm:p-6">
+    <div class="max-w-6xl mx-auto bg-obsidian border border-neonblue/50 rounded-3xl shadow-neonStrong overflow-hidden my-4">
       <div class="h-1.5 w-full barber-stripe"></div>
 
-      <!-- Cabeçalho do Painel -->
-      <div class="p-5 sm:p-7 bg-surface border-b border-white/10 flex flex-wrap items-center justify-between gap-4">
+      <!-- Topo do Painel -->
+      <div class="p-5 sm:p-7 bg-carddark border-b border-white/10 flex flex-wrap items-center justify-between gap-4">
         <div class="flex items-center gap-3">
           <div class="w-11 h-11 rounded-2xl bg-electric/20 border border-neonblue/50 flex items-center justify-center text-neonblue text-xl">
-            <i class="fa-solid fa-wallet"></i>
+            <i class="fa-solid fa-crown"></i>
           </div>
           <div>
             <h2 class="font-display text-2xl sm:text-3xl font-bold uppercase chrome-text">
-              Painel Financeiro • Neguin do Corte
+              Painel Administrativo • Neguin do Corte
             </h2>
-            <p class="text-xs text-slate-400">Controle de Caixa, Agendamentos, Entradas, Saídas e Lucro Líquido</p>
+            <p class="text-xs text-slate-400">Gerenciador de Fotos Reais (Exportação Render), Horários Manuais & Caixa</p>
           </div>
         </div>
 
-        <div class="flex items-center gap-2.5">
-          <button
-            onclick="resetFinanceDemoData()"
-            class="px-3.5 py-2 rounded-xl bg-white/5 hover:bg-white/10 border border-white/15 text-xs font-semibold text-slate-300 transition"
-            title="Restaurar dados iniciais de demonstração"
-          >
-            <i class="fa-solid fa-rotate-left mr-1"></i> Restaurar Demo
-          </button>
-          <button
-            onclick="closeAdminModal()"
-            class="px-4 py-2 rounded-xl bg-barberred hover:opacity-90 text-white text-sm font-bold flex items-center gap-2 transition"
-          >
-            <i class="fa-solid fa-xmark"></i> Fechar Painel
-          </button>
-        </div>
+        <button
+          type="button"
+          onclick="closeAdminModal()"
+          class="px-4 py-2.5 rounded-xl bg-barberred hover:opacity-90 text-white text-sm font-bold flex items-center gap-2 transition"
+        >
+          <i class="fa-solid fa-xmark"></i> Fechar Painel
+        </button>
       </div>
 
-      <!-- Tela de Login Rápido (Desbloqueio) -->
+      <!-- Tela de Senha (1234) -->
       <div id="admin-login-screen" class="p-8 sm:p-14 text-center max-w-md mx-auto">
         <div class="w-16 h-16 rounded-2xl bg-electric/20 border border-neonblue text-neonblue flex items-center justify-center text-2xl mx-auto mb-4 shadow-neon">
           <i class="fa-solid fa-shield-halved"></i>
         </div>
-        <h3 class="font-display text-2xl font-bold uppercase text-white">Acesso Administrativo</h3>
-        <p class="text-slate-400 text-sm mt-1">Digite a senha do barbeiro para gerenciar o caixa.</p>
-        <p class="text-xs text-neonblue mt-1">(Senha padrão de demonstração: <strong>1234</strong>)</p>
+        <h3 class="font-display text-2xl font-bold uppercase text-white">Área Restrita do Barbeiro</h3>
+        <p class="text-slate-400 text-sm mt-1">Digite a senha para gerenciar fotos, agenda e financeiro.</p>
+        <p class="text-xs text-neonblue mt-1">(Senha padrão: <strong>1234</strong>)</p>
 
         <form onsubmit="unlockAdminPanel(event)" class="mt-6 space-y-4">
           <input
             type="password"
             id="admin-password-input"
             value="1234"
-            placeholder="Digite a senha"
-            class="w-full px-4 py-3.5 rounded-xl bg-surface border border-white/20 focus:border-neonblue focus:outline-none text-center text-lg tracking-widest text-white"
+            placeholder="Senha"
+            class="w-full px-4 py-3.5 rounded-xl bg-carddark border border-white/20 focus:border-neonblue focus:outline-none text-center text-lg tracking-widest text-white"
           />
           <button
             type="submit"
             class="w-full py-3.5 rounded-xl bg-gradient-to-r from-electric to-neonblue text-white font-bold uppercase tracking-wider shadow-neon"
           >
-            Entrar no Painel Financeiro
+            Acessar Painel
           </button>
         </form>
       </div>
 
-      <!-- Conteúdo Principal do Painel Financeiro -->
-      <div id="admin-dashboard-content" class="hidden p-5 sm:p-7 space-y-8">
-        <!-- Cards de Indicadores (KPIs) -->
-        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-          <div class="p-5 rounded-2xl bg-surface border border-white/10">
-            <span class="text-xs font-bold uppercase tracking-wider text-slate-400">Entradas (Receita Bruta)</span>
-            <p id="kpi-income" class="font-display text-3xl font-bold text-emerald-400 mt-1">R$ 0,00</p>
-            <span id="kpi-count" class="text-xs text-slate-400 mt-1 block">0 atendimentos</span>
-          </div>
-
-          <div class="p-5 rounded-2xl bg-surface border border-white/10">
-            <span class="text-xs font-bold uppercase tracking-wider text-slate-400">Saídas / Despesas</span>
-            <p id="kpi-expense" class="font-display text-3xl font-bold text-barberred mt-1">R$ 0,00</p>
-            <span class="text-xs text-slate-400 mt-1 block">Produtos & custos</span>
-          </div>
-
-          <div class="p-5 rounded-2xl bg-gradient-to-br from-electric/25 to-surface border border-neonblue/50 shadow-neon">
-            <span class="text-xs font-bold uppercase tracking-wider text-neonblue">Lucro Líquido em Caixa</span>
-            <p id="kpi-profit" class="font-display text-3xl font-bold text-white mt-1">R$ 0,00</p>
-            <span class="text-xs text-neonblue/80 mt-1 block">Saldo atual disponível</span>
-          </div>
-
-          <div class="p-5 rounded-2xl bg-surface border border-white/10">
-            <span class="text-xs font-bold uppercase tracking-wider text-slate-400">Ticket Médio</span>
-            <p id="kpi-ticket" class="font-display text-3xl font-bold text-chrome mt-1">R$ 0,00</p>
-            <span class="text-xs text-slate-400 mt-1 block">Média por cliente</span>
-          </div>
+      <!-- Conteúdo Desbloqueado com 3 Abas -->
+      <div id="admin-dashboard-content" class="hidden">
+        <!-- Navegação das Abas -->
+        <div class="flex flex-wrap border-b border-white/10 bg-carddark/50 px-5 pt-3 gap-2">
+          <button
+            type="button"
+            id="tab-btn-fotos"
+            onclick="switchAdminTab('fotos')"
+            class="admin-tab-btn px-4 py-3 rounded-t-xl font-display text-sm sm:text-base font-bold uppercase tracking-wider border-b-2 border-neonblue text-neonblue bg-obsidian"
+          >
+            <i class="fa-solid fa-images mr-1.5"></i> 1. Fotos dos Quadros & Exportar HTML
+          </button>
+          <button
+            type="button"
+            id="tab-btn-horarios"
+            onclick="switchAdminTab('horarios')"
+            class="admin-tab-btn px-4 py-3 rounded-t-xl font-display text-sm sm:text-base font-bold uppercase tracking-wider border-b-2 border-transparent text-slate-400 hover:text-white"
+          >
+            <i class="fa-solid fa-clock mr-1.5"></i> 2. Horários Manuais & Agenda
+          </button>
+          <button
+            type="button"
+            id="tab-btn-financeiro"
+            onclick="switchAdminTab('financeiro')"
+            class="admin-tab-btn px-4 py-3 rounded-t-xl font-display text-sm sm:text-base font-bold uppercase tracking-wider border-b-2 border-transparent text-slate-400 hover:text-white"
+          >
+            <i class="fa-solid fa-chart-line mr-1.5"></i> 3. Painel Financeiro
+          </button>
         </div>
 
-        <!-- Gráfico Visual de Desempenho por Serviço + Formulário de Lançamento -->
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
-          <!-- Formulário Lançar Entrada ou Saída -->
-          <div class="lg:col-span-5 p-5 rounded-2xl bg-surface border border-white/10 space-y-4">
-            <h3 class="font-display text-xl font-bold uppercase text-white flex items-center gap-2">
-              <i class="fa-solid fa-plus-circle text-neonblue"></i>
-              <span>Novo Lançamento no Caixa</span>
-            </h3>
-
-            <form onsubmit="addFinanceTransaction(event)" class="space-y-3.5">
-              <div class="grid grid-cols-2 gap-2">
-                <label class="cursor-pointer">
-                  <input type="radio" name="tx-type" value="income" checked onchange="toggleTxTypeFields()" class="peer sr-only" />
-                  <div class="py-2.5 text-center rounded-xl border border-white/15 peer-checked:bg-emerald-600 peer-checked:border-emerald-400 text-xs font-bold uppercase">
-                    + Entrada (Corte)
-                  </div>
-                </label>
-                <label class="cursor-pointer">
-                  <input type="radio" name="tx-type" value="expense" onchange="toggleTxTypeFields()" class="peer sr-only" />
-                  <div class="py-2.5 text-center rounded-xl border border-white/15 peer-checked:bg-barberred peer-checked:border-red-400 text-xs font-bold uppercase">
-                    - Saída (Despesa)
-                  </div>
-                </label>
-              </div>
-
-              <!-- Atalho de Serviço (para Entrada) -->
-              <div id="tx-service-select-wrap">
-                <label class="block text-xs text-slate-400 mb-1">Serviço Realizado</label>
-                <select id="tx-service-preset" onchange="applyPresetServicePrice()" class="w-full px-3.5 py-2.5 rounded-xl bg-asphalt border border-white/15 text-sm text-white">
-                  <!-- Preenchido via JS -->
-                </select>
-              </div>
-
-              <div>
-                <label class="block text-xs text-slate-400 mb-1">Descrição / Cliente</label>
-                <input
-                  type="text"
-                  id="tx-description"
-                  required
-                  placeholder="Ex: Nevou - Cliente Marcos"
-                  class="w-full px-3.5 py-2.5 rounded-xl bg-asphalt border border-white/15 text-sm text-white"
-                />
-              </div>
-
-              <div class="grid grid-cols-2 gap-3">
-                <div>
-                  <label class="block text-xs text-slate-400 mb-1">Valor (R$)</label>
-                  <input
-                    type="number"
-                    step="0.01"
-                    min="0.01"
-                    id="tx-amount"
-                    required
-                    value="25.00"
-                    class="w-full px-3.5 py-2.5 rounded-xl bg-asphalt border border-white/15 text-sm text-white font-bold"
-                  />
-                </div>
-                <div>
-                  <label class="block text-xs text-slate-400 mb-1">Forma Pagto</label>
-                  <select id="tx-method" class="w-full px-3.5 py-2.5 rounded-xl bg-asphalt border border-white/15 text-sm text-white">
-                    <option value="Pix">Pix</option>
-                    <option value="Dinheiro">Dinheiro</option>
-                    <option value="Cartão">Cartão</option>
-                  </select>
-                </div>
-              </div>
-
-              <button
-                type="submit"
-                class="w-full py-3 rounded-xl bg-gradient-to-r from-electric to-neonblue text-white font-bold text-sm uppercase tracking-wider shadow-neon hover:opacity-95 transition"
-              >
-                Registrar Movimentação
-              </button>
-            </form>
-          </div>
-
-          <!-- Gráfico de Receita por Serviço + Agendamentos Pendentes -->
-          <div class="lg:col-span-7 space-y-6">
-            <!-- Gráfico em Barras Dinâmico -->
-            <div class="p-5 rounded-2xl bg-surface border border-white/10">
-              <div class="flex items-center justify-between mb-4">
-                <h3 class="font-display text-lg font-bold uppercase text-white">
-                  Faturamento por Categoria
-                </h3>
-                <span class="text-xs text-neonblue font-semibold">Tempo Real</span>
-              </div>
-              <div id="finance-chart-bars" class="space-y-3">
-                <!-- Barras renderizadas via JS -->
-              </div>
-            </div>
-
-            <!-- Agendamentos Feitos pelo Site -->
-            <div class="p-5 rounded-2xl bg-surface border border-white/10">
-              <h3 class="font-display text-lg font-bold uppercase text-white mb-3 flex items-center justify-between">
-                <span>Agendamentos Online Recebidos</span>
-                <span id="pending-bookings-badge" class="text-xs px-2.5 py-1 rounded-lg bg-electric/20 text-neonblue">0</span>
+        <!-- ABA 1: GERENCIADOR DE FOTOS & EXPORTAÇÃO DEFINITIVA PARA RENDER -->
+        <div id="admin-tab-fotos" class="p-5 sm:p-7 space-y-6">
+          <div class="p-5 rounded-2xl bg-gradient-to-r from-electric/20 via-carddark to-neonblue/15 border border-neonblue/50 flex flex-col lg:flex-row items-start lg:items-center justify-between gap-4">
+            <div class="space-y-1">
+              <span class="px-2.5 py-0.5 rounded-md bg-neonblue/20 text-neonblue text-[11px] font-bold uppercase">Solução Definitiva Render</span>
+              <h3 class="font-display text-2xl font-bold uppercase text-white">
+                Embutir Suas Fotos Reais no Arquivo index.html
               </h3>
-              <div id="admin-bookings-list" class="space-y-2.5 max-h-48 overflow-y-auto pr-1">
-                <!-- Lista de agendamentos -->
-              </div>
+              <p class="text-xs sm:text-sm text-slate-300 max-w-2xl">
+                Selecione abaixo as fotos do seu celular ou PC para cada quadro. Depois, clique no botão verde ao lado para baixar o <strong class="text-white">index.html definitivo</strong> com todas as fotos já embutidas dentro dele — é só subir no Render que nunca mais fica sem imagem!
+              </p>
             </div>
-          </div>
-        </div>
 
-        <!-- SEÇÃO: CONTROLE MANUAL DE HORÁRIOS & AGENDA DO BARBEIRO -->
-        <div class="p-5 rounded-2xl bg-surface border border-neonblue/40 space-y-5">
-          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-white/10 pb-4">
-            <div>
-              <span class="text-[11px] font-bold uppercase tracking-widest text-neonblue">Gestão Livre do Barbeiro</span>
-              <h3 class="font-display text-xl font-bold uppercase text-white flex items-center gap-2">
-                <i class="fa-solid fa-clock text-neonblue"></i>
-                <span>Controle Manual de Horários & Agenda</span>
-              </h3>
-            </div>
-            <div class="flex items-center gap-2">
-              <label for="agenda-filter-date" class="text-xs text-slate-400">Filtrar Data:</label>
-              <input
-                type="date"
-                id="agenda-filter-date"
-                onchange="renderManualAgenda()"
-                class="px-3 py-1.5 rounded-xl bg-asphalt border border-white/15 text-xs text-white focus:border-neonblue focus:outline-none"
-              />
-              <button
-                type="button"
-                onclick="document.getElementById('agenda-filter-date').value=''; renderManualAgenda();"
-                class="px-2.5 py-1.5 rounded-xl bg-white/5 hover:bg-white/10 text-xs text-slate-300 border border-white/10"
-              >
-                Todos
-              </button>
-            </div>
+            <button
+              type="button"
+              onclick="exportCompleteHTMLWithImages()"
+              class="w-full lg:w-auto px-6 py-4 rounded-2xl bg-gradient-to-r from-emerald-600 to-emerald-500 hover:from-emerald-500 hover:to-emerald-400 text-white font-extrabold text-xs sm:text-sm uppercase tracking-wider shadow-[0_0_25px_rgba(16,185,129,0.5)] transition flex items-center justify-center gap-2.5 shrink-0"
+            >
+              <i class="fa-solid fa-download text-lg"></i>
+              <span>Baixar index.html Definitivo com Fotos</span>
+            </button>
           </div>
 
-          <!-- Formulário para Barbeiro Adicionar/Bloquear Horário Manualmente -->
-          <form onsubmit="addManualAgendaSlot(event)" class="grid grid-cols-1 sm:grid-cols-12 gap-3 items-end">
-            <div class="sm:col-span-3">
-              <label class="block text-xs text-slate-400 mb-1">Data</label>
-              <input
-                type="date"
-                id="manual-slot-date"
-                required
-                class="w-full px-3 py-2.5 rounded-xl bg-asphalt border border-white/15 text-xs text-white"
-              />
-            </div>
-            <div class="sm:col-span-2">
-              <label class="block text-xs text-slate-400 mb-1">Horário (Ex: 16:45)</label>
-              <input
-                type="text"
-                id="manual-slot-time"
-                required
-                placeholder="16:45"
-                maxlength="5"
-                class="w-full px-3 py-2.5 rounded-xl bg-asphalt border border-white/15 text-xs text-white font-bold text-center"
-              />
-            </div>
-            <div class="sm:col-span-3">
-              <label class="block text-xs text-slate-400 mb-1">Cliente / Observação</label>
-              <input
-                type="text"
-                id="manual-slot-client"
-                required
-                placeholder="Ex: Horário Livre / Almoço / Kauã"
-                class="w-full px-3 py-2.5 rounded-xl bg-asphalt border border-white/15 text-xs text-white"
-              />
-            </div>
-            <div class="sm:col-span-2">
-              <label class="block text-xs text-slate-400 mb-1">Status</label>
-              <select id="manual-slot-status" class="w-full px-3 py-2.5 rounded-xl bg-asphalt border border-white/15 text-xs text-white">
-                <option value="Liberado">Liberado</option>
-                <option value="Reservado">Reservado</option>
-                <option value="Bloqueado">Bloqueado</option>
-              </select>
-            </div>
-            <div class="sm:col-span-2">
-              <button
-                type="submit"
-                class="w-full py-2.5 px-3 rounded-xl bg-gradient-to-r from-electric to-neonblue text-white font-bold text-xs uppercase tracking-wider shadow-neon hover:opacity-95 transition"
-              >
-                + Adicionar
-              </button>
-            </div>
-          </form>
-
-          <!-- Lista Editável dos Horários Manuais -->
-          <div id="manual-agenda-list" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3">
+          <!-- Grid dos 6 Slots de Upload -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5" id="photo-upload-slots-grid">
             <!-- Renderizado via JS -->
           </div>
         </div>
 
-        <!-- Tabela de Extrato Financeiro -->
-        <div class="p-5 rounded-2xl bg-surface border border-white/10">
-          <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
-            <h3 class="font-display text-xl font-bold uppercase text-white">Extrato Detalhado do Caixa</h3>
-            <div class="flex gap-2">
-              <button onclick="renderFinanceDashboard('all')" class="px-3 py-1.5 rounded-lg bg-asphalt border border-white/15 text-xs font-bold hover:border-neonblue">Todos</button>
-              <button onclick="renderFinanceDashboard('income')" class="px-3 py-1.5 rounded-lg bg-asphalt border border-white/15 text-xs font-bold text-emerald-400 hover:border-emerald-400">Entradas</button>
-              <button onclick="renderFinanceDashboard('expense')" class="px-3 py-1.5 rounded-lg bg-asphalt border border-white/15 text-xs font-bold text-barberred hover:border-barberred">Saídas</button>
+        <!-- ABA 2: CONTROLE MANUAL DE HORÁRIOS & AGENDAMENTOS -->
+        <div id="admin-tab-horarios" class="hidden p-5 sm:p-7 space-y-6">
+          <!-- Agendamentos Recebidos pelo Site -->
+          <div class="p-5 rounded-2xl bg-carddark border border-white/10">
+            <h3 class="font-display text-xl font-bold uppercase text-white mb-4 flex items-center justify-between">
+              <span>Agendamentos Recebidos pelo Site</span>
+              <span id="pending-bookings-badge" class="text-xs px-3 py-1 rounded-lg bg-electric/20 text-neonblue">0</span>
+            </h3>
+            <div id="admin-bookings-list" class="space-y-2.5 max-h-60 overflow-y-auto pr-1"></div>
+          </div>
+
+          <!-- Controle Manual de Horários do Barbeiro -->
+          <div class="p-5 rounded-2xl bg-carddark border border-neonblue/40 space-y-5">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-white/10 pb-4">
+              <div>
+                <span class="text-[11px] font-bold uppercase tracking-widest text-neonblue">Gestão Livre</span>
+                <h3 class="font-display text-xl font-bold uppercase text-white">
+                  Cadastrar / Bloquear Horários Manualmente
+                </h3>
+              </div>
+              <div class="flex items-center gap-2">
+                <label for="agenda-filter-date" class="text-xs text-slate-400">Filtrar Data:</label>
+                <input
+                  type="date"
+                  id="agenda-filter-date"
+                  onchange="renderManualAgenda()"
+                  class="px-3 py-1.5 rounded-xl bg-obsidian border border-white/15 text-xs text-white"
+                />
+                <button
+                  type="button"
+                  onclick="document.getElementById('agenda-filter-date').value=''; renderManualAgenda();"
+                  class="px-2.5 py-1.5 rounded-xl bg-white/5 hover:bg-white/10 text-xs text-slate-300 border border-white/10"
+                >
+                  Todos
+                </button>
+              </div>
+            </div>
+
+            <form onsubmit="addManualAgendaSlot(event)" class="grid grid-cols-1 sm:grid-cols-12 gap-3 items-end">
+              <div class="sm:col-span-3">
+                <label class="block text-xs text-slate-400 mb-1">Data</label>
+                <input type="date" id="manual-slot-date" required class="w-full px-3 py-2.5 rounded-xl bg-obsidian border border-white/15 text-xs text-white" />
+              </div>
+              <div class="sm:col-span-2">
+                <label class="block text-xs text-slate-400 mb-1">Horário (Ex: 16:45)</label>
+                <input type="text" id="manual-slot-time" required placeholder="16:45" maxlength="5" class="w-full px-3 py-2.5 rounded-xl bg-obsidian border border-white/15 text-xs text-white font-bold text-center" />
+              </div>
+              <div class="sm:col-span-3">
+                <label class="block text-xs text-slate-400 mb-1">Cliente / Observação</label>
+                <input type="text" id="manual-slot-client" required placeholder="Ex: Horário Livre / Kauã" class="w-full px-3 py-2.5 rounded-xl bg-obsidian border border-white/15 text-xs text-white" />
+              </div>
+              <div class="sm:col-span-2">
+                <label class="block text-xs text-slate-400 mb-1">Status</label>
+                <select id="manual-slot-status" class="w-full px-3 py-2.5 rounded-xl bg-obsidian border border-white/15 text-xs text-white">
+                  <option value="Liberado">Liberado</option>
+                  <option value="Reservado">Reservado</option>
+                  <option value="Bloqueado">Bloqueado</option>
+                </select>
+              </div>
+              <div class="sm:col-span-2">
+                <button type="submit" class="w-full py-2.5 px-3 rounded-xl bg-gradient-to-r from-electric to-neonblue text-white font-bold text-xs uppercase tracking-wider shadow-neon">
+                  + Adicionar
+                </button>
+              </div>
+            </form>
+
+            <div id="manual-agenda-list" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3"></div>
+          </div>
+        </div>
+
+        <!-- ABA 3: PAINEL FINANCEIRO COMPLETO -->
+        <div id="admin-tab-financeiro" class="hidden p-5 sm:p-7 space-y-7">
+          <!-- KPIs -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+            <div class="p-5 rounded-2xl bg-carddark border border-white/10">
+              <span class="text-xs font-bold uppercase tracking-wider text-slate-400">Faturamento (Entradas)</span>
+              <p id="kpi-income" class="font-display text-3xl font-bold text-emerald-400 mt-1">R$ 0,00</p>
+              <span id="kpi-count" class="text-xs text-slate-400 mt-1 block">0 atendimentos</span>
+            </div>
+
+            <div class="p-5 rounded-2xl bg-carddark border border-white/10">
+              <span class="text-xs font-bold uppercase tracking-wider text-slate-400">Despesas (Saídas)</span>
+              <p id="kpi-expense" class="font-display text-3xl font-bold text-barberred mt-1">R$ 0,00</p>
+              <span class="text-xs text-slate-400 mt-1 block">Produtos & custos</span>
+            </div>
+
+            <div class="p-5 rounded-2xl bg-gradient-to-br from-electric/25 to-carddark border border-neonblue/50 shadow-neon">
+              <span class="text-xs font-bold uppercase tracking-wider text-neonblue">Lucro Líquido</span>
+              <p id="kpi-profit" class="font-display text-3xl font-bold text-white mt-1">R$ 0,00</p>
+              <span class="text-xs text-neonblue/80 mt-1 block">Saldo líquido em caixa</span>
+            </div>
+
+            <div class="p-5 rounded-2xl bg-carddark border border-white/10">
+              <span class="text-xs font-bold uppercase tracking-wider text-slate-400">Ticket Médio</span>
+              <p id="kpi-ticket" class="font-display text-3xl font-bold text-silver mt-1">R$ 0,00</p>
+              <span class="text-xs text-slate-400 mt-1 block">Média por cliente</span>
             </div>
           </div>
 
-          <div class="overflow-x-auto">
-            <table class="w-full text-left border-collapse text-sm">
-              <thead>
-                <tr class="border-b border-white/10 text-slate-400 text-xs uppercase">
-                  <th class="py-3 px-3">Data</th>
-                  <th class="py-3 px-3">Descrição</th>
-                  <th class="py-3 px-3">Pagamento</th>
-                  <th class="py-3 px-3 text-right">Valor</th>
-                  <th class="py-3 px-3 text-center">Ação</th>
-                </tr>
-              </thead>
-              <tbody id="finance-transactions-tbody" class="divide-y divide-white/5">
-                <!-- Preenchido via JS -->
-              </tbody>
-            </table>
+          <!-- Formulário Lançamento + Gráfico -->
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+            <div class="lg:col-span-5 p-5 rounded-2xl bg-carddark border border-white/10 space-y-4">
+              <h3 class="font-display text-xl font-bold uppercase text-white flex items-center gap-2">
+                <i class="fa-solid fa-plus-circle text-neonblue"></i>
+                <span>Novo Lançamento no Caixa</span>
+              </h3>
+
+              <form onsubmit="addFinanceTransaction(event)" class="space-y-3.5">
+                <div class="grid grid-cols-2 gap-2">
+                  <label class="cursor-pointer">
+                    <input type="radio" name="tx-type" value="income" checked onchange="toggleTxTypeFields()" class="peer sr-only" />
+                    <div class="py-2.5 text-center rounded-xl border border-white/15 peer-checked:bg-emerald-600 peer-checked:border-emerald-400 text-xs font-bold uppercase">
+                      + Entrada (Corte)
+                    </div>
+                  </label>
+                  <label class="cursor-pointer">
+                    <input type="radio" name="tx-type" value="expense" onchange="toggleTxTypeFields()" class="peer sr-only" />
+                    <div class="py-2.5 text-center rounded-xl border border-white/15 peer-checked:bg-barberred peer-checked:border-red-400 text-xs font-bold uppercase">
+                      - Saída (Despesa)
+                    </div>
+                  </label>
+                </div>
+
+                <div id="tx-service-select-wrap">
+                  <label class="block text-xs text-slate-400 mb-1">Categoria / Serviço</label>
+                  <select id="tx-service-preset" onchange="applyPresetServicePrice()" class="w-full px-3.5 py-2.5 rounded-xl bg-obsidian border border-white/15 text-sm text-white"></select>
+                </div>
+
+                <div>
+                  <label class="block text-xs text-slate-400 mb-1">Descrição / Cliente</label>
+                  <input type="text" id="tx-description" required placeholder="Ex: Nevou - Cliente Marcos" class="w-full px-3.5 py-2.5 rounded-xl bg-obsidian border border-white/15 text-sm text-white" />
+                </div>
+
+                <div class="grid grid-cols-2 gap-3">
+                  <div>
+                    <label class="block text-xs text-slate-400 mb-1">Valor (R$)</label>
+                    <input type="number" step="0.01" min="0.01" id="tx-amount" required value="25.00" class="w-full px-3.5 py-2.5 rounded-xl bg-obsidian border border-white/15 text-sm text-white font-bold" />
+                  </div>
+                  <div>
+                    <label class="block text-xs text-slate-400 mb-1">Pagamento</label>
+                    <select id="tx-method" class="w-full px-3.5 py-2.5 rounded-xl bg-obsidian border border-white/15 text-sm text-white">
+                      <option value="Pix">Pix</option>
+                      <option value="Dinheiro">Dinheiro</option>
+                      <option value="Cartão">Cartão</option>
+                    </select>
+                  </div>
+                </div>
+
+                <button type="submit" class="w-full py-3 rounded-xl bg-gradient-to-r from-electric to-neonblue text-white font-bold text-sm uppercase tracking-wider shadow-neon">
+                  Salvar Movimentação
+                </button>
+              </form>
+            </div>
+
+            <div class="lg:col-span-7 p-5 rounded-2xl bg-carddark border border-white/10">
+              <div class="flex items-center justify-between mb-4">
+                <h3 class="font-display text-xl font-bold uppercase text-white">Faturamento por Serviço</h3>
+                <button type="button" onclick="exportFinanceCSV()" class="px-3 py-1.5 rounded-lg bg-electric/20 hover:bg-electric border border-neonblue/40 text-neonblue hover:text-white text-xs font-bold transition">
+                  <i class="fa-solid fa-file-csv mr-1"></i> Exportar CSV
+                </button>
+              </div>
+              <div id="finance-chart-bars" class="space-y-3"></div>
+            </div>
+          </div>
+
+          <!-- Extrato Detalhado -->
+          <div class="p-5 rounded-2xl bg-carddark border border-white/10">
+            <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+              <h3 class="font-display text-xl font-bold uppercase text-white">Histórico de Caixa</h3>
+              <div class="flex gap-2">
+                <button type="button" onclick="renderFinanceDashboard('all')" class="px-3 py-1.5 rounded-lg bg-obsidian border border-white/15 text-xs font-bold hover:border-neonblue">Todos</button>
+                <button type="button" onclick="renderFinanceDashboard('income')" class="px-3 py-1.5 rounded-lg bg-obsidian border border-white/15 text-xs font-bold text-emerald-400 hover:border-emerald-400">Entradas</button>
+                <button type="button" onclick="renderFinanceDashboard('expense')" class="px-3 py-1.5 rounded-lg bg-obsidian border border-white/15 text-xs font-bold text-barberred hover:border-barberred">Saídas</button>
+              </div>
+            </div>
+
+            <div class="overflow-x-auto">
+              <table class="w-full text-left border-collapse text-sm">
+                <thead>
+                  <tr class="border-b border-white/10 text-slate-400 text-xs uppercase">
+                    <th class="py-3 px-3">Data</th>
+                    <th class="py-3 px-3">Descrição</th>
+                    <th class="py-3 px-3">Pagamento</th>
+                    <th class="py-3 px-3 text-right">Valor</th>
+                    <th class="py-3 px-3 text-center">Ação</th>
+                  </tr>
+                </thead>
+                <tbody id="finance-transactions-tbody" class="divide-y divide-white/5"></tbody>
+              </table>
+            </div>
           </div>
         </div>
       </div>
     </div>
   </div>
 
-  <!-- SCRIPT COMPLETO DA APLICAÇÃO -->
+  <!-- SCRIPT PRINCIPAL -->
   <script>
     // =========================================================================
-    // 1. DADOS OFICIAIS DA BARBEARIA NEGUIN DO CORTE
+    // 1. CONSTANTES E CATÁLOGO OFICIAL
     // =========================================================================
     const BARBERSHOP_PHONE = '5522997129948';
     const BARBERSHOP_INSTAGRAM = 'https://www.instagram.com/_neguinh.du.corte?knvt=MjFsYW9vYjBqN2dq';
@@ -1142,13 +1026,399 @@
       { id: 'cor-corte', name: 'Cor + Corte', price: 75.00, tag: 'Transformação', icon: 'fa-palette' }
     ];
 
-    // Formatação Moeda BRL
-    function formatBRL(value) {
-      return Number(value).toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
+    const GALLERY_CARDS_DATA = [
+      {
+        key: 'reflexo',
+        category: 'reflexo',
+        title: 'Reflexo',
+        serviceName: 'Reflexo',
+        price: 85.00,
+        badge: 'Destaque',
+        desc: 'Luzes/reflexo alinhado com contraste marcante e degradê limpo nas laterais e nuca.'
+      },
+      {
+        key: 'corte',
+        category: 'corte',
+        title: 'Corte',
+        serviceName: 'Corte',
+        price: 25.00,
+        badge: 'Clássico',
+        desc: 'Disfarce limpo nas laterais e nuca, topo texturizado e contorno na navalha.'
+      },
+      {
+        key: 'nevou1',
+        category: 'nevou',
+        title: 'Nevou',
+        serviceName: 'Nevou',
+        price: 90.00,
+        badge: 'Platinado',
+        desc: 'Descoloração global branquinha uniforme sem manchas e pezinho marcado.'
+      },
+      {
+        key: 'nevou2',
+        category: 'nevou',
+        title: 'Nevou Pro',
+        serviceName: 'Nevou',
+        price: 90.00,
+        badge: 'Acabamento',
+        desc: 'Cobertura completa da raiz às pontas com textura natural e corte alinhado.'
+      }
+    ];
+
+    const PHOTO_SLOTS_META = [
+      { key: 'logo', label: 'Logo Principal (NEGUIN DO CORTE)', hint: 'Aparece no topo, hero 3D e rodapé' },
+      { key: 'tabela', label: 'Tabela Oficial de Preços', hint: 'Banner azul com todos os valores' },
+      { key: 'reflexo', label: 'Quadro 1: Reflexo (R$ 85,00)', hint: 'Foto do cliente com reflexo alinhado' },
+      { key: 'corte', label: 'Quadro 2: Corte (R$ 25,00)', hint: 'Foto do cliente com degradê limpo' },
+      { key: 'nevou1', label: 'Quadro 3: Nevou (R$ 90,00)', hint: 'Foto 1 do cliente platinado' },
+      { key: 'nevou2', label: 'Quadro 4: Nevou Pro (R$ 90,00)', hint: 'Foto 2 do cliente platinado' }
+    ];
+
+    function formatBRL(val) {
+      return Number(val || 0).toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
     }
 
     // =========================================================================
-    // 2. RENDERIZAÇÃO DO CATÁLOGO E CHECKBOXES DE AGENDAMENTO
+    // 2. SISTEMA DE IMAGENS (EMBUTIDAS + LOCALSTORAGE + FALLBACK SVG VETORIAL)
+    // =========================================================================
+    function loadStoredImages() {
+      try {
+        const saved = JSON.parse(localStorage.getItem('neguin_custom_images') || '{}');
+        Object.keys(window.BARBER_IMAGES).forEach(key => {
+          if (saved[key] && !window.BARBER_IMAGES[key]) {
+            window.BARBER_IMAGES[key] = saved[key];
+          }
+        });
+      } catch (e) {
+        console.warn('Erro ao ler imagens salvas:', e);
+      }
+    }
+
+    function getFallbackSVG(key) {
+      if (key === 'logo') {
+        return `
+          <svg viewBox="0 0 400 400" class="w-full h-full" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <radialGradient id="bgGrad" cx="50%" cy="50%" r="55%">
+                <stop offset="0%" stop-color="#0d1b3e"/>
+                <stop offset="100%" stop-color="#05070c"/>
+              </radialGradient>
+              <linearGradient id="metalGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+                <stop offset="0%" stop-color="#ffffff"/>
+                <stop offset="50%" stop-color="#cbd5e1"/>
+                <stop offset="100%" stop-color="#64748b"/>
+              </linearGradient>
+            </defs>
+            <rect width="400" height="400" fill="url(#bgGrad)"/>
+            <circle cx="200" cy="200" r="165" fill="none" stroke="#00a2ff" stroke-width="5" stroke-dasharray="14 6"/>
+            <circle cx="200" cy="200" r="150" fill="none" stroke="#ffffff" stroke-width="2" opacity="0.35"/>
+            <!-- Coroa -->
+            <path d="M145 105 L162 72 L200 95 L238 72 L255 105 Z" fill="url(#metalGrad)" stroke="#00a2ff" stroke-width="2"/>
+            <!-- Barber Pole Mini -->
+            <rect x="65" y="135" width="22" height="120" rx="11" fill="#ffffff" stroke="#00a2ff" stroke-width="2"/>
+            <path d="M65 155 L87 175 M65 185 L87 205 M65 215 L87 235" stroke="#e6192e" stroke-width="8"/>
+            <path d="M65 170 L87 190 M65 200 L87 220" stroke="#0066ff" stroke-width="8"/>
+            <!-- Tipografia -->
+            <text x="200" y="198" text-anchor="middle" font-family="Oswald, sans-serif" font-weight="700" font-size="64" fill="url(#metalGrad)" letter-spacing="2">NEGUIN</text>
+            <text x="200" y="246" text-anchor="middle" font-family="Oswald, sans-serif" font-weight="700" font-size="38" fill="#00a2ff" letter-spacing="3">DO CORTE</text>
+            <!-- Navalha / Tesoura -->
+            <path d="M135 282 L265 282" stroke="#ffffff" stroke-width="4" stroke-linecap="round"/>
+            <text x="200" y="314" text-anchor="middle" font-family="Inter, sans-serif" font-weight="700" font-size="13" fill="#94a3b8" letter-spacing="2">QUALIDADE NO CORTE, SEMPRE!!</text>
+          </svg>
+        `;
+      }
+
+      if (key === 'tabela') {
+        const rowsSvg = SERVICES_CATALOG.map((s, idx) => {
+          const y = 115 + idx * 36;
+          return `
+            <rect x="28" y="${y - 22}" width="344" height="28" rx="8" fill="#0b132b" stroke="#0066ff" stroke-width="1.2"/>
+            <text x="42" y="${y - 3}" font-family="Oswald, sans-serif" font-weight="700" font-size="15" fill="#ffffff">${s.name.toUpperCase()}</text>
+            <text x="358" y="${y - 3}" text-anchor="end" font-family="Oswald, sans-serif" font-weight="700" font-size="15" fill="#00a2ff">${formatBRL(s.price)}</text>
+          `;
+        }).join('');
+
+        return `
+          <svg viewBox="0 0 400 530" class="w-full h-full" xmlns="http://www.w3.org/2000/svg">
+            <rect width="400" height="530" fill="#05070c"/>
+            <rect x="10" y="10" width="380" height="510" rx="20" fill="none" stroke="#00a2ff" stroke-width="3"/>
+            <text x="200" y="54" text-anchor="middle" font-family="Oswald, sans-serif" font-weight="700" font-size="34" fill="#ffffff">NEGUIN DO CORTE</text>
+            <text x="200" y="76" text-anchor="middle" font-family="Inter, sans-serif" font-weight="700" font-size="11" fill="#00a2ff" letter-spacing="3">TABELA OFICIAL DE SERVIÇOS</text>
+            ${rowsSvg}
+            <text x="200" y="498" text-anchor="middle" font-family="Oswald, sans-serif" font-style="italic" font-size="17" fill="#ffffff">Qualidade no corte, sempre!!</text>
+          </svg>
+        `;
+      }
+
+      const titles = {
+        reflexo: { name: 'REFLEXO ALINHADO', price: 'R$ 85,00', sub: 'Luzes & Degradê na Régua' },
+        corte: { name: 'CORTE DISFARÇADO', price: 'R$ 25,00', sub: 'Acabamento Navalhado' },
+        nevou1: { name: 'NEVOU GLOBAL', price: 'R$ 90,00', sub: 'Platinado Branco Neve' },
+        nevou2: { name: 'NEVOU PRO', price: 'R$ 90,00', sub: 'Textura & Contorno Limpo' }
+      };
+      const info = titles[key] || { name: 'ESTILO', price: '', sub: 'NEGUIN DO CORTE' };
+
+      return `
+        <svg viewBox="0 0 400 520" class="w-full h-full" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="cardGrad-${key}" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#0b1530"/>
+              <stop offset="55%" stop-color="#060913"/>
+              <stop offset="100%" stop-color="#003380"/>
+            </linearGradient>
+          </defs>
+          <rect width="400" height="520" fill="url(#cardGrad-${key})"/>
+          <circle cx="200" cy="195" r="78" fill="#0066ff" fill-opacity="0.14" stroke="#00a2ff" stroke-width="2" stroke-dasharray="8 5"/>
+          <path d="M172 175 L228 215 M228 175 L172 215" stroke="#ffffff" stroke-width="4" stroke-linecap="round"/>
+          <circle cx="168" cy="172" r="10" fill="none" stroke="#00a2ff" stroke-width="3"/>
+          <circle cx="168" cy="218" r="10" fill="none" stroke="#00a2ff" stroke-width="3"/>
+          <text x="200" y="318" text-anchor="middle" font-family="Oswald, sans-serif" font-weight="700" font-size="30" fill="#ffffff">${info.name}</text>
+          <text x="200" y="346" text-anchor="middle" font-family="Inter, sans-serif" font-weight="600" font-size="13" fill="#00a2ff">${info.sub}</text>
+          <rect x="85" y="376" width="230" height="34" rx="10" fill="#0066ff" fill-opacity="0.22" stroke="#00a2ff" stroke-width="1"/>
+          <text x="200" y="398" text-anchor="middle" font-family="Inter, sans-serif" font-weight="700" font-size="11" fill="#e2e8f0">Toque em "Painel & Fotos" para inserir foto real</text>
+        </svg>
+      `;
+    }
+
+    function renderMediaElement(key, altText, imgClass = 'w-full h-full object-cover') {
+      const src = window.BARBER_IMAGES[key];
+      if (src && src.trim().length > 10) {
+        return `<img src="${src}" alt="${altText}" class="${imgClass}" />`;
+      }
+      return getFallbackSVG(key);
+    }
+
+    function refreshAllVisualSlots() {
+      // Navbar mini logo
+      const navLogo = document.getElementById('nav-logo-box');
+      if (navLogo) navLogo.innerHTML = renderMediaElement('logo', 'Logo NEGUIN DO CORTE');
+
+      // Hero card logo
+      const heroLogo = document.getElementById('hero-logo-container');
+      if (heroLogo) {
+        heroLogo.innerHTML = `
+          ${renderMediaElement('logo', 'NEGUIN DO CORTE - Logo Principal')}
+          <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent flex items-end justify-between p-5 pointer-events-none">
+            <div>
+              <span class="px-3 py-1 rounded-lg bg-electric text-white text-xs font-bold uppercase tracking-wider">Oficial</span>
+              <p class="font-display text-xl text-white mt-1">NEGUIN DO CORTE</p>
+            </div>
+            <span class="w-10 h-10 rounded-xl bg-white/15 backdrop-blur-md flex items-center justify-center text-white border border-white/20">
+              <i class="fa-solid fa-expand"></i>
+            </span>
+          </div>
+        `;
+      }
+
+      // Footer logo
+      const footerLogo = document.getElementById('footer-logo-box');
+      if (footerLogo) footerLogo.innerHTML = renderMediaElement('logo', 'Logo Rodapé');
+
+      // Tabela oficial banner
+      const tabelaBox = document.getElementById('tabela-image-container');
+      if (tabelaBox) {
+        tabelaBox.innerHTML = `
+          ${renderMediaElement('tabela', 'Tabela Oficial NEGUIN DO CORTE')}
+          <div class="absolute bottom-4 inset-x-4 py-3 px-4 rounded-xl bg-black/85 backdrop-blur-md border border-neonblue/50 flex items-center justify-between pointer-events-none">
+            <span class="text-xs sm:text-sm font-bold text-white flex items-center gap-2">
+              <i class="fa-solid fa-expand text-neonblue"></i>
+              Toque para ampliar a tabela oficial
+            </span>
+            <span class="text-xs font-extrabold text-neonblue uppercase">HD</span>
+          </div>
+        `;
+      }
+
+      // Os 4 Quadros da Galeria
+      renderGalleryCards();
+      initTiltCards();
+    }
+
+    function renderGalleryCards() {
+      const grid = document.getElementById('gallery-grid');
+      if (!grid) return;
+
+      grid.innerHTML = '';
+      GALLERY_CARDS_DATA.forEach(card => {
+        const div = document.createElement('div');
+        div.dataset.category = card.category;
+        div.className = 'gallery-item tilt-card group rounded-3xl bg-obsidian border border-white/15 hover:border-neonblue overflow-hidden shadow-xl flex flex-col justify-between';
+
+        div.innerHTML = `
+          <div>
+            <div class="relative aspect-[3/4] overflow-hidden bg-black cursor-pointer"
+                 onclick="openLightboxByKey('${card.key}', '${card.title} — ${formatBRL(card.price)}', '${card.desc}')">
+              <div class="w-full h-full group-hover:scale-105 transition-transform duration-500">
+                ${renderMediaElement(card.key, card.title)}
+              </div>
+              <div class="absolute top-3 left-3 px-3 py-1 rounded-xl bg-electric/95 backdrop-blur-md text-white font-display font-bold text-sm shadow-neon">
+                ${formatBRL(card.price)}
+              </div>
+              <button
+                type="button"
+                aria-label="Ampliar ${card.title}"
+                class="absolute top-3 right-3 w-9 h-9 rounded-xl bg-black/65 backdrop-blur-md text-white flex items-center justify-center border border-white/20 hover:bg-neonblue transition"
+              >
+                <i class="fa-solid fa-magnifying-glass-plus text-sm"></i>
+              </button>
+            </div>
+            <div class="p-5 tilt-card-inner">
+              <div class="flex items-center justify-between">
+                <h3 class="font-display text-2xl font-bold uppercase text-white">${card.title}</h3>
+                <span class="text-xs font-bold px-2.5 py-1 rounded-lg bg-neonblue/15 text-neonblue border border-neonblue/30">${card.badge}</span>
+              </div>
+              <p class="text-slate-400 text-sm mt-2 leading-relaxed">${card.desc}</p>
+            </div>
+          </div>
+          <div class="px-5 pb-5">
+            <button
+              type="button"
+              onclick="selectServiceAndScroll('${card.serviceName}')"
+              class="w-full py-3 rounded-xl bg-gradient-to-r from-electric to-neonblue hover:opacity-95 text-white font-bold text-sm uppercase tracking-wider shadow-neon transition flex items-center justify-center gap-2"
+            >
+              <i class="fa-solid fa-scissors"></i>
+              <span>Agendar este estilo</span>
+            </button>
+          </div>
+        `;
+        grid.appendChild(div);
+      });
+    }
+
+    // =========================================================================
+    // 3. UPLOAD, COMPRESSÃO BASE64 E EXPORTAÇÃO DO INDEX.HTML DEFINITIVO
+    // =========================================================================
+    function renderPhotoUploadSlots() {
+      const container = document.getElementById('photo-upload-slots-grid');
+      if (!container) return;
+
+      container.innerHTML = '';
+      PHOTO_SLOTS_META.forEach(slot => {
+        const hasPhoto = Boolean(window.BARBER_IMAGES[slot.key] && window.BARBER_IMAGES[slot.key].length > 10);
+        const card = document.createElement('div');
+        card.className = 'p-4 rounded-2xl bg-carddark border border-white/15 flex flex-col justify-between gap-3';
+        card.innerHTML = `
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-2">
+              <h4 class="font-display text-base font-bold uppercase text-white">${slot.label}</h4>
+              <span class="text-[10px] font-bold px-2 py-0.5 rounded-md ${hasPhoto ? 'bg-emerald-500/20 text-emerald-400' : 'bg-white/10 text-slate-400'}">
+                ${hasPhoto ? 'Foto Carregada' : 'Padrão'}
+              </span>
+            </div>
+            <p class="text-xs text-slate-400 mb-3">${slot.hint}</p>
+            <div class="w-full aspect-[4/3] rounded-xl overflow-hidden bg-black border border-white/10 flex items-center justify-center">
+              ${renderMediaElement(slot.key, slot.label)}
+            </div>
+          </div>
+
+          <div class="flex items-center gap-2 pt-1">
+            <label class="flex-1 cursor-pointer py-2.5 px-3 rounded-xl bg-electric hover:bg-neonblue text-white text-xs font-bold uppercase tracking-wider text-center transition shadow-neon">
+              <i class="fa-solid fa-upload mr-1.5"></i> Escolher Foto
+              <input type="file" accept="image/*" class="hidden" onchange="handleSlotImageUpload(event, '${slot.key}')" />
+            </label>
+            ${hasPhoto ? `
+              <button type="button" onclick="removeSlotImage('${slot.key}')" class="py-2.5 px-3 rounded-xl bg-white/5 hover:bg-barberred text-slate-300 hover:text-white text-xs font-bold transition" title="Remover foto">
+                <i class="fa-solid fa-trash"></i>
+              </button>
+            ` : ''}
+          </div>
+        `;
+        container.appendChild(card);
+      });
+    }
+
+    function handleSlotImageUpload(event, key) {
+      const file = event.target.files && event.target.files[0];
+      if (!file) return;
+
+      const reader = new FileReader();
+      reader.onload = function(e) {
+        const img = new Image();
+        img.onload = function() {
+          // Redimensiona e comprime para manter o index.html leve e rápido no Render
+          const maxDim = 900;
+          let width = img.width;
+          let height = img.height;
+
+          if (width > maxDim || height > maxDim) {
+            if (width > height) {
+              height = Math.round((height * maxDim) / width);
+              width = maxDim;
+            } else {
+              width = Math.round((width * maxDim) / height);
+              height = maxDim;
+            }
+          }
+
+          const canvas = document.createElement('canvas');
+          canvas.width = width;
+          canvas.height = height;
+          const ctx = canvas.getContext('2d');
+          ctx.drawImage(img, 0, 0, width, height);
+
+          const compressedDataUrl = canvas.toDataURL('image/jpeg', 0.84);
+          window.BARBER_IMAGES[key] = compressedDataUrl;
+
+          try {
+            localStorage.setItem('neguin_custom_images', JSON.stringify(window.BARBER_IMAGES));
+          } catch (storageErr) {
+            console.warn('Limite de localStorage atingido, mas a imagem está pronta para exportação:', storageErr);
+          }
+
+          refreshAllVisualSlots();
+          renderPhotoUploadSlots();
+          showToast('Foto Adicionada!', 'Imagem aplicada no quadro. Clique em "Baixar index.html Definitivo" para salvar no arquivo.');
+        };
+        img.src = e.target.result;
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function removeSlotImage(key) {
+      window.BARBER_IMAGES[key] = '';
+      localStorage.setItem('neguin_custom_images', JSON.stringify(window.BARBER_IMAGES));
+      refreshAllVisualSlots();
+      renderPhotoUploadSlots();
+      showToast('Foto Removida', 'O quadro voltou para o visual padrão.');
+    }
+
+    function exportCompleteHTMLWithImages() {
+      // Clona o documento atual e limpa modais abertos/estado temporário
+      const docClone = document.documentElement.cloneNode(true);
+
+      // Fecha modais no HTML exportado
+      const adminModal = docClone.querySelector('#admin-modal');
+      if (adminModal) adminModal.classList.add('hidden');
+      const lightboxModal = docClone.querySelector('#lightbox-modal');
+      if (lightboxModal) lightboxModal.classList.add('hidden');
+
+      // Injeta todas as imagens Base64 dentro do script #embedded-images-script
+      const embeddedScript = docClone.querySelector('#embedded-images-script');
+      if (embeddedScript) {
+        embeddedScript.textContent = `\n    window.BARBER_IMAGES = ${JSON.stringify(window.BARBER_IMAGES)};\n  `;
+      }
+
+      // Limpa o canvas 3D clonado para que seja recriado limpo ao abrir no Render
+      const canvasContainer = docClone.querySelector('#hero-canvas-container');
+      if (canvasContainer) canvasContainer.innerHTML = '';
+
+      const finalHTML = '<!DOCTYPE html>\n' + docClone.outerHTML;
+      const blob = new Blob([finalHTML], { type: 'text/html;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'index.html';
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+
+      showToast('Download Concluído!', 'Arquivo index.html definitivo gerado com todas as suas fotos embutidas!');
+    }
+
+    // =========================================================================
+    // 4. CATÁLOGO DE SERVIÇOS E FORMULÁRIO DE AGENDAMENTO
     // =========================================================================
     function renderCatalogAndBooking() {
       const listContainer = document.getElementById('services-list-container');
@@ -1159,10 +1429,10 @@
       bookingCheckboxes.innerHTML = '';
       presetSelect.innerHTML = '';
 
-      SERVICES_CATALOG.forEach((service) => {
-        // Card na Tabela de Preços
+      SERVICES_CATALOG.forEach((service, idx) => {
+        // Linha na Tabela Oficial
         const row = document.createElement('div');
-        row.className = 'group rounded-2xl bg-surface/90 hover:bg-electric/20 border border-white/10 hover:border-neonblue p-4 sm:px-6 flex items-center justify-between gap-4 transition-all cursor-pointer shadow-md';
+        row.className = 'group rounded-2xl bg-carddark/95 hover:bg-electric/20 border border-white/10 hover:border-neonblue p-4 sm:px-6 flex items-center justify-between gap-4 transition-all cursor-pointer shadow-md';
         row.onclick = () => selectServiceAndScroll(service.name);
         row.innerHTML = `
           <div class="flex items-center gap-3.5">
@@ -1185,12 +1455,12 @@
         `;
         listContainer.appendChild(row);
 
-        // Checkbox no Formulário de Agendamento
+        // Checkbox no Agendamento (deixa "Corte" pré-marcado por padrão para facilitar)
         const label = document.createElement('label');
         label.className = 'cursor-pointer select-none';
         label.innerHTML = `
-          <input type="checkbox" value="${service.name}" data-price="${service.price}" onchange="updateBookingTotal()" class="booking-service-cb peer sr-only" />
-          <div class="p-3.5 rounded-xl bg-surface border border-white/15 peer-checked:border-neonblue peer-checked:bg-electric/20 flex items-center justify-between transition">
+          <input type="checkbox" value="${service.name}" data-price="${service.price}" ${idx === 0 ? 'checked' : ''} onchange="onServicesSelectionChange()" class="booking-service-cb peer sr-only" />
+          <div class="p-3.5 rounded-xl bg-carddark border border-white/15 peer-checked:border-neonblue peer-checked:bg-electric/20 flex items-center justify-between transition">
             <span class="text-sm font-semibold text-white">${service.name}</span>
             <span class="text-sm font-display font-bold text-neonblue">${formatBRL(service.price)}</span>
           </div>
@@ -1205,44 +1475,24 @@
         presetSelect.appendChild(opt);
       });
 
-      // Define data mínima como hoje no agendamento
+      // Data padrão = hoje
       const dateInput = document.getElementById('booking-date');
       const todayISO = new Date().toISOString().split('T')[0];
       dateInput.value = todayISO;
       dateInput.min = todayISO;
 
-      // Sincroniza relógio com campo de texto manual
-      const timePicker = document.getElementById('booking-time');
-      const timeManual = document.getElementById('booking-time-manual');
-      if (timePicker && timeManual) {
-        timeManual.value = timePicker.value;
-        timePicker.addEventListener('input', () => {
-          timeManual.value = timePicker.value;
-        });
-      }
+      onServicesSelectionChange();
+      renderPublicAvailableSlots();
     }
 
-    // Formata e sincroniza digitação manual de horário (ex: 1430 -> 14:30)
-    function syncManualTimeInput(inputEl) {
-      let digits = inputEl.value.replace(/\D/g, '').slice(0, 4);
-      if (digits.length >= 3) {
-        inputEl.value = `${digits.slice(0, 2)}:${digits.slice(2)}`;
-      } else {
-        inputEl.value = digits;
-      }
-
-      if (/^([01]\d|2[0-3]):([0-5]\d)$/.test(inputEl.value)) {
-        document.getElementById('booking-time').value = inputEl.value;
-      }
-    }
-
-    function updateBookingTotal() {
+    function onServicesSelectionChange() {
       const checked = document.querySelectorAll('.booking-service-cb:checked');
       let total = 0;
       checked.forEach(cb => {
         total += parseFloat(cb.dataset.price || 0);
       });
       document.getElementById('booking-total-display').textContent = formatBRL(total);
+      updateWhatsAppBookingLink();
     }
 
     function selectServiceAndScroll(serviceName) {
@@ -1252,79 +1502,201 @@
           cb.checked = true;
         }
       });
-      updateBookingTotal();
+      onServicesSelectionChange();
       document.getElementById('agendamento').scrollIntoView({ behavior: 'smooth' });
       showToast('Serviço Selecionado', `${serviceName} adicionado ao seu agendamento!`);
     }
 
+    // Sincronização do Horário Manual
+    function handleManualTimeTyping(inputEl) {
+      let digits = inputEl.value.replace(/\D/g, '').slice(0, 4);
+      if (digits.length >= 3) {
+        inputEl.value = `${digits.slice(0, 2)}:${digits.slice(2)}`;
+      } else {
+        inputEl.value = digits;
+      }
+
+      if (/^([01]\d|2[0-3]):([0-5]\d)$/.test(inputEl.value)) {
+        document.getElementById('booking-time-picker').value = inputEl.value;
+      }
+      updateWhatsAppBookingLink();
+    }
+
+    function handleTimePickerChange(pickerEl) {
+      document.getElementById('booking-time-manual').value = pickerEl.value;
+      updateWhatsAppBookingLink();
+    }
+
+    function onBookingDateChange() {
+      renderPublicAvailableSlots();
+      updateWhatsAppBookingLink();
+    }
+
+    function renderPublicAvailableSlots() {
+      const selectedDate = document.getElementById('booking-date').value;
+      const wrap = document.getElementById('public-available-slots-wrap');
+      const list = document.getElementById('public-available-slots');
+      if (!wrap || !list) return;
+
+      const agenda = JSON.parse(localStorage.getItem('neguin_manual_agenda') || '[]');
+      const slotsForDate = agenda.filter(s => s.date === selectedDate && s.status === 'Liberado');
+
+      if (slotsForDate.length === 0) {
+        wrap.classList.add('hidden');
+        return;
+      }
+
+      wrap.classList.remove('hidden');
+      list.innerHTML = '';
+      slotsForDate.forEach(slot => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'px-3 py-1.5 rounded-lg bg-emerald-500/15 hover:bg-emerald-500 border border-emerald-500/40 text-emerald-300 hover:text-white text-xs font-bold transition';
+        btn.textContent = `${slot.time} • Livre`;
+        btn.onclick = () => {
+          document.getElementById('booking-time-manual').value = slot.time;
+          if (/^([01]\d|2[0-3]):([0-5]\d)$/.test(slot.time)) {
+            document.getElementById('booking-time-picker').value = slot.time;
+          }
+          updateWhatsAppBookingLink();
+          showToast('Horário Aplicado', `Horário ${slot.time} selecionado!`);
+        };
+        list.appendChild(btn);
+      });
+    }
+
     // =========================================================================
-    // 3. AGENDAMENTO & INTEGRAÇÃO WHATSAPP
+    // 5. BOTÃO WHATSAPP 100% FUNCIONAL (LINK REAL ATUALIZADO EM TEMPO REAL)
     // =========================================================================
-    function getSelectedBookingDetails() {
+    function buildBookingDataAndMessage() {
       const checked = Array.from(document.querySelectorAll('.booking-service-cb:checked'));
       const services = checked.map(cb => cb.value);
       const total = checked.reduce((acc, cb) => acc + parseFloat(cb.dataset.price || 0), 0);
       const name = document.getElementById('client-name').value.trim();
       const phone = document.getElementById('client-phone').value.trim();
-      const date = document.getElementById('booking-date').value;
-      const manualText = document.getElementById('booking-time-manual').value.trim();
-      const pickerVal = document.getElementById('booking-time').value;
-      const time = /^([01]\d|2[0-3]):([0-5]\d)$/.test(manualText) ? manualText : (manualText || pickerVal);
-      return { services, total, name, phone, date, time };
+      const dateRaw = document.getElementById('booking-date').value;
+      const dateFormatted = dateRaw ? dateRaw.split('-').reverse().join('/') : 'Hoje';
+      const time = document.getElementById('booking-time-manual').value.trim() || document.getElementById('booking-time-picker').value || 'A combinar';
+      const notes = document.getElementById('booking-notes').value.trim();
+
+      const servicesText = services.length > 0 ? services.join(', ') : 'Corte (R$ 25,00)';
+      const totalText = formatBRL(services.length > 0 ? total : 25.00);
+
+      let msg = `Salve *NEGUIN DO CORTE*! 💈✂️\n\n`;
+      msg += `Quero confirmar meu agendamento:\n`;
+      msg += `👤 *Cliente:* ${name || 'Cliente pelo Site'}\n`;
+      if (phone) msg += `📱 *Contato:* ${phone}\n`;
+      msg += `🔥 *Serviços:* ${servicesText}\n`;
+      msg += `📅 *Data:* ${dateFormatted}\n`;
+      msg += `⏰ *Horário:* ${time}\n`;
+      if (notes) msg += `📝 *Obs:* ${notes}\n`;
+      msg += `💰 *Total:* ${totalText}`;
+
+      return {
+        name,
+        phone,
+        services: services.length > 0 ? services : ['Corte'],
+        total: services.length > 0 ? total : 25.00,
+        dateRaw,
+        dateFormatted,
+        time,
+        notes,
+        message: msg,
+        apiUrl: `https://api.whatsapp.com/send?phone=${BARBERSHOP_PHONE}&text=${encodeURIComponent(msg)}`,
+        waMeUrl: `https://wa.me/${BARBERSHOP_PHONE}?text=${encodeURIComponent(msg)}`
+      };
     }
 
-    function handleBookingSubmit(e) {
-      e.preventDefault();
-      const details = getSelectedBookingDetails();
-      if (details.services.length === 0) {
-        showToast('Atenção', 'Selecione pelo menos 1 serviço da lista.', true);
-        return;
-      }
-      if (!details.time) {
-        showToast('Horário Obrigatório', 'Informe o horário desejado para o corte.', true);
-        return;
-      }
+    function updateWhatsAppBookingLink() {
+      const data = buildBookingDataAndMessage();
+      const btn = document.getElementById('btnConfirmarWhats');
+      const altLink = document.getElementById('alt-wa-me-link');
+      if (btn) btn.href = data.apiUrl;
+      if (altLink) altLink.href = data.waMeUrl;
+    }
 
+    function persistBookingInLocalStorage(data) {
       const bookings = JSON.parse(localStorage.getItem('neguin_bookings') || '[]');
       bookings.unshift({
         id: Date.now(),
-        ...details,
-        status: 'Pendente'
+        name: data.name || 'Cliente Site',
+        phone: data.phone,
+        services: data.services,
+        total: data.total,
+        date: data.dateRaw,
+        time: data.time,
+        status: 'Confirmado'
       });
       localStorage.setItem('neguin_bookings', JSON.stringify(bookings));
 
-      // Também registra na agenda manual do barbeiro como Reservado
       const agenda = JSON.parse(localStorage.getItem('neguin_manual_agenda') || '[]');
       agenda.unshift({
         id: Date.now() + 1,
-        date: details.date,
-        time: details.time,
-        client: `${details.name} (${details.services.join(' + ')})`,
+        date: data.dateRaw,
+        time: data.time,
+        client: `${data.name || 'Cliente'} (${data.services.join(' + ')})`,
         status: 'Reservado'
       });
       localStorage.setItem('neguin_manual_agenda', JSON.stringify(agenda));
-
-      showToast('Horário Reservado!', `Agendamento confirmado para ${details.name} às ${details.time}.`);
-      renderAdminBookings();
-      renderManualAgenda();
     }
 
-    function sendBookingToWhatsApp() {
-      const details = getSelectedBookingDetails();
-      if (details.services.length === 0) {
-        showToast('Selecione um serviço', 'Escolha pelo menos um corte ou serviço antes de enviar.', true);
+    function handleConfirmWhatsAppClick(event) {
+      updateWhatsAppBookingLink();
+      const data = buildBookingDataAndMessage();
+
+      if (!data.name) {
+        event.preventDefault();
+        const nameInput = document.getElementById('client-name');
+        nameInput.focus();
+        showToast('Preencha seu Nome', 'Digite seu nome ou apelido antes de confirmar no WhatsApp.', true);
+        return false;
+      }
+
+      if (!data.time || data.time.length < 4) {
+        event.preventDefault();
+        const timeInput = document.getElementById('booking-time-manual');
+        timeInput.focus();
+        showToast('Informe o Horário', 'Digite o horário desejado (ex: 15:30).', true);
+        return false;
+      }
+
+      // Salva automaticamente na agenda do barbeiro e mostra card de confirmação
+      persistBookingInLocalStorage(data);
+      const confirmCard = document.getElementById('booking-confirmation-card');
+      const summaryEl = document.getElementById('booking-confirmation-summary');
+      if (confirmCard && summaryEl) {
+        summaryEl.textContent = `${data.name} • ${data.services.join(', ')} em ${data.dateFormatted} às ${data.time} (${formatBRL(data.total)}).`;
+        confirmCard.classList.remove('hidden');
+      }
+
+      // Deixa o navegador seguir o href nativo (<a target="_blank">) sem bloqueio de popup!
+      return true;
+    }
+
+    function saveBookingOnly() {
+      const data = buildBookingDataAndMessage();
+      if (!data.name) {
+        document.getElementById('client-name').focus();
+        showToast('Nome Obrigatório', 'Digite seu nome para salvar o horário.', true);
         return;
       }
-      const clientName = details.name || 'Cliente';
-      const formattedDate = details.date ? details.date.split('-').reverse().join('/') : 'Hoje';
-      const message = `Salve *NEGUIN DO CORTE*! 💈✂️\n\nQuero agendar um horário:\n👤 *Cliente:* ${clientName}\n🔥 *Serviços:* ${details.services.join(', ')}\n📅 *Data:* ${formattedDate}\n⏰ *Horário:* ${details.time}\n💰 *Valor Total:* ${formatBRL(details.total)}`;
+      persistBookingInLocalStorage(data);
+      showToast('Salvo na Agenda!', `Horário ${data.time} reservado para ${data.name}.`);
+    }
 
-      const url = `https://wa.me/${BARBERSHOP_PHONE}?text=${encodeURIComponent(message)}`;
-      window.open(url, '_blank', 'noopener,noreferrer');
+    function copyBookingMessage() {
+      const data = buildBookingDataAndMessage();
+      const tempArea = document.createElement('textarea');
+      tempArea.value = data.message;
+      document.body.appendChild(tempArea);
+      tempArea.select();
+      document.execCommand('copy');
+      document.body.removeChild(tempArea);
+      showToast('Mensagem Copiada!', 'Cole no WhatsApp (22) 99712-9948 caso precise.');
     }
 
     // =========================================================================
-    // 4. PAINEL FINANCEIRO COMPLETO (LOCALSTORAGE + GRÁFICOS)
+    // 6. PAINEL ADMINISTRATIVO: ABAS, AGENDA MANUAL E FINANCEIRO
     // =========================================================================
     const DEFAULT_TRANSACTIONS = [
       { id: 101, type: 'income', category: 'Nevou', description: 'Nevou - Lucas Almeida', amount: 90.00, method: 'Pix', date: new Date().toLocaleDateString('pt-BR') },
@@ -1334,7 +1706,7 @@
       { id: 105, type: 'expense', category: 'Material', description: 'Pó Descolorante & Água Oxigenada', amount: 45.00, method: 'Pix', date: new Date().toLocaleDateString('pt-BR') }
     ];
 
-    function initFinanceData() {
+    function initAppStorage() {
       if (!localStorage.getItem('neguin_finance_tx')) {
         localStorage.setItem('neguin_finance_tx', JSON.stringify(DEFAULT_TRANSACTIONS));
       }
@@ -1342,26 +1714,23 @@
         const todayISO = new Date().toISOString().split('T')[0];
         localStorage.setItem('neguin_manual_agenda', JSON.stringify([
           { id: 1, date: todayISO, time: '10:30', client: 'Horário Disponível', status: 'Liberado' },
-          { id: 2, date: todayISO, time: '14:15', client: 'Lucas Almeida (Nevou)', status: 'Reservado' },
-          { id: 3, date: todayISO, time: '18:45', client: 'Intervalo / Pausa', status: 'Bloqueado' }
+          { id: 2, date: todayISO, time: '14:00', client: 'Horário Disponível', status: 'Liberado' },
+          { id: 3, date: todayISO, time: '18:30', client: 'Intervalo / Pausa', status: 'Bloqueado' }
         ]));
       }
     }
 
-    function resetFinanceDemoData() {
-      localStorage.setItem('neguin_finance_tx', JSON.stringify(DEFAULT_TRANSACTIONS));
-      renderFinanceDashboard();
-      showToast('Dados Restaurados', 'Os lançamentos de demonstração foram recarregados.');
-    }
-
-    function openAdminModal() {
+    let pendingAdminTab = 'fotos';
+    function openAdminModal(tabName = 'fotos') {
+      pendingAdminTab = tabName;
       document.getElementById('admin-modal').classList.remove('hidden');
       const todayISO = new Date().toISOString().split('T')[0];
       const slotDateEl = document.getElementById('manual-slot-date');
       if (slotDateEl && !slotDateEl.value) slotDateEl.value = todayISO;
-      renderFinanceDashboard();
-      renderAdminBookings();
-      renderManualAgenda();
+
+      if (!document.getElementById('admin-dashboard-content').classList.contains('hidden')) {
+        switchAdminTab(tabName);
+      }
     }
 
     function closeAdminModal() {
@@ -1374,17 +1743,36 @@
       if (pass === '1234') {
         document.getElementById('admin-login-screen').classList.add('hidden');
         document.getElementById('admin-dashboard-content').classList.remove('hidden');
-        renderFinanceDashboard();
-        renderAdminBookings();
-        renderManualAgenda();
+        switchAdminTab(pendingAdminTab);
       } else {
-        showToast('Senha Incorreta', 'Use 1234 para acessar o painel.', true);
+        showToast('Senha Incorreta', 'Use 1234 para acessar.', true);
       }
     }
 
-    // =========================================================================
-    // CONTROLE MANUAL DE HORÁRIOS & AGENDA DO BARBEIRO
-    // =========================================================================
+    function switchAdminTab(tab) {
+      ['fotos', 'horarios', 'financeiro'].forEach(t => {
+        const panel = document.getElementById(`admin-tab-${t}`);
+        const btn = document.getElementById(`tab-btn-${t}`);
+        if (t === tab) {
+          panel.classList.remove('hidden');
+          btn.classList.add('border-neonblue', 'text-neonblue', 'bg-obsidian');
+          btn.classList.remove('border-transparent', 'text-slate-400');
+        } else {
+          panel.classList.add('hidden');
+          btn.classList.remove('border-neonblue', 'text-neonblue', 'bg-obsidian');
+          btn.classList.add('border-transparent', 'text-slate-400');
+        }
+      });
+
+      if (tab === 'fotos') renderPhotoUploadSlots();
+      if (tab === 'horarios') {
+        renderAdminBookings();
+        renderManualAgenda();
+      }
+      if (tab === 'financeiro') renderFinanceDashboard();
+    }
+
+    // Controle Manual de Horários
     function addManualAgendaSlot(e) {
       e.preventDefault();
       const date = document.getElementById('manual-slot-date').value;
@@ -1395,19 +1783,14 @@
       if (!date || !time || !client) return;
 
       const agenda = JSON.parse(localStorage.getItem('neguin_manual_agenda') || '[]');
-      agenda.unshift({
-        id: Date.now(),
-        date,
-        time,
-        client,
-        status
-      });
+      agenda.unshift({ id: Date.now(), date, time, client, status });
       localStorage.setItem('neguin_manual_agenda', JSON.stringify(agenda));
 
       document.getElementById('manual-slot-time').value = '';
       document.getElementById('manual-slot-client').value = '';
       renderManualAgenda();
-      showToast('Horário Adicionado', `${time} (${status}) salvo na agenda.`);
+      renderPublicAvailableSlots();
+      showToast('Horário Salvo!', `${time} (${status}) adicionado à agenda.`);
     }
 
     function cycleManualSlotStatus(id) {
@@ -1415,23 +1798,24 @@
       const agenda = JSON.parse(localStorage.getItem('neguin_manual_agenda') || '[]');
       const slot = agenda.find(item => item.id === id);
       if (!slot) return;
-      const nextIdx = (order.indexOf(slot.status) + 1) % order.length;
-      slot.status = order[nextIdx];
+      slot.status = order[(order.indexOf(slot.status) + 1) % order.length];
       localStorage.setItem('neguin_manual_agenda', JSON.stringify(agenda));
       renderManualAgenda();
+      renderPublicAvailableSlots();
     }
 
-    function editManualSlotTime(id) {
+    function editManualSlot(id) {
       const agenda = JSON.parse(localStorage.getItem('neguin_manual_agenda') || '[]');
       const slot = agenda.find(item => item.id === id);
       if (!slot) return;
-      const inputEl = document.getElementById(`edit-time-${id}`);
-      const obsEl = document.getElementById(`edit-obs-${id}`);
-      if (inputEl && inputEl.value.trim()) slot.time = inputEl.value.trim();
-      if (obsEl && obsEl.value.trim()) slot.client = obsEl.value.trim();
+      const tVal = document.getElementById(`edit-time-${id}`)?.value.trim();
+      const cVal = document.getElementById(`edit-obs-${id}`)?.value.trim();
+      if (tVal) slot.time = tVal;
+      if (cVal) slot.client = cVal;
       localStorage.setItem('neguin_manual_agenda', JSON.stringify(agenda));
       renderManualAgenda();
-      showToast('Horário Atualizado', `Agenda salva para ${slot.time}.`);
+      renderPublicAvailableSlots();
+      showToast('Atualizado!', `Horário ${slot.time} salvo.`);
     }
 
     function deleteManualSlot(id) {
@@ -1439,7 +1823,7 @@
       agenda = agenda.filter(item => item.id !== id);
       localStorage.setItem('neguin_manual_agenda', JSON.stringify(agenda));
       renderManualAgenda();
-      showToast('Removido', 'Horário removido da agenda.');
+      renderPublicAvailableSlots();
     }
 
     function renderManualAgenda() {
@@ -1448,15 +1832,12 @@
 
       const filterDate = document.getElementById('agenda-filter-date')?.value || '';
       let agenda = JSON.parse(localStorage.getItem('neguin_manual_agenda') || '[]');
-
-      if (filterDate) {
-        agenda = agenda.filter(item => item.date === filterDate);
-      }
+      if (filterDate) agenda = agenda.filter(item => item.date === filterDate);
 
       agenda.sort((a, b) => `${a.date} ${a.time}`.localeCompare(`${b.date} ${b.time}`));
 
       if (agenda.length === 0) {
-        container.innerHTML = '<p class="text-xs text-slate-500 col-span-full">Nenhum horário manual cadastrado para este filtro.</p>';
+        container.innerHTML = '<p class="text-xs text-slate-500 col-span-full">Nenhum horário manual cadastrado para esta data.</p>';
         return;
       }
 
@@ -1470,190 +1851,23 @@
             : 'bg-barberred/20 text-barberred border-barberred/40';
 
         const formattedDate = item.date ? item.date.split('-').reverse().join('/') : '';
-
         container.innerHTML += `
-          <div class="p-3.5 rounded-xl bg-asphalt border border-white/10 space-y-2.5">
+          <div class="p-3.5 rounded-xl bg-obsidian border border-white/10 space-y-2.5">
             <div class="flex items-center justify-between gap-2">
               <span class="text-[11px] text-slate-400 font-semibold">${formattedDate}</span>
-              <button
-                type="button"
-                onclick="cycleManualSlotStatus(${item.id})"
-                title="Clique para alternar status (Liberado / Reservado / Bloqueado)"
-                class="px-2.5 py-0.5 rounded-lg border text-[11px] font-bold uppercase ${badgeStyle} transition"
-              >
+              <button type="button" onclick="cycleManualSlotStatus(${item.id})" class="px-2.5 py-0.5 rounded-lg border text-[11px] font-bold uppercase ${badgeStyle}">
                 ${item.status}
               </button>
             </div>
             <div class="flex items-center gap-2">
-              <input
-                type="text"
-                id="edit-time-${item.id}"
-                value="${item.time}"
-                maxlength="5"
-                class="w-20 px-2.5 py-1.5 rounded-lg bg-surface border border-white/15 text-sm font-display font-bold text-neonblue text-center"
-              />
-              <input
-                type="text"
-                id="edit-obs-${item.id}"
-                value="${item.client}"
-                class="flex-1 px-2.5 py-1.5 rounded-lg bg-surface border border-white/15 text-xs text-white"
-              />
+              <input type="text" id="edit-time-${item.id}" value="${item.time}" maxlength="5" class="w-20 px-2.5 py-1.5 rounded-lg bg-carddark border border-white/15 text-sm font-display font-bold text-neonblue text-center" />
+              <input type="text" id="edit-obs-${item.id}" value="${item.client}" class="flex-1 px-2.5 py-1.5 rounded-lg bg-carddark border border-white/15 text-xs text-white" />
             </div>
-            <div class="flex items-center justify-end gap-2 pt-1">
-              <button
-                type="button"
-                onclick="editManualSlotTime(${item.id})"
-                class="px-2.5 py-1 rounded-lg bg-electric/20 hover:bg-electric text-neonblue hover:text-white text-[11px] font-bold transition"
-              >
-                <i class="fa-solid fa-floppy-disk mr-1"></i>Salvar Edição
-              </button>
-              <button
-                type="button"
-                onclick="deleteManualSlot(${item.id})"
-                class="px-2.5 py-1 rounded-lg bg-white/5 hover:bg-barberred text-slate-400 hover:text-white text-[11px] font-bold transition"
-              >
-                Excluir
-              </button>
+            <div class="flex items-center justify-end gap-2">
+              <button type="button" onclick="editManualSlot(${item.id})" class="px-2.5 py-1 rounded-lg bg-electric/20 hover:bg-electric text-neonblue hover:text-white text-[11px] font-bold transition">Salvar</button>
+              <button type="button" onclick="deleteManualSlot(${item.id})" class="px-2.5 py-1 rounded-lg bg-white/5 hover:bg-barberred text-slate-400 hover:text-white text-[11px] font-bold transition">Excluir</button>
             </div>
           </div>
-        `;
-      });
-    }
-
-    function toggleTxTypeFields() {
-      const type = document.querySelector('input[name="tx-type"]:checked').value;
-      const serviceWrap = document.getElementById('tx-service-select-wrap');
-      const descInput = document.getElementById('tx-description');
-      const amountInput = document.getElementById('tx-amount');
-
-      if (type === 'income') {
-        serviceWrap.classList.remove('hidden');
-        applyPresetServicePrice();
-      } else {
-        serviceWrap.classList.add('hidden');
-        descInput.value = '';
-        descInput.placeholder = 'Ex: Compra de Lâminas / Energia';
-        amountInput.value = '';
-      }
-    }
-
-    function applyPresetServicePrice() {
-      const select = document.getElementById('tx-service-preset');
-      const selectedOption = select.options[select.selectedIndex];
-      if (selectedOption) {
-        document.getElementById('tx-amount').value = parseFloat(selectedOption.dataset.price).toFixed(2);
-        document.getElementById('tx-description').value = `${selectedOption.value} - Atendimento`;
-      }
-    }
-
-    function addFinanceTransaction(e) {
-      e.preventDefault();
-      const type = document.querySelector('input[name="tx-type"]:checked').value;
-      const description = document.getElementById('tx-description').value.trim();
-      const amount = parseFloat(document.getElementById('tx-amount').value);
-      const method = document.getElementById('tx-method').value;
-      const category = type === 'income'
-        ? document.getElementById('tx-service-preset').value
-        : 'Despesa';
-
-      if (!description || isNaN(amount) || amount <= 0) return;
-
-      const transactions = JSON.parse(localStorage.getItem('neguin_finance_tx') || '[]');
-      transactions.unshift({
-        id: Date.now(),
-        type,
-        category,
-        description,
-        amount,
-        method,
-        date: new Date().toLocaleDateString('pt-BR')
-      });
-
-      localStorage.setItem('neguin_finance_tx', JSON.stringify(transactions));
-      renderFinanceDashboard();
-      showToast('Lançamento Salvo!', `${type === 'income' ? 'Entrada' : 'Saída'} de ${formatBRL(amount)} registrada.`);
-    }
-
-    function deleteTransaction(id) {
-      let transactions = JSON.parse(localStorage.getItem('neguin_finance_tx') || '[]');
-      transactions = transactions.filter(t => t.id !== id);
-      localStorage.setItem('neguin_finance_tx', JSON.stringify(transactions));
-      renderFinanceDashboard();
-      showToast('Removido', 'Movimentação excluída do extrato.');
-    }
-
-    function renderFinanceDashboard(filter = 'all') {
-      const transactions = JSON.parse(localStorage.getItem('neguin_finance_tx') || '[]');
-
-      let totalIncome = 0;
-      let totalExpense = 0;
-      let incomeCount = 0;
-      const categoryTotals = {};
-
-      transactions.forEach(tx => {
-        if (tx.type === 'income') {
-          totalIncome += tx.amount;
-          incomeCount++;
-          categoryTotals[tx.category] = (categoryTotals[tx.category] || 0) + tx.amount;
-        } else {
-          totalExpense += tx.amount;
-        }
-      });
-
-      const netProfit = totalIncome - totalExpense;
-      const avgTicket = incomeCount > 0 ? totalIncome / incomeCount : 0;
-
-      document.getElementById('kpi-income').textContent = formatBRL(totalIncome);
-      document.getElementById('kpi-count').textContent = `${incomeCount} atendimentos registrados`;
-      document.getElementById('kpi-expense').textContent = formatBRL(totalExpense);
-      document.getElementById('kpi-profit').textContent = formatBRL(netProfit);
-      document.getElementById('kpi-ticket').textContent = formatBRL(avgTicket);
-
-      // Gráfico de Barras por Serviço
-      const chartContainer = document.getElementById('finance-chart-bars');
-      chartContainer.innerHTML = '';
-      const entries = Object.entries(categoryTotals).sort((a, b) => b[1] - a[1]);
-      if (entries.length === 0) {
-        chartContainer.innerHTML = '<p class="text-xs text-slate-500">Nenhuma entrada registrada ainda.</p>';
-      } else {
-        const maxVal = entries[0][1];
-        entries.forEach(([cat, val]) => {
-          const pct = Math.max(8, Math.round((val / maxVal) * 100));
-          chartContainer.innerHTML += `
-            <div>
-              <div class="flex justify-between text-xs font-semibold mb-1">
-                <span class="text-slate-200">${cat}</span>
-                <span class="text-neonblue">${formatBRL(val)}</span>
-              </div>
-              <div class="w-full h-2.5 bg-asphalt rounded-full overflow-hidden">
-                <div class="h-full bg-gradient-to-r from-electric to-neonblue rounded-full transition-all duration-500" style="width: ${pct}%"></div>
-              </div>
-            </div>
-          `;
-        });
-      }
-
-      // Tabela de Extrato
-      const tbody = document.getElementById('finance-transactions-tbody');
-      tbody.innerHTML = '';
-      const filtered = filter === 'all' ? transactions : transactions.filter(t => t.type === filter);
-
-      filtered.forEach(tx => {
-        const isInc = tx.type === 'income';
-        tbody.innerHTML += `
-          <tr class="hover:bg-white/5 transition">
-            <td class="py-3 px-3 text-slate-400 text-xs">${tx.date}</td>
-            <td class="py-3 px-3 font-medium text-white">${tx.description}</td>
-            <td class="py-3 px-3 text-xs text-slate-300">${tx.method}</td>
-            <td class="py-3 px-3 text-right font-display font-bold ${isInc ? 'text-emerald-400' : 'text-barberred'}">
-              ${isInc ? '+' : '-'} ${formatBRL(tx.amount)}
-            </td>
-            <td class="py-3 px-3 text-center">
-              <button onclick="deleteTransaction(${tx.id})" class="text-slate-500 hover:text-barberred transition" title="Excluir">
-                <i class="fa-solid fa-trash-can"></i>
-              </button>
-            </td>
-          </tr>
         `;
       });
     }
@@ -1662,30 +1876,40 @@
       const bookings = JSON.parse(localStorage.getItem('neguin_bookings') || '[]');
       const container = document.getElementById('admin-bookings-list');
       const badge = document.getElementById('pending-bookings-badge');
-      badge.textContent = bookings.length;
+      if (!container || !badge) return;
 
+      badge.textContent = bookings.length;
       if (bookings.length === 0) {
-        container.innerHTML = '<p class="text-xs text-slate-500">Nenhum agendamento online pendente no momento.</p>';
+        container.innerHTML = '<p class="text-xs text-slate-500">Nenhum agendamento pendente.</p>';
         return;
       }
 
       container.innerHTML = '';
       bookings.forEach(b => {
         container.innerHTML += `
-          <div class="p-3 rounded-xl bg-asphalt border border-white/10 flex items-center justify-between gap-3">
+          <div class="p-3.5 rounded-xl bg-obsidian border border-white/10 flex flex-wrap items-center justify-between gap-3">
             <div>
-              <p class="text-sm font-bold text-white">${b.name} <span class="text-xs text-neonblue">(${b.time})</span></p>
+              <p class="text-sm font-bold text-white">${b.name} <span class="text-xs text-neonblue">(${b.date ? b.date.split('-').reverse().join('/') : ''} às ${b.time})</span></p>
               <p class="text-xs text-slate-400">${b.services.join(', ')} • ${formatBRL(b.total)}</p>
             </div>
-            <button
-              onclick="completeBookingToCash(${b.id})"
-              class="px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold shrink-0 transition"
-            >
-              Concluir & Lançar
-            </button>
+            <div class="flex items-center gap-2">
+              <button type="button" onclick="completeBookingToCash(${b.id})" class="px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold transition">
+                Concluir & Lançar no Caixa
+              </button>
+              <button type="button" onclick="deleteBooking(${b.id})" class="px-2.5 py-1.5 rounded-lg bg-white/5 hover:bg-barberred text-slate-400 hover:text-white text-xs font-bold transition">
+                Excluir
+              </button>
+            </div>
           </div>
         `;
       });
+    }
+
+    function deleteBooking(id) {
+      let bookings = JSON.parse(localStorage.getItem('neguin_bookings') || '[]');
+      bookings = bookings.filter(b => b.id !== id);
+      localStorage.setItem('neguin_bookings', JSON.stringify(bookings));
+      renderAdminBookings();
     }
 
     function completeBookingToCash(bookingId) {
@@ -1709,19 +1933,162 @@
       localStorage.setItem('neguin_bookings', JSON.stringify(bookings));
 
       renderAdminBookings();
+      showToast('Lançado no Caixa!', `${formatBRL(target.total)} registrado como entrada.`);
+    }
+
+    // Financeiro
+    function toggleTxTypeFields() {
+      const type = document.querySelector('input[name="tx-type"]:checked').value;
+      const serviceWrap = document.getElementById('tx-service-select-wrap');
+      const descInput = document.getElementById('tx-description');
+      const amountInput = document.getElementById('tx-amount');
+
+      if (type === 'income') {
+        serviceWrap.classList.remove('hidden');
+        applyPresetServicePrice();
+      } else {
+        serviceWrap.classList.add('hidden');
+        descInput.value = '';
+        descInput.placeholder = 'Ex: Compra de Lâminas / Produtos';
+        amountInput.value = '';
+      }
+    }
+
+    function applyPresetServicePrice() {
+      const select = document.getElementById('tx-service-preset');
+      const selectedOption = select.options[select.selectedIndex];
+      if (selectedOption) {
+        document.getElementById('tx-amount').value = parseFloat(selectedOption.dataset.price).toFixed(2);
+        document.getElementById('tx-description').value = `${selectedOption.value} - Atendimento`;
+      }
+    }
+
+    function addFinanceTransaction(e) {
+      e.preventDefault();
+      const type = document.querySelector('input[name="tx-type"]:checked').value;
+      const description = document.getElementById('tx-description').value.trim();
+      const amount = parseFloat(document.getElementById('tx-amount').value);
+      const method = document.getElementById('tx-method').value;
+      const category = type === 'income' ? document.getElementById('tx-service-preset').value : 'Despesa';
+
+      if (!description || isNaN(amount) || amount <= 0) return;
+
+      const transactions = JSON.parse(localStorage.getItem('neguin_finance_tx') || '[]');
+      transactions.unshift({
+        id: Date.now(),
+        type,
+        category,
+        description,
+        amount,
+        method,
+        date: new Date().toLocaleDateString('pt-BR')
+      });
+
+      localStorage.setItem('neguin_finance_tx', JSON.stringify(transactions));
       renderFinanceDashboard();
-      showToast('Atendimento Concluído!', `${formatBRL(target.total)} lançado automaticamente no caixa.`);
+      showToast('Lançamento Registrado!', `${formatBRL(amount)} salvo no extrato.`);
+    }
+
+    function deleteTransaction(id) {
+      let transactions = JSON.parse(localStorage.getItem('neguin_finance_tx') || '[]');
+      transactions = transactions.filter(t => t.id !== id);
+      localStorage.setItem('neguin_finance_tx', JSON.stringify(transactions));
+      renderFinanceDashboard();
+    }
+
+    function renderFinanceDashboard(filter = 'all') {
+      const transactions = JSON.parse(localStorage.getItem('neguin_finance_tx') || '[]');
+      let totalIncome = 0;
+      let totalExpense = 0;
+      let incomeCount = 0;
+      const categoryTotals = {};
+
+      transactions.forEach(tx => {
+        if (tx.type === 'income') {
+          totalIncome += tx.amount;
+          incomeCount++;
+          categoryTotals[tx.category] = (categoryTotals[tx.category] || 0) + tx.amount;
+        } else {
+          totalExpense += tx.amount;
+        }
+      });
+
+      document.getElementById('kpi-income').textContent = formatBRL(totalIncome);
+      document.getElementById('kpi-count').textContent = `${incomeCount} atendimentos`;
+      document.getElementById('kpi-expense').textContent = formatBRL(totalExpense);
+      document.getElementById('kpi-profit').textContent = formatBRL(totalIncome - totalExpense);
+      document.getElementById('kpi-ticket').textContent = formatBRL(incomeCount > 0 ? totalIncome / incomeCount : 0);
+
+      const chartContainer = document.getElementById('finance-chart-bars');
+      chartContainer.innerHTML = '';
+      const entries = Object.entries(categoryTotals).sort((a, b) => b[1] - a[1]);
+      if (entries.length === 0) {
+        chartContainer.innerHTML = '<p class="text-xs text-slate-500">Nenhuma entrada registrada ainda.</p>';
+      } else {
+        const maxVal = entries[0][1];
+        entries.forEach(([cat, val]) => {
+          const pct = Math.max(8, Math.round((val / maxVal) * 100));
+          chartContainer.innerHTML += `
+            <div>
+              <div class="flex justify-between text-xs font-semibold mb-1">
+                <span class="text-slate-200">${cat}</span>
+                <span class="text-neonblue">${formatBRL(val)}</span>
+              </div>
+              <div class="w-full h-2.5 bg-obsidian rounded-full overflow-hidden">
+                <div class="h-full bg-gradient-to-r from-electric to-neonblue rounded-full" style="width: ${pct}%"></div>
+              </div>
+            </div>
+          `;
+        });
+      }
+
+      const tbody = document.getElementById('finance-transactions-tbody');
+      tbody.innerHTML = '';
+      const filtered = filter === 'all' ? transactions : transactions.filter(t => t.type === filter);
+      filtered.forEach(tx => {
+        const isInc = tx.type === 'income';
+        tbody.innerHTML += `
+          <tr class="hover:bg-white/5 transition">
+            <td class="py-3 px-3 text-slate-400 text-xs">${tx.date}</td>
+            <td class="py-3 px-3 font-medium text-white">${tx.description}</td>
+            <td class="py-3 px-3 text-xs text-slate-300">${tx.method}</td>
+            <td class="py-3 px-3 text-right font-display font-bold ${isInc ? 'text-emerald-400' : 'text-barberred'}">
+              ${isInc ? '+' : '-'} ${formatBRL(tx.amount)}
+            </td>
+            <td class="py-3 px-3 text-center">
+              <button type="button" onclick="deleteTransaction(${tx.id})" class="text-slate-500 hover:text-barberred transition">
+                <i class="fa-solid fa-trash-can"></i>
+              </button>
+            </td>
+          </tr>
+        `;
+      });
+    }
+
+    function exportFinanceCSV() {
+      const transactions = JSON.parse(localStorage.getItem('neguin_finance_tx') || '[]');
+      let csv = 'Data;Tipo;Categoria;Descricao;Pagamento;Valor\n';
+      transactions.forEach(t => {
+        csv += `${t.date};${t.type === 'income' ? 'Entrada' : 'Saida'};${t.category};${t.description};${t.method};${t.amount.toFixed(2)}\n`;
+      });
+      const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'financeiro-neguin-do-corte.csv';
+      a.click();
+      URL.revokeObjectURL(url);
     }
 
     // =========================================================================
-    // 5. FILTRO DE GALERIA, LIGHTBOX, MENU MOBILE & TOAST
+    // 7. FILTRO GALERIA, LIGHTBOX, MENU MOBILE & TOAST
     // =========================================================================
     function filterGallery(category, btnEl) {
       document.querySelectorAll('.filter-btn').forEach(btn => {
         btn.classList.remove('bg-electric', 'text-white', 'shadow-neon');
-        btn.classList.add('bg-asphalt', 'text-slate-300');
+        btn.classList.add('bg-obsidian', 'text-slate-300');
       });
-      btnEl.classList.remove('bg-asphalt', 'text-slate-300');
+      btnEl.classList.remove('bg-obsidian', 'text-slate-300');
       btnEl.classList.add('bg-electric', 'text-white', 'shadow-neon');
 
       document.querySelectorAll('.gallery-item').forEach(item => {
@@ -1733,8 +2100,9 @@
       });
     }
 
-    function openLightbox(src, title, desc) {
-      document.getElementById('lightbox-img').src = src;
+    function openLightboxByKey(key, title, desc) {
+      const box = document.getElementById('lightbox-media-box');
+      box.innerHTML = renderMediaElement(key, title, 'max-h-[72vh] w-auto object-contain rounded-xl');
       document.getElementById('lightbox-title').textContent = title;
       document.getElementById('lightbox-desc').textContent = desc;
       document.getElementById('lightbox-modal').classList.remove('hidden');
@@ -1763,43 +2131,38 @@
         icon.innerHTML = '<i class="fa-solid fa-check"></i>';
       }
 
-      box.classList.remove('translate-x-[120%]');
+      box.classList.remove('translate-x-[125%]');
       clearTimeout(toastTimeout);
-      toastTimeout = setTimeout(hideToast, 4200);
+      toastTimeout = setTimeout(hideToast, 4500);
     }
 
     function hideToast() {
-      document.getElementById('toast-box').classList.add('translate-x-[120%]');
+      document.getElementById('toast-box').classList.add('translate-x-[125%]');
     }
 
     // =========================================================================
-    // 6. EFEITO 3D TILT INTERATIVO NOS CARDS
+    // 8. EFEITO TILT 3D NOS CARDS + CENÁRIO THREE.JS
     // =========================================================================
     function initTiltCards() {
-      const cards = document.querySelectorAll('.tilt-card');
-      cards.forEach(card => {
-        card.addEventListener('mousemove', (e) => {
+      document.querySelectorAll('.tilt-card').forEach(card => {
+        card.onmousemove = (e) => {
           const rect = card.getBoundingClientRect();
           const x = e.clientX - rect.left;
           const y = e.clientY - rect.top;
-          const centerX = rect.width / 2;
-          const centerY = rect.height / 2;
-          const rotateX = ((y - centerY) / centerY) * -7;
-          const rotateY = ((x - centerX) / centerX) * 7;
+          const rotateX = (((y - rect.height / 2) / (rect.height / 2)) * -7).toFixed(2);
+          const rotateY = (((x - rect.width / 2) / (rect.width / 2)) * 7).toFixed(2);
           card.style.transform = `perspective(1000px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) scale3d(1.02, 1.02, 1.02)`;
-        });
-        card.addEventListener('mouseleave', () => {
+        };
+        card.onmouseleave = () => {
           card.style.transform = 'perspective(1000px) rotateX(0deg) rotateY(0deg) scale3d(1, 1, 1)';
-        });
+        };
       });
     }
 
-    // =========================================================================
-    // 7. CENÁRIO 3D THREE.JS (BARBER POLES GIRATÓRIOS + PARTÍCULAS NEON)
-    // =========================================================================
     function initThreeJSHero() {
       const container = document.getElementById('hero-canvas-container');
       if (!container || typeof THREE === 'undefined') return;
+      container.innerHTML = '';
 
       try {
         const scene = new THREE.Scene();
@@ -1811,29 +2174,24 @@
         renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
         container.appendChild(renderer.domElement);
 
-        // Iluminação Dramática Azul Elétrico, Vermelha e Prata
-        const ambientLight = new THREE.AmbientLight(0xffffff, 0.7);
-        scene.add(ambientLight);
-
-        const blueLight = new THREE.PointLight(0x00a2ff, 2.8, 30);
+        scene.add(new THREE.AmbientLight(0xffffff, 0.75));
+        const blueLight = new THREE.PointLight(0x00a2ff, 3, 32);
         blueLight.position.set(-6, 4, 8);
         scene.add(blueLight);
 
-        const redLight = new THREE.PointLight(0xe6192e, 1.8, 25);
+        const redLight = new THREE.PointLight(0xe6192e, 2, 26);
         redLight.position.set(7, -3, 6);
         scene.add(redLight);
 
-        const topLight = new THREE.DirectionalLight(0xffffff, 1.2);
-        topLight.position.set(0, 10, 10);
-        scene.add(topLight);
+        const dirLight = new THREE.DirectionalLight(0xffffff, 1.2);
+        dirLight.position.set(0, 10, 10);
+        scene.add(dirLight);
 
-        // Textura procedural helicoidal do Barber Pole (Vermelho, Branco e Azul)
-        function createBarberPoleTexture() {
+        function createPoleTexture() {
           const canvas = document.createElement('canvas');
           canvas.width = 256;
           canvas.height = 256;
           const ctx = canvas.getContext('2d');
-
           ctx.fillStyle = '#ffffff';
           ctx.fillRect(0, 0, 256, 256);
 
@@ -1841,13 +2199,12 @@
           ctx.translate(128, 128);
           ctx.rotate(-Math.PI / 4);
           ctx.translate(-256, -256);
-
-          const stripeW = 32;
-          for (let x = -256; x < 768; x += stripeW * 4) {
+          const w = 32;
+          for (let x = -256; x < 768; x += w * 4) {
             ctx.fillStyle = '#e6192e';
-            ctx.fillRect(x, -256, stripeW, 1024);
-            ctx.fillStyle = '#0055ff';
-            ctx.fillRect(x + stripeW * 2, -256, stripeW, 1024);
+            ctx.fillRect(x, -256, w, 1024);
+            ctx.fillStyle = '#0066ff';
+            ctx.fillRect(x + w * 2, -256, w, 1024);
           }
           ctx.restore();
 
@@ -1857,109 +2214,78 @@
           return tex;
         }
 
-        const poleTexture = createBarberPoleTexture();
+        const poleTex = createPoleTexture();
 
-        function buildBarberPole(xPos, yPos, zPos, scale = 1) {
+        function createBarberPole(xPos, yPos, zPos, scale) {
           const group = new THREE.Group();
+          const cyl = new THREE.Mesh(
+            new THREE.CylinderGeometry(0.65, 0.65, 4.2, 32),
+            new THREE.MeshStandardMaterial({ map: poleTex, roughness: 0.25, metalness: 0.15 })
+          );
+          group.add(cyl);
 
-          // Cilindro central com listras
-          const cylGeo = new THREE.CylinderGeometry(0.65, 0.65, 4.2, 32);
-          const cylMat = new THREE.MeshStandardMaterial({
-            map: poleTexture,
-            roughness: 0.25,
-            metalness: 0.15
-          });
-          const cylinder = new THREE.Mesh(cylGeo, cylMat);
-          group.add(cylinder);
-
-          // Tampas metálicas cromadas (topo e base)
-          const chromeMat = new THREE.MeshStandardMaterial({
-            color: 0xd4d8e2,
-            metalness: 0.88,
-            roughness: 0.18
-          });
-
+          const chromeMat = new THREE.MeshStandardMaterial({ color: 0xd4d8e2, metalness: 0.88, roughness: 0.18 });
           const capGeo = new THREE.CylinderGeometry(0.78, 0.78, 0.35, 32);
           const topCap = new THREE.Mesh(capGeo, chromeMat);
           topCap.position.y = 2.25;
-          group.add(topCap);
-
           const botCap = new THREE.Mesh(capGeo, chromeMat);
           botCap.position.y = -2.25;
-          group.add(botCap);
+          group.add(topCap, botCap);
 
-          const sphereGeo = new THREE.SphereGeometry(0.68, 32, 16);
-          const topSphere = new THREE.Mesh(sphereGeo, chromeMat);
-          topSphere.position.y = 2.45;
-          group.add(topSphere);
+          const sphGeo = new THREE.SphereGeometry(0.68, 32, 16);
+          const topSph = new THREE.Mesh(sphGeo, chromeMat);
+          topSph.position.y = 2.45;
+          const botSph = new THREE.Mesh(sphGeo, chromeMat);
+          botSph.position.y = -2.45;
+          group.add(topSph, botSph);
 
-          const botSphere = new THREE.Mesh(sphereGeo, chromeMat);
-          botSphere.position.y = -2.45;
-          group.add(botSphere);
-
-          // Anel neon azul ao redor
-          const ringGeo = new THREE.TorusGeometry(1.15, 0.035, 16, 64);
-          const ringMat = new THREE.MeshBasicMaterial({ color: 0x00a2ff });
-          const ring = new THREE.Mesh(ringGeo, ringMat);
+          const ring = new THREE.Mesh(
+            new THREE.TorusGeometry(1.18, 0.035, 16, 64),
+            new THREE.MeshBasicMaterial({ color: 0x00a2ff })
+          );
           ring.rotation.x = Math.PI / 2.4;
           group.add(ring);
 
           group.position.set(xPos, yPos, zPos);
           group.scale.setScalar(scale);
           scene.add(group);
-          return { group, cylinder, ring };
+          return { group, cyl, ring };
         }
 
-        // Dois postes 3D nas laterais do cenário
-        const leftPole = buildBarberPole(-6.2, 0.2, -1.5, 0.95);
-        const rightPole = buildBarberPole(6.4, -0.4, -2.2, 0.85);
+        const leftPole = createBarberPole(-6.2, 0.2, -1.5, 0.95);
+        const rightPole = createBarberPole(6.4, -0.4, -2.2, 0.85);
 
-        // Partículas flutuantes azul elétrico e prata
-        const particlesCount = 140;
-        const posArray = new Float32Array(particlesCount * 3);
-        for (let i = 0; i < particlesCount * 3; i++) {
-          posArray[i] = (Math.random() - 0.5) * 24;
-        }
-        const particlesGeo = new THREE.BufferGeometry();
-        particlesGeo.setAttribute('position', new THREE.BufferAttribute(posArray, 3));
-        const particlesMat = new THREE.PointsMaterial({
-          size: 0.09,
-          color: 0x00a2ff,
-          transparent: true,
-          opacity: 0.75
-        });
-        const particlesMesh = new THREE.Points(particlesGeo, particlesMat);
-        scene.add(particlesMesh);
+        const count = 140;
+        const pos = new Float32Array(count * 3);
+        for (let i = 0; i < count * 3; i++) pos[i] = (Math.random() - 0.5) * 24;
+        const pGeo = new THREE.BufferGeometry();
+        pGeo.setAttribute('position', new THREE.BufferAttribute(pos, 3));
+        const particles = new THREE.Points(
+          pGeo,
+          new THREE.PointsMaterial({ size: 0.09, color: 0x00a2ff, transparent: true, opacity: 0.75 })
+        );
+        scene.add(particles);
 
-        // Interação com mouse e toque
         let targetRotX = 0;
         let targetRotY = 0;
-        let isDragging = false;
+        let dragging = false;
         let prevX = 0;
-        let prevY = 0;
 
         window.addEventListener('mousemove', (e) => {
           const nx = (e.clientX / window.innerWidth) * 2 - 1;
           const ny = (e.clientY / window.innerHeight) * 2 - 1;
           targetRotY = nx * 0.35;
           targetRotX = ny * 0.2;
+          if (dragging) {
+            leftPole.group.rotation.y += (e.clientX - prevX) * 0.012;
+            rightPole.group.rotation.y += (e.clientX - prevX) * 0.012;
+            prevX = e.clientX;
+          }
         });
 
-        container.addEventListener('mousedown', (e) => {
-          isDragging = true;
-          prevX = e.clientX;
-          prevY = e.clientY;
-        });
-        window.addEventListener('mouseup', () => { isDragging = false; });
-        window.addEventListener('mousemove', (e) => {
-          if (!isDragging) return;
-          leftPole.group.rotation.y += (e.clientX - prevX) * 0.01;
-          rightPole.group.rotation.y += (e.clientX - prevX) * 0.01;
-          prevX = e.clientX;
-          prevY = e.clientY;
-        });
+        container.addEventListener('mousedown', (e) => { dragging = true; prevX = e.clientX; });
+        window.addEventListener('mouseup', () => { dragging = false; });
 
-        // Responsividade ao redimensionar janela
         window.addEventListener('resize', () => {
           if (!container) return;
           camera.aspect = container.clientWidth / container.clientHeight;
@@ -1967,46 +2293,39 @@
           renderer.setSize(container.clientWidth, container.clientHeight);
         });
 
-        // Loop de animação
         const clock = new THREE.Clock();
         function animate() {
           requestAnimationFrame(animate);
-          const elapsed = clock.getElapsedTime();
-
-          // Rotação contínua dos cilindros
-          leftPole.cylinder.rotation.y += 0.028;
-          rightPole.cylinder.rotation.y -= 0.025;
-
-          leftPole.ring.rotation.z = elapsed * 0.6;
-          rightPole.ring.rotation.z = -elapsed * 0.6;
-
-          // Flutuação suave
-          leftPole.group.position.y = Math.sin(elapsed * 1.4) * 0.25;
-          rightPole.group.position.y = Math.cos(elapsed * 1.3) * 0.25 - 0.3;
-
-          particlesMesh.rotation.y = elapsed * 0.04;
+          const t = clock.getElapsedTime();
+          leftPole.cyl.rotation.y += 0.028;
+          rightPole.cyl.rotation.y -= 0.025;
+          leftPole.ring.rotation.z = t * 0.6;
+          rightPole.ring.rotation.z = -t * 0.6;
+          leftPole.group.position.y = Math.sin(t * 1.4) * 0.25;
+          rightPole.group.position.y = Math.cos(t * 1.3) * 0.25 - 0.3;
+          particles.rotation.y = t * 0.04;
 
           scene.rotation.y += (targetRotY - scene.rotation.y) * 0.05;
           scene.rotation.x += (targetRotX - scene.rotation.x) * 0.05;
-
           renderer.render(scene, camera);
         }
-
         animate();
       } catch (err) {
-        console.warn('WebGL fallback ativo:', err);
+        console.warn('Fallback WebGL:', err);
       }
     }
 
     // =========================================================================
-    // INICIALIZAÇÃO NO WINDOW LOAD
+    // 9. INICIALIZAÇÃO GERAL
     // =========================================================================
     window.addEventListener('load', () => {
       document.getElementById('current-year').textContent = new Date().getFullYear();
-      initFinanceData();
+      loadStoredImages();
+      initAppStorage();
+      refreshAllVisualSlots();
       renderCatalogAndBooking();
       applyPresetServicePrice();
-      initTiltCards();
+      updateWhatsAppBookingLink();
       initThreeJSHero();
     });
   </script>
