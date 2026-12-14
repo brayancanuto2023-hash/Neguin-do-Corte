@@ -1740,12 +1740,12 @@
     function unlockAdminPanel(e) {
       e.preventDefault();
       const pass = document.getElementById('admin-password-input').value;
-      if (pass === '1234') {
+      if (pass === 'neguin2026') {
         document.getElementById('admin-login-screen').classList.add('hidden');
         document.getElementById('admin-dashboard-content').classList.remove('hidden');
         switchAdminTab(pendingAdminTab);
       } else {
-        showToast('Senha Incorreta', 'Use 1234 para acessar.', true);
+        showToast('Senha Incorreta', 'Acesso negado!', true);
       }
     }
 
