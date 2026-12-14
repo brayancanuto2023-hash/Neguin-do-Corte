@@ -1,0 +1,2014 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NEGUIN DO CORTE | Qualidade no corte, sempre!!</title>
+
+  <!-- Google Fonts: Oswald (estilo urbano/impacto) & Inter (leitura limpa) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Oswald:wght@600;700&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Font Awesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+
+  <!-- Three.js para cenário 3D interativo -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            display: ['Oswald', 'sans-serif'],
+            sans: ['Inter', 'sans-serif'],
+          },
+          colors: {
+            asphalt: '#06070a',
+            surface: '#0d111a',
+            electric: '#0055ff',
+            neonblue: '#00a2ff',
+            barberred: '#e6192e',
+            chrome: '#d4d8e2',
+          },
+          boxShadow: {
+            neon: '0 0 25px rgba(0, 162, 255, 0.45)',
+            neonStrong: '0 0 40px rgba(0, 85, 255, 0.75)',
+            redGlow: '0 0 25px rgba(230, 25, 46, 0.45)',
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    /* Estilo base e scrollbar personalizada */
+    body {
+      background-color: #06070a;
+      color: #f8fafc;
+      font-family: 'Inter', sans-serif;
+      overflow-x: hidden;
+    }
+
+    ::-webkit-scrollbar {
+      width: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #06070a;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: linear-gradient(180deg, #0055ff, #00a2ff);
+      border-radius: 9999px;
+    }
+
+    /* Efeito metálico cromado no texto */
+    .chrome-text {
+      background: linear-gradient(180deg, #ffffff 0%, #d4d8e2 48%, #7a8599 52%, #e2e8f0 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      filter: drop-shadow(0 4px 12px rgba(0, 162, 255, 0.35));
+    }
+
+    /* Efeito 3D Tilt nos cards */
+    .tilt-card {
+      transform-style: preserve-3d;
+      transition: transform 0.18s ease-out, box-shadow 0.3s ease;
+      will-change: transform;
+    }
+    .tilt-card-inner {
+      transform: translateZ(24px);
+    }
+
+    /* Gradiente de fundo urbano com brilho azul elétrico */
+    .urban-grid-bg {
+      background-image:
+        radial-gradient(circle at 20% 20%, rgba(0, 85, 255, 0.18), transparent 45%),
+        radial-gradient(circle at 80% 70%, rgba(0, 162, 255, 0.14), transparent 45%),
+        linear-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+      background-size: 100% 100%, 100% 100%, 36px 36px, 36px 36px;
+    }
+
+    /* Borda estilo Barber Pole animada */
+    .barber-stripe {
+      background: repeating-linear-gradient(
+        -45deg,
+        #e6192e 0px,
+        #e6192e 12px,
+        #ffffff 12px,
+        #ffffff 24px,
+        #0055ff 24px,
+        #0055ff 36px,
+        #ffffff 36px,
+        #ffffff 48px
+      );
+      background-size: 200% 200%;
+      animation: barberMove 6s linear infinite;
+    }
+    @keyframes barberMove {
+      0% { background-position: 0% 0%; }
+      100% { background-position: 100% 100%; }
+    }
+
+    /* Animação suave de flutuação */
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-10px); }
+    }
+    .animate-float {
+      animation: floatSlow 4.5s ease-in-out infinite;
+    }
+
+    /* Canvas 3D do Hero */
+    #hero-canvas-container canvas {
+      display: block;
+      width: 100% !important;
+      height: 100% !important;
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-electric selection:text-white">
+
+  <!-- Faixa Superior Barber Pole -->
+  <div class="h-1.5 w-full barber-stripe fixed top-0 left-0 z-50"></div>
+
+  <!-- NAVBAR FIXA -->
+  <header class="fixed top-1.5 left-0 right-0 z-40 bg-asphalt/85 backdrop-blur-xl border-b border-white/10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
+      <!-- Logo & Nome -->
+      <a href="#inicio" class="flex items-center gap-3 group">
+        <div class="relative w-12 h-12 rounded-2xl overflow-hidden border-2 border-neonblue/70 shadow-neon group-hover:scale-105 transition-transform bg-black">
+          <img
+            src="GEM_PHOTO_3DCE18B9-4ABB-4194-B943-1873A5F3DA65_L0_001_recent_photo_4636AD59-AEAB-488D-A213-F2179969CEE9.jpg"
+            alt="Logo NEGUIN DO CORTE"
+            onerror="this.src='https://placehold.co/200x200/06070a/00a2ff?text=NEGUIN+DO+CORTE'"
+            class="w-full h-full object-cover"
+          />
+        </div>
+        <div>
+          <span class="font-display text-xl sm:text-2xl font-bold tracking-wider chrome-text block leading-none">
+            NEGUIN DO CORTE
+          </span>
+          <span class="text-[11px] uppercase tracking-widest text-neonblue font-semibold">
+            Qualidade no corte, sempre!!
+          </span>
+        </div>
+      </a>
+
+      <!-- Links Desktop -->
+      <nav class="hidden lg:flex items-center gap-7 text-sm font-semibold text-slate-300">
+        <a href="#inicio" class="hover:text-neonblue transition-colors">Início 3D</a>
+        <a href="#galeria" class="hover:text-neonblue transition-colors">Cortes & Estilos</a>
+        <a href="#tabela" class="hover:text-neonblue transition-colors">Tabela & Preços</a>
+        <a href="#agendamento" class="hover:text-neonblue transition-colors">Agendar Horário</a>
+        <button
+          onclick="openAdminModal()"
+          class="flex items-center gap-2 px-3.5 py-2 rounded-xl bg-surface border border-neonblue/40 text-neonblue hover:bg-electric hover:text-white transition-all shadow-neon"
+        >
+          <i class="fa-solid fa-chart-line"></i>
+          <span>Painel Financeiro</span>
+        </button>
+      </nav>
+
+      <!-- Botões Rápidos Direita -->
+      <div class="flex items-center gap-2.5">
+        <a
+          href="https://www.instagram.com/_neguinh.du.corte?knvt=MjFsYW9vYjBqN2dq"
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label="Instagram oficial NEGUIN DO CORTE"
+          class="p-2.5 sm:px-3.5 sm:py-2.5 rounded-xl bg-gradient-to-tr from-pink-600 via-purple-600 to-amber-500 text-white font-semibold text-sm flex items-center gap-2 hover:opacity-90 transition shadow-lg"
+        >
+          <i class="fa-brands fa-instagram text-lg"></i>
+          <span class="hidden sm:inline">@_neguinh.du.corte</span>
+        </a>
+
+        <a
+          href="https://wa.me/5522997129948?text=Salve%20Neguin%20do%20Corte!%20Vim%20pelo%20site%20e%20quero%20marcar%20um%20hor%C3%A1rio."
+          target="_blank"
+          rel="noopener noreferrer"
+          class="p-2.5 sm:px-4 sm:py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-sm flex items-center gap-2 transition shadow-lg"
+        >
+          <i class="fa-brands fa-whatsapp text-lg"></i>
+          <span class="hidden md:inline">WhatsApp</span>
+        </a>
+
+        <!-- Menu Mobile Button -->
+        <button
+          id="mobile-menu-btn"
+          onclick="toggleMobileMenu()"
+          class="lg:hidden p-2.5 rounded-xl bg-surface border border-white/15 text-white hover:border-neonblue"
+          aria-label="Abrir Menu"
+        >
+          <i class="fa-solid fa-bars text-lg"></i>
+        </button>
+      </div>
+    </div>
+
+    <!-- Menu Mobile Dropdown -->
+    <div id="mobile-menu" class="hidden lg:hidden bg-surface/95 backdrop-blur-xl border-b border-white/10 px-4 pt-3 pb-5 space-y-2.5">
+      <a href="#inicio" onclick="toggleMobileMenu()" class="block py-2.5 px-3 rounded-xl hover:bg-white/5 font-semibold">Início 3D</a>
+      <a href="#galeria" onclick="toggleMobileMenu()" class="block py-2.5 px-3 rounded-xl hover:bg-white/5 font-semibold">Cortes & Estilos</a>
+      <a href="#tabela" onclick="toggleMobileMenu()" class="block py-2.5 px-3 rounded-xl hover:bg-white/5 font-semibold">Tabela & Preços</a>
+      <a href="#agendamento" onclick="toggleMobileMenu()" class="block py-2.5 px-3 rounded-xl hover:bg-white/5 font-semibold">Agendar Horário</a>
+      <button
+        onclick="toggleMobileMenu(); openAdminModal();"
+        class="w-full text-left py-3 px-3.5 rounded-xl bg-electric/20 border border-neonblue/50 text-neonblue font-bold flex items-center gap-2"
+      >
+        <i class="fa-solid fa-chart-line"></i>
+        <span>Painel Financeiro do Barbeiro</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- HERO SECTION COM CENÁRIO 3D THREE.JS INTERATIVO -->
+  <section id="inicio" class="relative min-h-screen pt-28 pb-16 flex items-center overflow-hidden urban-grid-bg">
+    <!-- Canvas 3D WebGL em Background Interativo -->
+    <div id="hero-canvas-container" class="absolute inset-0 z-0 opacity-90"></div>
+
+    <!-- Vinheta escura nas bordas para contraste de leitura -->
+    <div class="absolute inset-0 bg-gradient-to-b from-asphalt/70 via-asphalt/40 to-asphalt z-0 pointer-events-none"></div>
+
+    <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+        <!-- Coluna Esquerda: Headline, Slogan e CTAs -->
+        <div class="lg:col-span-7 text-center lg:text-left space-y-6">
+          <div class="inline-flex items-center gap-2.5 px-4 py-2 rounded-full bg-electric/20 border border-neonblue/40 text-neonblue text-xs sm:text-sm font-bold uppercase tracking-wider shadow-neon">
+            <span class="w-2.5 h-2.5 rounded-full bg-neonblue animate-ping"></span>
+            <span>Experiência 3D • Estilo Urbano & Navalhado</span>
+          </div>
+
+          <h1 class="font-display text-5xl sm:text-6xl lg:text-7xl font-bold uppercase tracking-tight leading-[0.95]">
+            <span class="chrome-text block">NEGUIN</span>
+            <span class="text-white block mt-1">DO <span class="text-neonblue drop-shadow-[0_0_20px_rgba(0,162,255,0.8)]">CORTE</span></span>
+          </h1>
+
+          <p class="text-xl sm:text-2xl font-display italic text-chrome tracking-wide">
+            “Qualidade no corte, <span class="text-neonblue font-bold underline decoration-barberred decoration-2 underline-offset-4">sempre!!</span>”
+          </p>
+
+          <p class="text-slate-300 text-base sm:text-lg max-w-xl mx-auto lg:mx-0 leading-relaxed">
+            Do degradê na régua ao <strong class="text-white">Nevou</strong> e <strong class="text-white">Reflexo</strong> alinhado. Escolha seu estilo no nosso catálogo 3D, agende seu horário em segundos ou chame direto no WhatsApp.
+          </p>
+
+          <!-- Botões Principais -->
+          <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4 pt-2">
+            <a
+              href="#agendamento"
+              class="w-full sm:w-auto px-7 py-4 rounded-2xl bg-gradient-to-r from-electric to-neonblue hover:from-neonblue hover:to-electric text-white font-extrabold text-base uppercase tracking-wider shadow-neonStrong transition-all transform hover:-translate-y-1 flex items-center justify-center gap-3"
+            >
+              <i class="fa-solid fa-calendar-check text-xl"></i>
+              <span>Agendar Meu Corte</span>
+            </a>
+
+            <a
+              href="https://www.instagram.com/_neguinh.du.corte?knvt=MjFsYW9vYjBqN2dq"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="w-full sm:w-auto px-6 py-4 rounded-2xl bg-surface/90 hover:bg-white/10 border border-white/20 hover:border-neonblue text-white font-bold text-base flex items-center justify-center gap-3 transition-all backdrop-blur-md"
+            >
+              <i class="fa-brands fa-instagram text-xl text-pink-500"></i>
+              <span>Seguir no Instagram</span>
+            </a>
+          </div>
+
+          <!-- Status / Contato Direto -->
+          <div class="pt-4 flex flex-wrap items-center justify-center lg:justify-start gap-6 text-sm text-slate-300">
+            <a href="https://wa.me/5522997129948" target="_blank" rel="noopener noreferrer" class="flex items-center gap-2 hover:text-emerald-400 transition">
+              <span class="w-8 h-8 rounded-xl bg-emerald-500/20 border border-emerald-500/40 flex items-center justify-center text-emerald-400">
+                <i class="fa-brands fa-whatsapp"></i>
+              </span>
+              <span class="font-semibold">(22) 99712-9948</span>
+            </a>
+
+            <div class="flex items-center gap-2">
+              <span class="w-8 h-8 rounded-xl bg-electric/20 border border-neonblue/40 flex items-center justify-center text-neonblue">
+                <i class="fa-solid fa-cube"></i>
+              </span>
+              <span>Arraste o fundo 3D para girar</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Coluna Direita: Logo Principal em Card 3D Flutuante -->
+        <div class="lg:col-span-5 flex justify-center">
+          <div
+            class="tilt-card relative w-full max-w-md rounded-3xl p-2 bg-gradient-to-br from-neonblue via-white/20 to-barberred shadow-neonStrong animate-float cursor-pointer"
+            onclick="openLightbox('GEM_PHOTO_3DCE18B9-4ABB-4194-B943-1873A5F3DA65_L0_001_recent_photo_4636AD59-AEAB-488D-A213-F2179969CEE9.jpg', 'NEGUIN DO CORTE — Identidade Oficial', 'Qualidade no corte, sempre!!')"
+          >
+            <div class="relative rounded-2xl overflow-hidden bg-black aspect-square">
+              <img
+                src="GEM_PHOTO_3DCE18B9-4ABB-4194-B943-1873A5F3DA65_L0_001_recent_photo_4636AD59-AEAB-488D-A213-F2179969CEE9.jpg"
+                alt="NEGUIN DO CORTE - Logo Principal"
+                onerror="this.src='https://placehold.co/600x600/06070a/00a2ff?text=NEGUIN+DO+CORTE'"
+                class="w-full h-full object-cover"
+              />
+              <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent flex items-end justify-between p-5">
+                <div>
+                  <span class="px-3 py-1 rounded-lg bg-electric text-white text-xs font-bold uppercase tracking-wider">
+                    Oficial
+                  </span>
+                  <p class="font-display text-xl text-white mt-1">NEGUIN DO CORTE</p>
+                </div>
+                <span class="w-10 h-10 rounded-xl bg-white/15 backdrop-blur-md flex items-center justify-center text-white border border-white/20">
+                  <i class="fa-solid fa-expand"></i>
+                </span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SEÇÃO 2: GALERIA 3D DE CORTES REAIS -->
+  <section id="galeria" class="py-20 relative border-t border-white/10 bg-surface/60">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <!-- Cabeçalho da Seção -->
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
+        <div>
+          <span class="text-neonblue font-bold uppercase tracking-widest text-xs sm:text-sm">Portfólio Real • Vitrine 3D</span>
+          <h2 class="font-display text-4xl sm:text-5xl font-bold uppercase chrome-text mt-1">
+            Trabalhos & Estilos
+          </h2>
+          <p class="text-slate-400 mt-2 max-w-xl">
+            Passe o mouse ou toque nos cards para sentir o efeito 3D, clique para ampliar em tela cheia ou selecione o corte direto para agendar.
+          </p>
+        </div>
+
+        <!-- Filtros Interativos -->
+        <div class="flex flex-wrap gap-2" id="gallery-filters">
+          <button onclick="filterGallery('todos', this)" class="filter-btn active px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold uppercase tracking-wider bg-electric text-white shadow-neon transition">
+            Todos (4)
+          </button>
+          <button onclick="filterGallery('nevou', this)" class="filter-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold uppercase tracking-wider bg-asphalt border border-white/15 text-slate-300 hover:border-neonblue transition">
+            Nevou
+          </button>
+          <button onclick="filterGallery('reflexo', this)" class="filter-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold uppercase tracking-wider bg-asphalt border border-white/15 text-slate-300 hover:border-neonblue transition">
+            Reflexo
+          </button>
+          <button onclick="filterGallery('corte', this)" class="filter-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold uppercase tracking-wider bg-asphalt border border-white/15 text-slate-300 hover:border-neonblue transition">
+            Corte
+          </button>
+        </div>
+      </div>
+
+      <!-- Grid de Cards 3D com TODAS as fotos enviadas -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-7" id="gallery-grid">
+        <!-- Card 1: Reflexo -->
+        <div data-category="reflexo" class="gallery-item tilt-card group rounded-3xl bg-asphalt border border-white/15 hover:border-neonblue overflow-hidden shadow-xl flex flex-col justify-between">
+          <div>
+            <div class="relative aspect-[3/4] overflow-hidden bg-black cursor-pointer"
+                 onclick="openLightbox('GEM_PHOTO_C771660D-7ECB-41CC-8D2D-72D56DC3A1D2_L0_001_recent_photo_ACB6578F-80EB-43C4-9645-368D33801084.jpg', 'Reflexo — R$ 85,00', 'Descoloração com padrão texturizado contrastante e acabamento limpo nas laterais e nuca.')">
+              <img
+                src="GEM_PHOTO_C771660D-7ECB-41CC-8D2D-72D56DC3A1D2_L0_001_recent_photo_ACB6578F-80EB-43C4-9645-368D33801084.jpg"
+                alt="Reflexo - NEGUIN DO CORTE"
+                onerror="this.src='https://placehold.co/500x650/0d111a/00a2ff?text=Reflexo+R$+85'"
+                class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+              />
+              <div class="absolute top-3 left-3 px-3 py-1 rounded-xl bg-electric/90 backdrop-blur-md text-white font-display font-bold text-sm shadow-neon">
+                R$ 85,00
+              </div>
+              <button
+                type="button"
+                aria-label="Ampliar foto Reflexo"
+                class="absolute top-3 right-3 w-9 h-9 rounded-xl bg-black/60 backdrop-blur-md text-white flex items-center justify-center border border-white/20 hover:bg-neonblue transition"
+              >
+                <i class="fa-solid fa-magnifying-glass-plus text-sm"></i>
+              </button>
+            </div>
+            <div class="p-5 tilt-card-inner">
+              <div class="flex items-center justify-between">
+                <h3 class="font-display text-2xl font-bold uppercase text-white">Reflexo</h3>
+                <span class="text-xs font-bold px-2.5 py-1 rounded-lg bg-neonblue/15 text-neonblue border border-neonblue/30">Destaque</span>
+              </div>
+              <p class="text-slate-400 text-sm mt-2 leading-relaxed">
+                Luzes/reflexo alinhado com contraste marcante e degradê limpo nas laterais e nuca.
+              </p>
+            </div>
+          </div>
+          <div class="px-5 pb-5">
+            <button
+              onclick="selectServiceAndScroll('Reflexo')"
+              class="w-full py-3 rounded-xl bg-gradient-to-r from-electric to-neonblue hover:opacity-95 text-white font-bold text-sm uppercase tracking-wider shadow-neon transition flex items-center justify-center gap-2"
+            >
+              <i class="fa-solid fa-scissors"></i>
+              <span>Agendar Reflexo</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Card 2: Corte -->
+        <div data-category="corte" class="gallery-item tilt-card group rounded-3xl bg-asphalt border border-white/15 hover:border-neonblue overflow-hidden shadow-xl flex flex-col justify-between">
+          <div>
+            <div class="relative aspect-[3/4] overflow-hidden bg-black cursor-pointer"
+                 onclick="openLightbox('GEM_PHOTO_C2C50DED-B8E4-4BD9-A982-9374579F63BE_L0_001_recent_photo_50B15541-5291-40F0-BA7F-814041C259CD.jpg', 'Corte — R$ 25,00', 'Corte curto alinhado com degradê suave e pezinho bem definido.')">
+              <img
+                src="GEM_PHOTO_C2C50DED-B8E4-4BD9-A982-9374579F63BE_L0_001_recent_photo_50B15541-5291-40F0-BA7F-814041C259CD.jpg"
+                alt="Corte - NEGUIN DO CORTE"
+                onerror="this.src='https://placehold.co/500x650/0d111a/00a2ff?text=Corte+R$+25'"
+                class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+              />
+              <div class="absolute top-3 left-3 px-3 py-1 rounded-xl bg-electric/90 backdrop-blur-md text-white font-display font-bold text-sm shadow-neon">
+                R$ 25,00
+              </div>
+              <button
+                type="button"
+                aria-label="Ampliar foto Corte"
+                class="absolute top-3 right-3 w-9 h-9 rounded-xl bg-black/60 backdrop-blur-md text-white flex items-center justify-center border border-white/20 hover:bg-neonblue transition"
+              >
+                <i class="fa-solid fa-magnifying-glass-plus text-sm"></i>
+              </button>
+            </div>
+            <div class="p-5 tilt-card-inner">
+              <div class="flex items-center justify-between">
+                <h3 class="font-display text-2xl font-bold uppercase text-white">Corte</h3>
+                <span class="text-xs font-bold px-2.5 py-1 rounded-lg bg-white/10 text-chrome border border-white/20">Clássico</span>
+              </div>
+              <p class="text-slate-400 text-sm mt-2 leading-relaxed">
+                Disfarce limpo nas laterais e nuca, topo texturizado e contorno na régua.
+              </p>
+            </div>
+          </div>
+          <div class="px-5 pb-5">
+            <button
+              onclick="selectServiceAndScroll('Corte')"
+              class="w-full py-3 rounded-xl bg-gradient-to-r from-electric to-neonblue hover:opacity-95 text-white font-bold text-sm uppercase tracking-wider shadow-neon transition flex items-center justify-center gap-2"
+            >
+              <i class="fa-solid fa-scissors"></i>
+              <span>Agendar Corte</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Card 3: Nevou (Foto 1) -->
+        <div data-category="nevou" class="gallery-item tilt-card group rounded-3xl bg-asphalt border border-white/15 hover:border-neonblue overflow-hidden shadow-xl flex flex-col justify-between">
+          <div>
+            <div class="relative aspect-[3/4] overflow-hidden bg-black cursor-pointer"
+                 onclick="openLightbox('GEM_PHOTO_53C7A8F9-092E-4B65-893D-A4D5184A0D40_L0_001_recent_photo_46DE39E9-DF9C-481B-B34E-0C19BE04CC94.jpg', 'Nevou — R$ 90,00', 'Platinado global branco neve uniforme com acabamento impecável.')">
+              <img
+                src="GEM_PHOTO_53C7A8F9-092E-4B65-893D-A4D5184A0D40_L0_001_recent_photo_46DE39E9-DF9C-481B-B34E-0C19BE04CC94.jpg"
+                alt="Nevou Perfil - NEGUIN DO CORTE"
+                onerror="this.src='https://placehold.co/500x650/0d111a/00a2ff?text=Nevou+R$+90'"
+                class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+              />
+              <div class="absolute top-3 left-3 px-3 py-1 rounded-xl bg-electric/90 backdrop-blur-md text-white font-display font-bold text-sm shadow-neon">
+                R$ 90,00
+              </div>
+              <button
+                type="button"
+                aria-label="Ampliar foto Nevou"
+                class="absolute top-3 right-3 w-9 h-9 rounded-xl bg-black/60 backdrop-blur-md text-white flex items-center justify-center border border-white/20 hover:bg-neonblue transition"
+              >
+                <i class="fa-solid fa-magnifying-glass-plus text-sm"></i>
+              </button>
+            </div>
+            <div class="p-5 tilt-card-inner">
+              <div class="flex items-center justify-between">
+                <h3 class="font-display text-2xl font-bold uppercase text-white">Nevou</h3>
+                <span class="text-xs font-bold px-2.5 py-1 rounded-lg bg-neonblue/15 text-neonblue border border-neonblue/30">Platinado</span>
+              </div>
+              <p class="text-slate-400 text-sm mt-2 leading-relaxed">
+                Descoloração global branquinha uniforme sem manchas e pezinho marcado.
+              </p>
+            </div>
+          </div>
+          <div class="px-5 pb-5">
+            <button
+              onclick="selectServiceAndScroll('Nevou')"
+              class="w-full py-3 rounded-xl bg-gradient-to-r from-electric to-neonblue hover:opacity-95 text-white font-bold text-sm uppercase tracking-wider shadow-neon transition flex items-center justify-center gap-2"
+            >
+              <i class="fa-solid fa-scissors"></i>
+              <span>Agendar Nevou</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Card 4: Nevou (Foto 2 - Ângulo Superior) -->
+        <div data-category="nevou" class="gallery-item tilt-card group rounded-3xl bg-asphalt border border-white/15 hover:border-neonblue overflow-hidden shadow-xl flex flex-col justify-between">
+          <div>
+            <div class="relative aspect-[3/4] overflow-hidden bg-black cursor-pointer"
+                 onclick="openLightbox('GEM_PHOTO_F6F78F6F-97FA-43C4-A187-D6E8A1443FDC_L0_001_recent_photo_0EB9E13C-A262-427C-B51F-68B8A52D9005.jpg', 'Nevou Texturizado — R$ 90,00', 'Detalhe da textura e cobertura platinada uniforme de raiz às pontas.')">
+              <img
+                src="GEM_PHOTO_F6F78F6F-97FA-43C4-A187-D6E8A1443FDC_L0_001_recent_photo_0EB9E13C-A262-427C-B51F-68B8A52D9005.jpg"
+                alt="Nevou Superior - NEGUIN DO CORTE"
+                onerror="this.src='https://placehold.co/500x650/0d111a/00a2ff?text=Nevou+Pro+R$+90'"
+                class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+              />
+              <div class="absolute top-3 left-3 px-3 py-1 rounded-xl bg-electric/90 backdrop-blur-md text-white font-display font-bold text-sm shadow-neon">
+                R$ 90,00
+              </div>
+              <button
+                type="button"
+                aria-label="Ampliar foto Nevou Superior"
+                class="absolute top-3 right-3 w-9 h-9 rounded-xl bg-black/60 backdrop-blur-md text-white flex items-center justify-center border border-white/20 hover:bg-neonblue transition"
+              >
+                <i class="fa-solid fa-magnifying-glass-plus text-sm"></i>
+              </button>
+            </div>
+            <div class="p-5 tilt-card-inner">
+              <div class="flex items-center justify-between">
+                <h3 class="font-display text-2xl font-bold uppercase text-white">Nevou Pro</h3>
+                <span class="text-xs font-bold px-2.5 py-1 rounded-lg bg-neonblue/15 text-neonblue border border-neonblue/30">Acabamento</span>
+              </div>
+              <p class="text-slate-400 text-sm mt-2 leading-relaxed">
+                Cobertura completa da raiz às pontas com textura natural preservada.
+              </p>
+            </div>
+          </div>
+          <div class="px-5 pb-5">
+            <button
+              onclick="selectServiceAndScroll('Nevou')"
+              class="w-full py-3 rounded-xl bg-gradient-to-r from-electric to-neonblue hover:opacity-95 text-white font-bold text-sm uppercase tracking-wider shadow-neon transition flex items-center justify-center gap-2"
+            >
+              <i class="fa-solid fa-scissors"></i>
+              <span>Agendar Nevou</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SEÇÃO 3: TABELA OFICIAL DE PREÇOS + BANNER ORIGINAL -->
+  <section id="tabela" class="py-20 relative urban-grid-bg border-t border-white/10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-2xl mx-auto mb-14">
+        <span class="text-neonblue font-bold uppercase tracking-widest text-xs sm:text-sm">Tabela Oficial • Preços Justos</span>
+        <h2 class="font-display text-4xl sm:text-5xl font-bold uppercase chrome-text mt-1">
+          Catálogo de Serviços
+        </h2>
+        <p class="text-slate-400 mt-2">
+          Clique em qualquer serviço abaixo para adicioná-lo direto ao seu agendamento.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
+        <!-- Coluna Esquerda (5 cols): Arte Original da Tabela com Zoom -->
+        <div class="lg:col-span-5">
+          <div
+            class="tilt-card rounded-3xl p-2 bg-gradient-to-b from-neonblue via-electric to-black shadow-neonStrong cursor-pointer group"
+            onclick="openLightbox('GEM_PHOTO_213C0CC9-2A5F-48B6-9AD5-CAE2C12F8BB6_L0_001_recent_photo_91A0C9A4-20B0-46FA-9943-761132BF2932.jpg', 'Tabela Oficial — NEGUIN DO CORTE', 'Qualidade no corte, sempre!!')"
+          >
+            <div class="relative rounded-2xl overflow-hidden bg-black">
+              <img
+                src="GEM_PHOTO_213C0CC9-2A5F-48B6-9AD5-CAE2C12F8BB6_L0_001_recent_photo_91A0C9A4-20B0-46FA-9943-761132BF2932.jpg"
+                alt="Tabela de Preços NEGUIN DO CORTE"
+                onerror="this.src='https://placehold.co/600x900/06070a/00a2ff?text=TABELA+NEGUIN+DO+CORTE'"
+                class="w-full h-auto object-cover group-hover:scale-[1.02] transition-transform duration-500"
+              />
+              <div class="absolute bottom-4 inset-x-4 py-3 px-4 rounded-xl bg-black/80 backdrop-blur-md border border-neonblue/40 flex items-center justify-between">
+                <span class="text-xs sm:text-sm font-bold text-white flex items-center gap-2">
+                  <i class="fa-solid fa-expand text-neonblue"></i>
+                  Toque para ampliar a tabela oficial
+                </span>
+                <span class="text-xs font-extrabold text-neonblue uppercase">HD</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Coluna Direita (7 cols): Lista Interativa dos 10 Serviços -->
+        <div class="lg:col-span-7 space-y-3" id="services-list-container">
+          <!-- Renderizado dinamicamente via JS com os 10 serviços exatos -->
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SEÇÃO 4: AGENDAMENTO ONLINE + INTEGRAÇÃO WHATSAPP -->
+  <section id="agendamento" class="py-20 relative bg-surface/80 border-t border-white/10">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="rounded-3xl bg-asphalt border border-neonblue/40 shadow-neonStrong overflow-hidden">
+        <div class="h-2 w-full barber-stripe"></div>
+        <div class="p-6 sm:p-10">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-8 border-b border-white/10">
+            <div>
+              <span class="text-neonblue font-bold uppercase tracking-widest text-xs">Reserva Rápida • Sem Fila</span>
+              <h2 class="font-display text-3xl sm:text-4xl font-bold uppercase chrome-text mt-1">
+                Agendar Horário
+              </h2>
+            </div>
+            <div class="px-4 py-2.5 rounded-2xl bg-electric/15 border border-neonblue/40 text-right">
+              <span class="text-xs text-slate-400 block">Total Estimado</span>
+              <span id="booking-total-display" class="font-display text-2xl sm:text-3xl font-bold text-neonblue">R$ 0,00</span>
+            </div>
+          </div>
+
+          <form id="booking-form" onsubmit="handleBookingSubmit(event)" class="mt-8 space-y-6">
+            <!-- Seleção múltipla de serviços -->
+            <div>
+              <label class="block text-sm font-bold uppercase tracking-wider text-slate-300 mb-3">
+                1. Selecione os Serviços Desejados
+              </label>
+              <div id="booking-services-checkboxes" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                <!-- Preenchido via JS -->
+              </div>
+            </div>
+
+            <!-- Dados do Cliente -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label for="client-name" class="block text-xs font-bold uppercase tracking-wider text-slate-300 mb-2">
+                  2. Seu Nome / Apelido *
+                </label>
+                <input
+                  type="text"
+                  id="client-name"
+                  required
+                  placeholder="Ex: João Silva"
+                  class="w-full px-4 py-3.5 rounded-xl bg-surface border border-white/15 focus:border-neonblue focus:outline-none text-white placeholder-slate-500"
+                />
+              </div>
+              <div>
+                <label for="client-phone" class="block text-xs font-bold uppercase tracking-wider text-slate-300 mb-2">
+                  3. Seu WhatsApp *
+                </label>
+                <input
+                  type="tel"
+                  id="client-phone"
+                  required
+                  placeholder="(22) 99999-9999"
+                  class="w-full px-4 py-3.5 rounded-xl bg-surface border border-white/15 focus:border-neonblue focus:outline-none text-white placeholder-slate-500"
+            <!-- Data e Horário Manual -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label for="booking-date" class="block text-xs font-bold uppercase tracking-wider text-slate-300 mb-2">
+                  4. Data do Corte *
+                </label>
+                <input
+                  type="date"
+                  id="booking-date"
+                  required
+                  class="w-full px-4 py-3.5 rounded-xl bg-surface border border-white/15 focus:border-neonblue focus:outline-none text-white"
+                />
+              </div>
+              <div>
+                <label for="booking-time" class="block text-xs font-bold uppercase tracking-wider text-slate-300 mb-2">
+                  5. Horário Manual (Digite ou Escolha) *
+                </label>
+                <div class="relative flex items-center gap-2">
+                  <input
+                    type="time"
+                    id="booking-time"
+                    required
+                    value="15:00"
+                    class="w-full px-4 py-3.5 rounded-xl bg-surface border border-white/15 focus:border-neonblue focus:outline-none text-white font-bold tracking-wider"
+                  />
+                  <input
+                    type="text"
+                    id="booking-time-manual"
+                    maxlength="5"
+                    placeholder="Ex: 14:30"
+                    oninput="syncManualTimeInput(this)"
+                    aria-label="Digitar horário manualmente"
+                    class="w-32 px-3.5 py-3.5 rounded-xl bg-surface border border-neonblue/40 focus:border-neonblue focus:outline-none text-white text-center font-bold placeholder-slate-500"
+                  />
+                </div>
+                <span class="text-[11px] text-slate-400 mt-1 block">
+                  Escolha no relógio ou digite o horário livremente (ex: 14:30, 19:15).
+                </span>
+              </div>
+            </div>
+
+            <!-- Botões de Ação -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2">
+              <button
+                type="submit"
+                class="w-full py-4 px-6 rounded-2xl bg-gradient-to-r from-electric to-neonblue hover:opacity-95 text-white font-extrabold uppercase tracking-wider shadow-neon transition flex items-center justify-center gap-2.5"
+              >
+                <i class="fa-solid fa-check-circle text-lg"></i>
+                <span>Confirmar no Sistema</span>
+              </button>
+
+              <button
+                type="button"
+                onclick="sendBookingToWhatsApp()"
+                class="w-full py-4 px-6 rounded-2xl bg-emerald-600 hover:bg-emerald-500 text-white font-extrabold uppercase tracking-wider shadow-lg transition flex items-center justify-center gap-2.5"
+              >
+                <i class="fa-brands fa-whatsapp text-xl"></i>
+                <span>Enviar Direto no WhatsApp</span>
+              </button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER COM ASSINATURA BRAYAN.SISTEMY -->
+  <footer class="bg-black border-t border-white/10 pt-14 pb-10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-10 pb-10 border-b border-white/10 items-center">
+        <!-- Marca -->
+        <div class="flex items-center gap-4">
+          <img
+            src="GEM_PHOTO_3DCE18B9-4ABB-4194-B943-1873A5F3DA65_L0_001_recent_photo_4636AD59-AEAB-488D-A213-F2179969CEE9.jpg"
+            alt="Logo NEGUIN DO CORTE"
+            onerror="this.src='https://placehold.co/150x150/06070a/00a2ff?text=NC'"
+            class="w-16 h-16 rounded-2xl object-cover border border-neonblue/60 shadow-neon"
+          />
+          <div>
+            <h3 class="font-display text-2xl font-bold chrome-text">NEGUIN DO CORTE</h3>
+            <p class="text-sm text-neonblue font-semibold">Qualidade no corte, sempre!!</p>
+          </div>
+        </div>
+
+        <!-- Links Sociais & Contato -->
+        <div class="flex flex-col sm:flex-row md:justify-center gap-3">
+          <a
+            href="https://www.instagram.com/_neguinh.du.corte?knvt=MjFsYW9vYjBqN2dq"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="px-5 py-3 rounded-2xl bg-surface border border-white/15 hover:border-pink-500 text-white font-semibold text-sm flex items-center justify-center gap-2.5 transition"
+          >
+            <i class="fa-brands fa-instagram text-pink-500 text-lg"></i>
+            <span>@_neguinh.du.corte</span>
+          </a>
+
+          <a
+            href="https://wa.me/5522997129948"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="px-5 py-3 rounded-2xl bg-surface border border-white/15 hover:border-emerald-500 text-white font-semibold text-sm flex items-center justify-center gap-2.5 transition"
+          >
+            <i class="fa-brands fa-whatsapp text-emerald-400 text-lg"></i>
+            <span>(22) 99712-9948</span>
+          </a>
+        </div>
+
+        <!-- Acesso Painel -->
+        <div class="md:text-right">
+          <button
+            onclick="openAdminModal()"
+            class="px-5 py-3 rounded-2xl bg-electric/15 border border-neonblue/40 hover:bg-electric text-neonblue hover:text-white font-bold text-sm transition inline-flex items-center gap-2"
+          >
+            <i class="fa-solid fa-lock"></i>
+            <span>Área do Barbeiro / Financeiro</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Direitos & Assinatura discreta brayan.sistemy -->
+      <div class="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-500">
+        <p>© <span id="current-year"></span> NEGUIN DO CORTE. Todos os direitos reservados.</p>
+        <p class="tracking-wider">
+          Desenvolvido por <span class="text-slate-300 font-semibold hover:text-neonblue transition">brayan.sistemy</span>
+        </p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- BOTÃO FLUTUANTE WHATSAPP -->
+  <a
+    href="https://wa.me/5522997129948?text=Salve%20Neguin%20do%20Corte!%20Quero%20agendar%20um%20hor%C3%A1rio."
+    target="_blank"
+    rel="noopener noreferrer"
+    aria-label="Chamar no WhatsApp"
+    class="fixed bottom-5 right-5 z-40 w-14 h-14 rounded-2xl bg-emerald-500 hover:bg-emerald-400 text-white flex items-center justify-center shadow-[0_0_25px_rgba(16,185,129,0.6)] transition-transform hover:scale-110"
+  >
+    <i class="fa-brands fa-whatsapp text-3xl"></i>
+  </a>
+
+  <!-- MODAL LIGHTBOX PARA AMPLIAR IMAGENS -->
+  <div id="lightbox-modal" class="fixed inset-0 z-50 hidden bg-black/90 backdrop-blur-xl flex items-center justify-center p-4" onclick="closeLightbox(event)">
+    <div class="relative max-w-3xl w-full bg-surface border border-neonblue/50 rounded-3xl overflow-hidden shadow-neonStrong" onclick="event.stopPropagation()">
+      <button
+        onclick="closeLightbox()"
+        aria-label="Fechar imagem"
+        class="absolute top-4 right-4 z-10 w-10 h-10 rounded-xl bg-black/70 text-white hover:bg-barberred flex items-center justify-center border border-white/20 transition"
+      >
+        <i class="fa-solid fa-xmark text-lg"></i>
+      </button>
+      <div class="max-h-[75vh] overflow-hidden bg-black flex items-center justify-center">
+        <img id="lightbox-img" src="" alt="Visualização ampliada" class="max-h-[75vh] w-auto object-contain" />
+      </div>
+      <div class="p-5 bg-asphalt border-t border-white/10">
+        <h3 id="lightbox-title" class="font-display text-2xl font-bold text-white"></h3>
+        <p id="lightbox-desc" class="text-slate-400 text-sm mt-1"></p>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL NOTIFICAÇÃO CUSTOMIZADA (Substitui alert) -->
+  <div id="toast-box" class="fixed top-24 right-4 z-50 max-w-sm w-full transform translate-x-[120%] transition-transform duration-300">
+    <div class="rounded-2xl bg-surface border border-neonblue shadow-neonStrong p-4 flex items-start gap-3">
+      <div id="toast-icon" class="w-9 h-9 rounded-xl bg-electric/20 text-neonblue flex items-center justify-center shrink-0 mt-0.5">
+        <i class="fa-solid fa-check"></i>
+      </div>
+      <div class="flex-1">
+        <h4 id="toast-title" class="font-bold text-sm text-white">Sucesso!</h4>
+        <p id="toast-msg" class="text-xs text-slate-300 mt-0.5"></p>
+      </div>
+      <button onclick="hideToast()" class="text-slate-400 hover:text-white">
+        <i class="fa-solid fa-xmark"></i>
+      </button>
+    </div>
+  </div>
+
+  <!-- MODAL PAINEL FINANCEIRO COMPLETO DO BARBEIRO -->
+  <div id="admin-modal" class="fixed inset-0 z-50 hidden bg-black/90 backdrop-blur-xl overflow-y-auto p-3 sm:p-6">
+    <div class="max-w-6xl mx-auto bg-asphalt border border-neonblue/50 rounded-3xl shadow-neonStrong overflow-hidden my-4">
+      <div class="h-1.5 w-full barber-stripe"></div>
+
+      <!-- Cabeçalho do Painel -->
+      <div class="p-5 sm:p-7 bg-surface border-b border-white/10 flex flex-wrap items-center justify-between gap-4">
+        <div class="flex items-center gap-3">
+          <div class="w-11 h-11 rounded-2xl bg-electric/20 border border-neonblue/50 flex items-center justify-center text-neonblue text-xl">
+            <i class="fa-solid fa-wallet"></i>
+          </div>
+          <div>
+            <h2 class="font-display text-2xl sm:text-3xl font-bold uppercase chrome-text">
+              Painel Financeiro • Neguin do Corte
+            </h2>
+            <p class="text-xs text-slate-400">Controle de Caixa, Agendamentos, Entradas, Saídas e Lucro Líquido</p>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-2.5">
+          <button
+            onclick="resetFinanceDemoData()"
+            class="px-3.5 py-2 rounded-xl bg-white/5 hover:bg-white/10 border border-white/15 text-xs font-semibold text-slate-300 transition"
+            title="Restaurar dados iniciais de demonstração"
+          >
+            <i class="fa-solid fa-rotate-left mr-1"></i> Restaurar Demo
+          </button>
+          <button
+            onclick="closeAdminModal()"
+            class="px-4 py-2 rounded-xl bg-barberred hover:opacity-90 text-white text-sm font-bold flex items-center gap-2 transition"
+          >
+            <i class="fa-solid fa-xmark"></i> Fechar Painel
+          </button>
+        </div>
+      </div>
+
+      <!-- Tela de Login Rápido (Desbloqueio) -->
+      <div id="admin-login-screen" class="p-8 sm:p-14 text-center max-w-md mx-auto">
+        <div class="w-16 h-16 rounded-2xl bg-electric/20 border border-neonblue text-neonblue flex items-center justify-center text-2xl mx-auto mb-4 shadow-neon">
+          <i class="fa-solid fa-shield-halved"></i>
+        </div>
+        <h3 class="font-display text-2xl font-bold uppercase text-white">Acesso Administrativo</h3>
+        <p class="text-slate-400 text-sm mt-1">Digite a senha do barbeiro para gerenciar o caixa.</p>
+        <p class="text-xs text-neonblue mt-1">(Senha padrão de demonstração: <strong>1234</strong>)</p>
+
+        <form onsubmit="unlockAdminPanel(event)" class="mt-6 space-y-4">
+          <input
+            type="password"
+            id="admin-password-input"
+            value="1234"
+            placeholder="Digite a senha"
+            class="w-full px-4 py-3.5 rounded-xl bg-surface border border-white/20 focus:border-neonblue focus:outline-none text-center text-lg tracking-widest text-white"
+          />
+          <button
+            type="submit"
+            class="w-full py-3.5 rounded-xl bg-gradient-to-r from-electric to-neonblue text-white font-bold uppercase tracking-wider shadow-neon"
+          >
+            Entrar no Painel Financeiro
+          </button>
+        </form>
+      </div>
+
+      <!-- Conteúdo Principal do Painel Financeiro -->
+      <div id="admin-dashboard-content" class="hidden p-5 sm:p-7 space-y-8">
+        <!-- Cards de Indicadores (KPIs) -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+          <div class="p-5 rounded-2xl bg-surface border border-white/10">
+            <span class="text-xs font-bold uppercase tracking-wider text-slate-400">Entradas (Receita Bruta)</span>
+            <p id="kpi-income" class="font-display text-3xl font-bold text-emerald-400 mt-1">R$ 0,00</p>
+            <span id="kpi-count" class="text-xs text-slate-400 mt-1 block">0 atendimentos</span>
+          </div>
+
+          <div class="p-5 rounded-2xl bg-surface border border-white/10">
+            <span class="text-xs font-bold uppercase tracking-wider text-slate-400">Saídas / Despesas</span>
+            <p id="kpi-expense" class="font-display text-3xl font-bold text-barberred mt-1">R$ 0,00</p>
+            <span class="text-xs text-slate-400 mt-1 block">Produtos & custos</span>
+          </div>
+
+          <div class="p-5 rounded-2xl bg-gradient-to-br from-electric/25 to-surface border border-neonblue/50 shadow-neon">
+            <span class="text-xs font-bold uppercase tracking-wider text-neonblue">Lucro Líquido em Caixa</span>
+            <p id="kpi-profit" class="font-display text-3xl font-bold text-white mt-1">R$ 0,00</p>
+            <span class="text-xs text-neonblue/80 mt-1 block">Saldo atual disponível</span>
+          </div>
+
+          <div class="p-5 rounded-2xl bg-surface border border-white/10">
+            <span class="text-xs font-bold uppercase tracking-wider text-slate-400">Ticket Médio</span>
+            <p id="kpi-ticket" class="font-display text-3xl font-bold text-chrome mt-1">R$ 0,00</p>
+            <span class="text-xs text-slate-400 mt-1 block">Média por cliente</span>
+          </div>
+        </div>
+
+        <!-- Gráfico Visual de Desempenho por Serviço + Formulário de Lançamento -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+          <!-- Formulário Lançar Entrada ou Saída -->
+          <div class="lg:col-span-5 p-5 rounded-2xl bg-surface border border-white/10 space-y-4">
+            <h3 class="font-display text-xl font-bold uppercase text-white flex items-center gap-2">
+              <i class="fa-solid fa-plus-circle text-neonblue"></i>
+              <span>Novo Lançamento no Caixa</span>
+            </h3>
+
+            <form onsubmit="addFinanceTransaction(event)" class="space-y-3.5">
+              <div class="grid grid-cols-2 gap-2">
+                <label class="cursor-pointer">
+                  <input type="radio" name="tx-type" value="income" checked onchange="toggleTxTypeFields()" class="peer sr-only" />
+                  <div class="py-2.5 text-center rounded-xl border border-white/15 peer-checked:bg-emerald-600 peer-checked:border-emerald-400 text-xs font-bold uppercase">
+                    + Entrada (Corte)
+                  </div>
+                </label>
+                <label class="cursor-pointer">
+                  <input type="radio" name="tx-type" value="expense" onchange="toggleTxTypeFields()" class="peer sr-only" />
+                  <div class="py-2.5 text-center rounded-xl border border-white/15 peer-checked:bg-barberred peer-checked:border-red-400 text-xs font-bold uppercase">
+                    - Saída (Despesa)
+                  </div>
+                </label>
+              </div>
+
+              <!-- Atalho de Serviço (para Entrada) -->
+              <div id="tx-service-select-wrap">
+                <label class="block text-xs text-slate-400 mb-1">Serviço Realizado</label>
+                <select id="tx-service-preset" onchange="applyPresetServicePrice()" class="w-full px-3.5 py-2.5 rounded-xl bg-asphalt border border-white/15 text-sm text-white">
+                  <!-- Preenchido via JS -->
+                </select>
+              </div>
+
+              <div>
+                <label class="block text-xs text-slate-400 mb-1">Descrição / Cliente</label>
+                <input
+                  type="text"
+                  id="tx-description"
+                  required
+                  placeholder="Ex: Nevou - Cliente Marcos"
+                  class="w-full px-3.5 py-2.5 rounded-xl bg-asphalt border border-white/15 text-sm text-white"
+                />
+              </div>
+
+              <div class="grid grid-cols-2 gap-3">
+                <div>
+                  <label class="block text-xs text-slate-400 mb-1">Valor (R$)</label>
+                  <input
+                    type="number"
+                    step="0.01"
+                    min="0.01"
+                    id="tx-amount"
+                    required
+                    value="25.00"
+                    class="w-full px-3.5 py-2.5 rounded-xl bg-asphalt border border-white/15 text-sm text-white font-bold"
+                  />
+                </div>
+                <div>
+                  <label class="block text-xs text-slate-400 mb-1">Forma Pagto</label>
+                  <select id="tx-method" class="w-full px-3.5 py-2.5 rounded-xl bg-asphalt border border-white/15 text-sm text-white">
+                    <option value="Pix">Pix</option>
+                    <option value="Dinheiro">Dinheiro</option>
+                    <option value="Cartão">Cartão</option>
+                  </select>
+                </div>
+              </div>
+
+              <button
+                type="submit"
+                class="w-full py-3 rounded-xl bg-gradient-to-r from-electric to-neonblue text-white font-bold text-sm uppercase tracking-wider shadow-neon hover:opacity-95 transition"
+              >
+                Registrar Movimentação
+              </button>
+            </form>
+          </div>
+
+          <!-- Gráfico de Receita por Serviço + Agendamentos Pendentes -->
+          <div class="lg:col-span-7 space-y-6">
+            <!-- Gráfico em Barras Dinâmico -->
+            <div class="p-5 rounded-2xl bg-surface border border-white/10">
+              <div class="flex items-center justify-between mb-4">
+                <h3 class="font-display text-lg font-bold uppercase text-white">
+                  Faturamento por Categoria
+                </h3>
+                <span class="text-xs text-neonblue font-semibold">Tempo Real</span>
+              </div>
+              <div id="finance-chart-bars" class="space-y-3">
+                <!-- Barras renderizadas via JS -->
+              </div>
+            </div>
+
+            <!-- Agendamentos Feitos pelo Site -->
+            <div class="p-5 rounded-2xl bg-surface border border-white/10">
+              <h3 class="font-display text-lg font-bold uppercase text-white mb-3 flex items-center justify-between">
+                <span>Agendamentos Online Recebidos</span>
+                <span id="pending-bookings-badge" class="text-xs px-2.5 py-1 rounded-lg bg-electric/20 text-neonblue">0</span>
+              </h3>
+              <div id="admin-bookings-list" class="space-y-2.5 max-h-48 overflow-y-auto pr-1">
+                <!-- Lista de agendamentos -->
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- SEÇÃO: CONTROLE MANUAL DE HORÁRIOS & AGENDA DO BARBEIRO -->
+        <div class="p-5 rounded-2xl bg-surface border border-neonblue/40 space-y-5">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-white/10 pb-4">
+            <div>
+              <span class="text-[11px] font-bold uppercase tracking-widest text-neonblue">Gestão Livre do Barbeiro</span>
+              <h3 class="font-display text-xl font-bold uppercase text-white flex items-center gap-2">
+                <i class="fa-solid fa-clock text-neonblue"></i>
+                <span>Controle Manual de Horários & Agenda</span>
+              </h3>
+            </div>
+            <div class="flex items-center gap-2">
+              <label for="agenda-filter-date" class="text-xs text-slate-400">Filtrar Data:</label>
+              <input
+                type="date"
+                id="agenda-filter-date"
+                onchange="renderManualAgenda()"
+                class="px-3 py-1.5 rounded-xl bg-asphalt border border-white/15 text-xs text-white focus:border-neonblue focus:outline-none"
+              />
+              <button
+                type="button"
+                onclick="document.getElementById('agenda-filter-date').value=''; renderManualAgenda();"
+                class="px-2.5 py-1.5 rounded-xl bg-white/5 hover:bg-white/10 text-xs text-slate-300 border border-white/10"
+              >
+                Todos
+              </button>
+            </div>
+          </div>
+
+          <!-- Formulário para Barbeiro Adicionar/Bloquear Horário Manualmente -->
+          <form onsubmit="addManualAgendaSlot(event)" class="grid grid-cols-1 sm:grid-cols-12 gap-3 items-end">
+            <div class="sm:col-span-3">
+              <label class="block text-xs text-slate-400 mb-1">Data</label>
+              <input
+                type="date"
+                id="manual-slot-date"
+                required
+                class="w-full px-3 py-2.5 rounded-xl bg-asphalt border border-white/15 text-xs text-white"
+              />
+            </div>
+            <div class="sm:col-span-2">
+              <label class="block text-xs text-slate-400 mb-1">Horário (Ex: 16:45)</label>
+              <input
+                type="text"
+                id="manual-slot-time"
+                required
+                placeholder="16:45"
+                maxlength="5"
+                class="w-full px-3 py-2.5 rounded-xl bg-asphalt border border-white/15 text-xs text-white font-bold text-center"
+              />
+            </div>
+            <div class="sm:col-span-3">
+              <label class="block text-xs text-slate-400 mb-1">Cliente / Observação</label>
+              <input
+                type="text"
+                id="manual-slot-client"
+                required
+                placeholder="Ex: Horário Livre / Almoço / Kauã"
+                class="w-full px-3 py-2.5 rounded-xl bg-asphalt border border-white/15 text-xs text-white"
+              />
+            </div>
+            <div class="sm:col-span-2">
+              <label class="block text-xs text-slate-400 mb-1">Status</label>
+              <select id="manual-slot-status" class="w-full px-3 py-2.5 rounded-xl bg-asphalt border border-white/15 text-xs text-white">
+                <option value="Liberado">Liberado</option>
+                <option value="Reservado">Reservado</option>
+                <option value="Bloqueado">Bloqueado</option>
+              </select>
+            </div>
+            <div class="sm:col-span-2">
+              <button
+                type="submit"
+                class="w-full py-2.5 px-3 rounded-xl bg-gradient-to-r from-electric to-neonblue text-white font-bold text-xs uppercase tracking-wider shadow-neon hover:opacity-95 transition"
+              >
+                + Adicionar
+              </button>
+            </div>
+          </form>
+
+          <!-- Lista Editável dos Horários Manuais -->
+          <div id="manual-agenda-list" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3">
+            <!-- Renderizado via JS -->
+          </div>
+        </div>
+
+        <!-- Tabela de Extrato Financeiro -->
+        <div class="p-5 rounded-2xl bg-surface border border-white/10">
+          <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+            <h3 class="font-display text-xl font-bold uppercase text-white">Extrato Detalhado do Caixa</h3>
+            <div class="flex gap-2">
+              <button onclick="renderFinanceDashboard('all')" class="px-3 py-1.5 rounded-lg bg-asphalt border border-white/15 text-xs font-bold hover:border-neonblue">Todos</button>
+              <button onclick="renderFinanceDashboard('income')" class="px-3 py-1.5 rounded-lg bg-asphalt border border-white/15 text-xs font-bold text-emerald-400 hover:border-emerald-400">Entradas</button>
+              <button onclick="renderFinanceDashboard('expense')" class="px-3 py-1.5 rounded-lg bg-asphalt border border-white/15 text-xs font-bold text-barberred hover:border-barberred">Saídas</button>
+            </div>
+          </div>
+
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse text-sm">
+              <thead>
+                <tr class="border-b border-white/10 text-slate-400 text-xs uppercase">
+                  <th class="py-3 px-3">Data</th>
+                  <th class="py-3 px-3">Descrição</th>
+                  <th class="py-3 px-3">Pagamento</th>
+                  <th class="py-3 px-3 text-right">Valor</th>
+                  <th class="py-3 px-3 text-center">Ação</th>
+                </tr>
+              </thead>
+              <tbody id="finance-transactions-tbody" class="divide-y divide-white/5">
+                <!-- Preenchido via JS -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SCRIPT COMPLETO DA APLICAÇÃO -->
+  <script>
+    // =========================================================================
+    // 1. DADOS OFICIAIS DA BARBEARIA NEGUIN DO CORTE
+    // =========================================================================
+    const BARBERSHOP_PHONE = '5522997129948';
+    const BARBERSHOP_INSTAGRAM = 'https://www.instagram.com/_neguinh.du.corte?knvt=MjFsYW9vYjBqN2dq';
+
+    const SERVICES_CATALOG = [
+      { id: 'corte', name: 'Corte', price: 25.00, tag: 'Mais pedido', icon: 'fa-scissors' },
+      { id: 'corte-sobrancelha', name: 'Corte + Sobrancelha', price: 30.00, tag: 'Combo', icon: 'fa-eye' },
+      { id: 'corte-navalhado', name: 'Corte + Navalhado', price: 35.00, tag: 'Na régua', icon: 'fa-bolt' },
+      { id: 'pezinho', name: 'Pezinho', price: 10.00, tag: 'Acabamento', icon: 'fa-ruler' },
+      { id: 'bigode', name: 'Bigode', price: 7.00, tag: 'Detalhe', icon: 'fa-user-tie' },
+      { id: 'barba', name: 'Barba', price: 15.00, tag: 'Toalha & navalha', icon: 'fa-face-smile' },
+      { id: 'reflexo', name: 'Reflexo', price: 85.00, tag: 'Destaque', icon: 'fa-wand-magic-sparkles' },
+      { id: 'nevou', name: 'Nevou', price: 90.00, tag: 'Platinado Global', icon: 'fa-snowflake' },
+      { id: 'corte-pigmentacao', name: 'Corte + Pigmentação', price: 40.00, tag: 'Alinhado', icon: 'fa-spray-can' },
+      { id: 'cor-corte', name: 'Cor + Corte', price: 75.00, tag: 'Transformação', icon: 'fa-palette' }
+    ];
+
+    // Formatação Moeda BRL
+    function formatBRL(value) {
+      return Number(value).toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
+    }
+
+    // =========================================================================
+    // 2. RENDERIZAÇÃO DO CATÁLOGO E CHECKBOXES DE AGENDAMENTO
+    // =========================================================================
+    function renderCatalogAndBooking() {
+      const listContainer = document.getElementById('services-list-container');
+      const bookingCheckboxes = document.getElementById('booking-services-checkboxes');
+      const presetSelect = document.getElementById('tx-service-preset');
+
+      listContainer.innerHTML = '';
+      bookingCheckboxes.innerHTML = '';
+      presetSelect.innerHTML = '';
+
+      SERVICES_CATALOG.forEach((service) => {
+        // Card na Tabela de Preços
+        const row = document.createElement('div');
+        row.className = 'group rounded-2xl bg-surface/90 hover:bg-electric/20 border border-white/10 hover:border-neonblue p-4 sm:px-6 flex items-center justify-between gap-4 transition-all cursor-pointer shadow-md';
+        row.onclick = () => selectServiceAndScroll(service.name);
+        row.innerHTML = `
+          <div class="flex items-center gap-3.5">
+            <div class="w-10 h-10 rounded-xl bg-electric/20 border border-neonblue/40 text-neonblue flex items-center justify-center group-hover:bg-neonblue group-hover:text-white transition">
+              <i class="fa-solid ${service.icon}"></i>
+            </div>
+            <div>
+              <h3 class="font-display text-lg sm:text-xl font-bold uppercase text-white tracking-wide">${service.name}</h3>
+              <span class="text-xs text-slate-400">${service.tag}</span>
+            </div>
+          </div>
+          <div class="flex items-center gap-3">
+            <span class="font-display text-xl sm:text-2xl font-bold text-neonblue group-hover:text-white transition">
+              ${formatBRL(service.price)}
+            </span>
+            <span class="w-8 h-8 rounded-lg bg-white/5 group-hover:bg-electric flex items-center justify-center text-xs text-slate-300 group-hover:text-white transition">
+              <i class="fa-solid fa-plus"></i>
+            </span>
+          </div>
+        `;
+        listContainer.appendChild(row);
+
+        // Checkbox no Formulário de Agendamento
+        const label = document.createElement('label');
+        label.className = 'cursor-pointer select-none';
+        label.innerHTML = `
+          <input type="checkbox" value="${service.name}" data-price="${service.price}" onchange="updateBookingTotal()" class="booking-service-cb peer sr-only" />
+          <div class="p-3.5 rounded-xl bg-surface border border-white/15 peer-checked:border-neonblue peer-checked:bg-electric/20 flex items-center justify-between transition">
+            <span class="text-sm font-semibold text-white">${service.name}</span>
+            <span class="text-sm font-display font-bold text-neonblue">${formatBRL(service.price)}</span>
+          </div>
+        `;
+        bookingCheckboxes.appendChild(label);
+
+        // Option no Painel Financeiro
+        const opt = document.createElement('option');
+        opt.value = service.name;
+        opt.dataset.price = service.price;
+        opt.textContent = `${service.name} (${formatBRL(service.price)})`;
+        presetSelect.appendChild(opt);
+      });
+
+      // Define data mínima como hoje no agendamento
+      const dateInput = document.getElementById('booking-date');
+      const todayISO = new Date().toISOString().split('T')[0];
+      dateInput.value = todayISO;
+      dateInput.min = todayISO;
+
+      // Sincroniza relógio com campo de texto manual
+      const timePicker = document.getElementById('booking-time');
+      const timeManual = document.getElementById('booking-time-manual');
+      if (timePicker && timeManual) {
+        timeManual.value = timePicker.value;
+        timePicker.addEventListener('input', () => {
+          timeManual.value = timePicker.value;
+        });
+      }
+    }
+
+    // Formata e sincroniza digitação manual de horário (ex: 1430 -> 14:30)
+    function syncManualTimeInput(inputEl) {
+      let digits = inputEl.value.replace(/\D/g, '').slice(0, 4);
+      if (digits.length >= 3) {
+        inputEl.value = `${digits.slice(0, 2)}:${digits.slice(2)}`;
+      } else {
+        inputEl.value = digits;
+      }
+
+      if (/^([01]\d|2[0-3]):([0-5]\d)$/.test(inputEl.value)) {
+        document.getElementById('booking-time').value = inputEl.value;
+      }
+    }
+
+    function updateBookingTotal() {
+      const checked = document.querySelectorAll('.booking-service-cb:checked');
+      let total = 0;
+      checked.forEach(cb => {
+        total += parseFloat(cb.dataset.price || 0);
+      });
+      document.getElementById('booking-total-display').textContent = formatBRL(total);
+    }
+
+    function selectServiceAndScroll(serviceName) {
+      const checkboxes = document.querySelectorAll('.booking-service-cb');
+      checkboxes.forEach(cb => {
+        if (cb.value.toLowerCase() === serviceName.toLowerCase()) {
+          cb.checked = true;
+        }
+      });
+      updateBookingTotal();
+      document.getElementById('agendamento').scrollIntoView({ behavior: 'smooth' });
+      showToast('Serviço Selecionado', `${serviceName} adicionado ao seu agendamento!`);
+    }
+
+    // =========================================================================
+    // 3. AGENDAMENTO & INTEGRAÇÃO WHATSAPP
+    // =========================================================================
+    function getSelectedBookingDetails() {
+      const checked = Array.from(document.querySelectorAll('.booking-service-cb:checked'));
+      const services = checked.map(cb => cb.value);
+      const total = checked.reduce((acc, cb) => acc + parseFloat(cb.dataset.price || 0), 0);
+      const name = document.getElementById('client-name').value.trim();
+      const phone = document.getElementById('client-phone').value.trim();
+      const date = document.getElementById('booking-date').value;
+      const manualText = document.getElementById('booking-time-manual').value.trim();
+      const pickerVal = document.getElementById('booking-time').value;
+      const time = /^([01]\d|2[0-3]):([0-5]\d)$/.test(manualText) ? manualText : (manualText || pickerVal);
+      return { services, total, name, phone, date, time };
+    }
+
+    function handleBookingSubmit(e) {
+      e.preventDefault();
+      const details = getSelectedBookingDetails();
+      if (details.services.length === 0) {
+        showToast('Atenção', 'Selecione pelo menos 1 serviço da lista.', true);
+        return;
+      }
+      if (!details.time) {
+        showToast('Horário Obrigatório', 'Informe o horário desejado para o corte.', true);
+        return;
+      }
+
+      const bookings = JSON.parse(localStorage.getItem('neguin_bookings') || '[]');
+      bookings.unshift({
+        id: Date.now(),
+        ...details,
+        status: 'Pendente'
+      });
+      localStorage.setItem('neguin_bookings', JSON.stringify(bookings));
+
+      // Também registra na agenda manual do barbeiro como Reservado
+      const agenda = JSON.parse(localStorage.getItem('neguin_manual_agenda') || '[]');
+      agenda.unshift({
+        id: Date.now() + 1,
+        date: details.date,
+        time: details.time,
+        client: `${details.name} (${details.services.join(' + ')})`,
+        status: 'Reservado'
+      });
+      localStorage.setItem('neguin_manual_agenda', JSON.stringify(agenda));
+
+      showToast('Horário Reservado!', `Agendamento confirmado para ${details.name} às ${details.time}.`);
+      renderAdminBookings();
+      renderManualAgenda();
+    }
+
+    function sendBookingToWhatsApp() {
+      const details = getSelectedBookingDetails();
+      if (details.services.length === 0) {
+        showToast('Selecione um serviço', 'Escolha pelo menos um corte ou serviço antes de enviar.', true);
+        return;
+      }
+      const clientName = details.name || 'Cliente';
+      const formattedDate = details.date ? details.date.split('-').reverse().join('/') : 'Hoje';
+      const message = `Salve *NEGUIN DO CORTE*! 💈✂️\n\nQuero agendar um horário:\n👤 *Cliente:* ${clientName}\n🔥 *Serviços:* ${details.services.join(', ')}\n📅 *Data:* ${formattedDate}\n⏰ *Horário:* ${details.time}\n💰 *Valor Total:* ${formatBRL(details.total)}`;
+
+      const url = `https://wa.me/${BARBERSHOP_PHONE}?text=${encodeURIComponent(message)}`;
+      window.open(url, '_blank', 'noopener,noreferrer');
+    }
+
+    // =========================================================================
+    // 4. PAINEL FINANCEIRO COMPLETO (LOCALSTORAGE + GRÁFICOS)
+    // =========================================================================
+    const DEFAULT_TRANSACTIONS = [
+      { id: 101, type: 'income', category: 'Nevou', description: 'Nevou - Lucas Almeida', amount: 90.00, method: 'Pix', date: new Date().toLocaleDateString('pt-BR') },
+      { id: 102, type: 'income', category: 'Reflexo', description: 'Reflexo - Gabriel Santos', amount: 85.00, method: 'Dinheiro', date: new Date().toLocaleDateString('pt-BR') },
+      { id: 103, type: 'income', category: 'Corte + Navalhado', description: 'Corte + Navalhado - Matheus', amount: 35.00, method: 'Pix', date: new Date().toLocaleDateString('pt-BR') },
+      { id: 104, type: 'income', category: 'Corte + Sobrancelha', description: 'Corte + Sobrancelha - Kauã', amount: 30.00, method: 'Cartão', date: new Date().toLocaleDateString('pt-BR') },
+      { id: 105, type: 'expense', category: 'Material', description: 'Pó Descolorante & Água Oxigenada', amount: 45.00, method: 'Pix', date: new Date().toLocaleDateString('pt-BR') }
+    ];
+
+    function initFinanceData() {
+      if (!localStorage.getItem('neguin_finance_tx')) {
+        localStorage.setItem('neguin_finance_tx', JSON.stringify(DEFAULT_TRANSACTIONS));
+      }
+      if (!localStorage.getItem('neguin_manual_agenda')) {
+        const todayISO = new Date().toISOString().split('T')[0];
+        localStorage.setItem('neguin_manual_agenda', JSON.stringify([
+          { id: 1, date: todayISO, time: '10:30', client: 'Horário Disponível', status: 'Liberado' },
+          { id: 2, date: todayISO, time: '14:15', client: 'Lucas Almeida (Nevou)', status: 'Reservado' },
+          { id: 3, date: todayISO, time: '18:45', client: 'Intervalo / Pausa', status: 'Bloqueado' }
+        ]));
+      }
+    }
+
+    function resetFinanceDemoData() {
+      localStorage.setItem('neguin_finance_tx', JSON.stringify(DEFAULT_TRANSACTIONS));
+      renderFinanceDashboard();
+      showToast('Dados Restaurados', 'Os lançamentos de demonstração foram recarregados.');
+    }
+
+    function openAdminModal() {
+      document.getElementById('admin-modal').classList.remove('hidden');
+      const todayISO = new Date().toISOString().split('T')[0];
+      const slotDateEl = document.getElementById('manual-slot-date');
+      if (slotDateEl && !slotDateEl.value) slotDateEl.value = todayISO;
+      renderFinanceDashboard();
+      renderAdminBookings();
+      renderManualAgenda();
+    }
+
+    function closeAdminModal() {
+      document.getElementById('admin-modal').classList.add('hidden');
+    }
+
+    function unlockAdminPanel(e) {
+      e.preventDefault();
+      const pass = document.getElementById('admin-password-input').value;
+      if (pass === '1234') {
+        document.getElementById('admin-login-screen').classList.add('hidden');
+        document.getElementById('admin-dashboard-content').classList.remove('hidden');
+        renderFinanceDashboard();
+        renderAdminBookings();
+        renderManualAgenda();
+      } else {
+        showToast('Senha Incorreta', 'Use 1234 para acessar o painel.', true);
+      }
+    }
+
+    // =========================================================================
+    // CONTROLE MANUAL DE HORÁRIOS & AGENDA DO BARBEIRO
+    // =========================================================================
+    function addManualAgendaSlot(e) {
+      e.preventDefault();
+      const date = document.getElementById('manual-slot-date').value;
+      const time = document.getElementById('manual-slot-time').value.trim();
+      const client = document.getElementById('manual-slot-client').value.trim();
+      const status = document.getElementById('manual-slot-status').value;
+
+      if (!date || !time || !client) return;
+
+      const agenda = JSON.parse(localStorage.getItem('neguin_manual_agenda') || '[]');
+      agenda.unshift({
+        id: Date.now(),
+        date,
+        time,
+        client,
+        status
+      });
+      localStorage.setItem('neguin_manual_agenda', JSON.stringify(agenda));
+
+      document.getElementById('manual-slot-time').value = '';
+      document.getElementById('manual-slot-client').value = '';
+      renderManualAgenda();
+      showToast('Horário Adicionado', `${time} (${status}) salvo na agenda.`);
+    }
+
+    function cycleManualSlotStatus(id) {
+      const order = ['Liberado', 'Reservado', 'Bloqueado'];
+      const agenda = JSON.parse(localStorage.getItem('neguin_manual_agenda') || '[]');
+      const slot = agenda.find(item => item.id === id);
+      if (!slot) return;
+      const nextIdx = (order.indexOf(slot.status) + 1) % order.length;
+      slot.status = order[nextIdx];
+      localStorage.setItem('neguin_manual_agenda', JSON.stringify(agenda));
+      renderManualAgenda();
+    }
+
+    function editManualSlotTime(id) {
+      const agenda = JSON.parse(localStorage.getItem('neguin_manual_agenda') || '[]');
+      const slot = agenda.find(item => item.id === id);
+      if (!slot) return;
+      const inputEl = document.getElementById(`edit-time-${id}`);
+      const obsEl = document.getElementById(`edit-obs-${id}`);
+      if (inputEl && inputEl.value.trim()) slot.time = inputEl.value.trim();
+      if (obsEl && obsEl.value.trim()) slot.client = obsEl.value.trim();
+      localStorage.setItem('neguin_manual_agenda', JSON.stringify(agenda));
+      renderManualAgenda();
+      showToast('Horário Atualizado', `Agenda salva para ${slot.time}.`);
+    }
+
+    function deleteManualSlot(id) {
+      let agenda = JSON.parse(localStorage.getItem('neguin_manual_agenda') || '[]');
+      agenda = agenda.filter(item => item.id !== id);
+      localStorage.setItem('neguin_manual_agenda', JSON.stringify(agenda));
+      renderManualAgenda();
+      showToast('Removido', 'Horário removido da agenda.');
+    }
+
+    function renderManualAgenda() {
+      const container = document.getElementById('manual-agenda-list');
+      if (!container) return;
+
+      const filterDate = document.getElementById('agenda-filter-date')?.value || '';
+      let agenda = JSON.parse(localStorage.getItem('neguin_manual_agenda') || '[]');
+
+      if (filterDate) {
+        agenda = agenda.filter(item => item.date === filterDate);
+      }
+
+      agenda.sort((a, b) => `${a.date} ${a.time}`.localeCompare(`${b.date} ${b.time}`));
+
+      if (agenda.length === 0) {
+        container.innerHTML = '<p class="text-xs text-slate-500 col-span-full">Nenhum horário manual cadastrado para este filtro.</p>';
+        return;
+      }
+
+      container.innerHTML = '';
+      agenda.forEach(item => {
+        const badgeStyle =
+          item.status === 'Liberado'
+            ? 'bg-emerald-500/20 text-emerald-400 border-emerald-500/40'
+            : item.status === 'Reservado'
+            ? 'bg-electric/25 text-neonblue border-neonblue/40'
+            : 'bg-barberred/20 text-barberred border-barberred/40';
+
+        const formattedDate = item.date ? item.date.split('-').reverse().join('/') : '';
+
+        container.innerHTML += `
+          <div class="p-3.5 rounded-xl bg-asphalt border border-white/10 space-y-2.5">
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-[11px] text-slate-400 font-semibold">${formattedDate}</span>
+              <button
+                type="button"
+                onclick="cycleManualSlotStatus(${item.id})"
+                title="Clique para alternar status (Liberado / Reservado / Bloqueado)"
+                class="px-2.5 py-0.5 rounded-lg border text-[11px] font-bold uppercase ${badgeStyle} transition"
+              >
+                ${item.status}
+              </button>
+            </div>
+            <div class="flex items-center gap-2">
+              <input
+                type="text"
+                id="edit-time-${item.id}"
+                value="${item.time}"
+                maxlength="5"
+                class="w-20 px-2.5 py-1.5 rounded-lg bg-surface border border-white/15 text-sm font-display font-bold text-neonblue text-center"
+              />
+              <input
+                type="text"
+                id="edit-obs-${item.id}"
+                value="${item.client}"
+                class="flex-1 px-2.5 py-1.5 rounded-lg bg-surface border border-white/15 text-xs text-white"
+              />
+            </div>
+            <div class="flex items-center justify-end gap-2 pt-1">
+              <button
+                type="button"
+                onclick="editManualSlotTime(${item.id})"
+                class="px-2.5 py-1 rounded-lg bg-electric/20 hover:bg-electric text-neonblue hover:text-white text-[11px] font-bold transition"
+              >
+                <i class="fa-solid fa-floppy-disk mr-1"></i>Salvar Edição
+              </button>
+              <button
+                type="button"
+                onclick="deleteManualSlot(${item.id})"
+                class="px-2.5 py-1 rounded-lg bg-white/5 hover:bg-barberred text-slate-400 hover:text-white text-[11px] font-bold transition"
+              >
+                Excluir
+              </button>
+            </div>
+          </div>
+        `;
+      });
+    }
+
+    function toggleTxTypeFields() {
+      const type = document.querySelector('input[name="tx-type"]:checked').value;
+      const serviceWrap = document.getElementById('tx-service-select-wrap');
+      const descInput = document.getElementById('tx-description');
+      const amountInput = document.getElementById('tx-amount');
+
+      if (type === 'income') {
+        serviceWrap.classList.remove('hidden');
+        applyPresetServicePrice();
+      } else {
+        serviceWrap.classList.add('hidden');
+        descInput.value = '';
+        descInput.placeholder = 'Ex: Compra de Lâminas / Energia';
+        amountInput.value = '';
+      }
+    }
+
+    function applyPresetServicePrice() {
+      const select = document.getElementById('tx-service-preset');
+      const selectedOption = select.options[select.selectedIndex];
+      if (selectedOption) {
+        document.getElementById('tx-amount').value = parseFloat(selectedOption.dataset.price).toFixed(2);
+        document.getElementById('tx-description').value = `${selectedOption.value} - Atendimento`;
+      }
+    }
+
+    function addFinanceTransaction(e) {
+      e.preventDefault();
+      const type = document.querySelector('input[name="tx-type"]:checked').value;
+      const description = document.getElementById('tx-description').value.trim();
+      const amount = parseFloat(document.getElementById('tx-amount').value);
+      const method = document.getElementById('tx-method').value;
+      const category = type === 'income'
+        ? document.getElementById('tx-service-preset').value
+        : 'Despesa';
+
+      if (!description || isNaN(amount) || amount <= 0) return;
+
+      const transactions = JSON.parse(localStorage.getItem('neguin_finance_tx') || '[]');
+      transactions.unshift({
+        id: Date.now(),
+        type,
+        category,
+        description,
+        amount,
+        method,
+        date: new Date().toLocaleDateString('pt-BR')
+      });
+
+      localStorage.setItem('neguin_finance_tx', JSON.stringify(transactions));
+      renderFinanceDashboard();
+      showToast('Lançamento Salvo!', `${type === 'income' ? 'Entrada' : 'Saída'} de ${formatBRL(amount)} registrada.`);
+    }
+
+    function deleteTransaction(id) {
+      let transactions = JSON.parse(localStorage.getItem('neguin_finance_tx') || '[]');
+      transactions = transactions.filter(t => t.id !== id);
+      localStorage.setItem('neguin_finance_tx', JSON.stringify(transactions));
+      renderFinanceDashboard();
+      showToast('Removido', 'Movimentação excluída do extrato.');
+    }
+
+    function renderFinanceDashboard(filter = 'all') {
+      const transactions = JSON.parse(localStorage.getItem('neguin_finance_tx') || '[]');
+
+      let totalIncome = 0;
+      let totalExpense = 0;
+      let incomeCount = 0;
+      const categoryTotals = {};
+
+      transactions.forEach(tx => {
+        if (tx.type === 'income') {
+          totalIncome += tx.amount;
+          incomeCount++;
+          categoryTotals[tx.category] = (categoryTotals[tx.category] || 0) + tx.amount;
+        } else {
+          totalExpense += tx.amount;
+        }
+      });
+
+      const netProfit = totalIncome - totalExpense;
+      const avgTicket = incomeCount > 0 ? totalIncome / incomeCount : 0;
+
+      document.getElementById('kpi-income').textContent = formatBRL(totalIncome);
+      document.getElementById('kpi-count').textContent = `${incomeCount} atendimentos registrados`;
+      document.getElementById('kpi-expense').textContent = formatBRL(totalExpense);
+      document.getElementById('kpi-profit').textContent = formatBRL(netProfit);
+      document.getElementById('kpi-ticket').textContent = formatBRL(avgTicket);
+
+      // Gráfico de Barras por Serviço
+      const chartContainer = document.getElementById('finance-chart-bars');
+      chartContainer.innerHTML = '';
+      const entries = Object.entries(categoryTotals).sort((a, b) => b[1] - a[1]);
+      if (entries.length === 0) {
+        chartContainer.innerHTML = '<p class="text-xs text-slate-500">Nenhuma entrada registrada ainda.</p>';
+      } else {
+        const maxVal = entries[0][1];
+        entries.forEach(([cat, val]) => {
+          const pct = Math.max(8, Math.round((val / maxVal) * 100));
+          chartContainer.innerHTML += `
+            <div>
+              <div class="flex justify-between text-xs font-semibold mb-1">
+                <span class="text-slate-200">${cat}</span>
+                <span class="text-neonblue">${formatBRL(val)}</span>
+              </div>
+              <div class="w-full h-2.5 bg-asphalt rounded-full overflow-hidden">
+                <div class="h-full bg-gradient-to-r from-electric to-neonblue rounded-full transition-all duration-500" style="width: ${pct}%"></div>
+              </div>
+            </div>
+          `;
+        });
+      }
+
+      // Tabela de Extrato
+      const tbody = document.getElementById('finance-transactions-tbody');
+      tbody.innerHTML = '';
+      const filtered = filter === 'all' ? transactions : transactions.filter(t => t.type === filter);
+
+      filtered.forEach(tx => {
+        const isInc = tx.type === 'income';
+        tbody.innerHTML += `
+          <tr class="hover:bg-white/5 transition">
+            <td class="py-3 px-3 text-slate-400 text-xs">${tx.date}</td>
+            <td class="py-3 px-3 font-medium text-white">${tx.description}</td>
+            <td class="py-3 px-3 text-xs text-slate-300">${tx.method}</td>
+            <td class="py-3 px-3 text-right font-display font-bold ${isInc ? 'text-emerald-400' : 'text-barberred'}">
+              ${isInc ? '+' : '-'} ${formatBRL(tx.amount)}
+            </td>
+            <td class="py-3 px-3 text-center">
+              <button onclick="deleteTransaction(${tx.id})" class="text-slate-500 hover:text-barberred transition" title="Excluir">
+                <i class="fa-solid fa-trash-can"></i>
+              </button>
+            </td>
+          </tr>
+        `;
+      });
+    }
+
+    function renderAdminBookings() {
+      const bookings = JSON.parse(localStorage.getItem('neguin_bookings') || '[]');
+      const container = document.getElementById('admin-bookings-list');
+      const badge = document.getElementById('pending-bookings-badge');
+      badge.textContent = bookings.length;
+
+      if (bookings.length === 0) {
+        container.innerHTML = '<p class="text-xs text-slate-500">Nenhum agendamento online pendente no momento.</p>';
+        return;
+      }
+
+      container.innerHTML = '';
+      bookings.forEach(b => {
+        container.innerHTML += `
+          <div class="p-3 rounded-xl bg-asphalt border border-white/10 flex items-center justify-between gap-3">
+            <div>
+              <p class="text-sm font-bold text-white">${b.name} <span class="text-xs text-neonblue">(${b.time})</span></p>
+              <p class="text-xs text-slate-400">${b.services.join(', ')} • ${formatBRL(b.total)}</p>
+            </div>
+            <button
+              onclick="completeBookingToCash(${b.id})"
+              class="px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold shrink-0 transition"
+            >
+              Concluir & Lançar
+            </button>
+          </div>
+        `;
+      });
+    }
+
+    function completeBookingToCash(bookingId) {
+      let bookings = JSON.parse(localStorage.getItem('neguin_bookings') || '[]');
+      const target = bookings.find(b => b.id === bookingId);
+      if (!target) return;
+
+      const transactions = JSON.parse(localStorage.getItem('neguin_finance_tx') || '[]');
+      transactions.unshift({
+        id: Date.now(),
+        type: 'income',
+        category: target.services[0] || 'Corte',
+        description: `${target.services.join(' + ')} - ${target.name}`,
+        amount: target.total,
+        method: 'Pix',
+        date: new Date().toLocaleDateString('pt-BR')
+      });
+      localStorage.setItem('neguin_finance_tx', JSON.stringify(transactions));
+
+      bookings = bookings.filter(b => b.id !== bookingId);
+      localStorage.setItem('neguin_bookings', JSON.stringify(bookings));
+
+      renderAdminBookings();
+      renderFinanceDashboard();
+      showToast('Atendimento Concluído!', `${formatBRL(target.total)} lançado automaticamente no caixa.`);
+    }
+
+    // =========================================================================
+    // 5. FILTRO DE GALERIA, LIGHTBOX, MENU MOBILE & TOAST
+    // =========================================================================
+    function filterGallery(category, btnEl) {
+      document.querySelectorAll('.filter-btn').forEach(btn => {
+        btn.classList.remove('bg-electric', 'text-white', 'shadow-neon');
+        btn.classList.add('bg-asphalt', 'text-slate-300');
+      });
+      btnEl.classList.remove('bg-asphalt', 'text-slate-300');
+      btnEl.classList.add('bg-electric', 'text-white', 'shadow-neon');
+
+      document.querySelectorAll('.gallery-item').forEach(item => {
+        if (category === 'todos' || item.dataset.category === category) {
+          item.classList.remove('hidden');
+        } else {
+          item.classList.add('hidden');
+        }
+      });
+    }
+
+    function openLightbox(src, title, desc) {
+      document.getElementById('lightbox-img').src = src;
+      document.getElementById('lightbox-title').textContent = title;
+      document.getElementById('lightbox-desc').textContent = desc;
+      document.getElementById('lightbox-modal').classList.remove('hidden');
+    }
+
+    function closeLightbox() {
+      document.getElementById('lightbox-modal').classList.add('hidden');
+    }
+
+    function toggleMobileMenu() {
+      document.getElementById('mobile-menu').classList.toggle('hidden');
+    }
+
+    let toastTimeout;
+    function showToast(title, msg, isError = false) {
+      const box = document.getElementById('toast-box');
+      const icon = document.getElementById('toast-icon');
+      document.getElementById('toast-title').textContent = title;
+      document.getElementById('toast-msg').textContent = msg;
+
+      if (isError) {
+        icon.className = 'w-9 h-9 rounded-xl bg-barberred/20 text-barberred flex items-center justify-center shrink-0 mt-0.5';
+        icon.innerHTML = '<i class="fa-solid fa-triangle-exclamation"></i>';
+      } else {
+        icon.className = 'w-9 h-9 rounded-xl bg-electric/20 text-neonblue flex items-center justify-center shrink-0 mt-0.5';
+        icon.innerHTML = '<i class="fa-solid fa-check"></i>';
+      }
+
+      box.classList.remove('translate-x-[120%]');
+      clearTimeout(toastTimeout);
+      toastTimeout = setTimeout(hideToast, 4200);
+    }
+
+    function hideToast() {
+      document.getElementById('toast-box').classList.add('translate-x-[120%]');
+    }
+
+    // =========================================================================
+    // 6. EFEITO 3D TILT INTERATIVO NOS CARDS
+    // =========================================================================
+    function initTiltCards() {
+      const cards = document.querySelectorAll('.tilt-card');
+      cards.forEach(card => {
+        card.addEventListener('mousemove', (e) => {
+          const rect = card.getBoundingClientRect();
+          const x = e.clientX - rect.left;
+          const y = e.clientY - rect.top;
+          const centerX = rect.width / 2;
+          const centerY = rect.height / 2;
+          const rotateX = ((y - centerY) / centerY) * -7;
+          const rotateY = ((x - centerX) / centerX) * 7;
+          card.style.transform = `perspective(1000px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) scale3d(1.02, 1.02, 1.02)`;
+        });
+        card.addEventListener('mouseleave', () => {
+          card.style.transform = 'perspective(1000px) rotateX(0deg) rotateY(0deg) scale3d(1, 1, 1)';
+        });
+      });
+    }
+
+    // =========================================================================
+    // 7. CENÁRIO 3D THREE.JS (BARBER POLES GIRATÓRIOS + PARTÍCULAS NEON)
+    // =========================================================================
+    function initThreeJSHero() {
+      const container = document.getElementById('hero-canvas-container');
+      if (!container || typeof THREE === 'undefined') return;
+
+      try {
+        const scene = new THREE.Scene();
+        const camera = new THREE.PerspectiveCamera(45, container.clientWidth / container.clientHeight, 0.1, 100);
+        camera.position.set(0, 0, 14);
+
+        const renderer = new THREE.WebGLRenderer({ alpha: true, antialias: true });
+        renderer.setSize(container.clientWidth, container.clientHeight);
+        renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+        container.appendChild(renderer.domElement);
+
+        // Iluminação Dramática Azul Elétrico, Vermelha e Prata
+        const ambientLight = new THREE.AmbientLight(0xffffff, 0.7);
+        scene.add(ambientLight);
+
+        const blueLight = new THREE.PointLight(0x00a2ff, 2.8, 30);
+        blueLight.position.set(-6, 4, 8);
+        scene.add(blueLight);
+
+        const redLight = new THREE.PointLight(0xe6192e, 1.8, 25);
+        redLight.position.set(7, -3, 6);
+        scene.add(redLight);
+
+        const topLight = new THREE.DirectionalLight(0xffffff, 1.2);
+        topLight.position.set(0, 10, 10);
+        scene.add(topLight);
+
+        // Textura procedural helicoidal do Barber Pole (Vermelho, Branco e Azul)
+        function createBarberPoleTexture() {
+          const canvas = document.createElement('canvas');
+          canvas.width = 256;
+          canvas.height = 256;
+          const ctx = canvas.getContext('2d');
+
+          ctx.fillStyle = '#ffffff';
+          ctx.fillRect(0, 0, 256, 256);
+
+          ctx.save();
+          ctx.translate(128, 128);
+          ctx.rotate(-Math.PI / 4);
+          ctx.translate(-256, -256);
+
+          const stripeW = 32;
+          for (let x = -256; x < 768; x += stripeW * 4) {
+            ctx.fillStyle = '#e6192e';
+            ctx.fillRect(x, -256, stripeW, 1024);
+            ctx.fillStyle = '#0055ff';
+            ctx.fillRect(x + stripeW * 2, -256, stripeW, 1024);
+          }
+          ctx.restore();
+
+          const tex = new THREE.CanvasTexture(canvas);
+          tex.wrapS = THREE.RepeatWrapping;
+          tex.wrapT = THREE.RepeatWrapping;
+          return tex;
+        }
+
+        const poleTexture = createBarberPoleTexture();
+
+        function buildBarberPole(xPos, yPos, zPos, scale = 1) {
+          const group = new THREE.Group();
+
+          // Cilindro central com listras
+          const cylGeo = new THREE.CylinderGeometry(0.65, 0.65, 4.2, 32);
+          const cylMat = new THREE.MeshStandardMaterial({
+            map: poleTexture,
+            roughness: 0.25,
+            metalness: 0.15
+          });
+          const cylinder = new THREE.Mesh(cylGeo, cylMat);
+          group.add(cylinder);
+
+          // Tampas metálicas cromadas (topo e base)
+          const chromeMat = new THREE.MeshStandardMaterial({
+            color: 0xd4d8e2,
+            metalness: 0.88,
+            roughness: 0.18
+          });
+
+          const capGeo = new THREE.CylinderGeometry(0.78, 0.78, 0.35, 32);
+          const topCap = new THREE.Mesh(capGeo, chromeMat);
+          topCap.position.y = 2.25;
+          group.add(topCap);
+
+          const botCap = new THREE.Mesh(capGeo, chromeMat);
+          botCap.position.y = -2.25;
+          group.add(botCap);
+
+          const sphereGeo = new THREE.SphereGeometry(0.68, 32, 16);
+          const topSphere = new THREE.Mesh(sphereGeo, chromeMat);
+          topSphere.position.y = 2.45;
+          group.add(topSphere);
+
+          const botSphere = new THREE.Mesh(sphereGeo, chromeMat);
+          botSphere.position.y = -2.45;
+          group.add(botSphere);
+
+          // Anel neon azul ao redor
+          const ringGeo = new THREE.TorusGeometry(1.15, 0.035, 16, 64);
+          const ringMat = new THREE.MeshBasicMaterial({ color: 0x00a2ff });
+          const ring = new THREE.Mesh(ringGeo, ringMat);
+          ring.rotation.x = Math.PI / 2.4;
+          group.add(ring);
+
+          group.position.set(xPos, yPos, zPos);
+          group.scale.setScalar(scale);
+          scene.add(group);
+          return { group, cylinder, ring };
+        }
+
+        // Dois postes 3D nas laterais do cenário
+        const leftPole = buildBarberPole(-6.2, 0.2, -1.5, 0.95);
+        const rightPole = buildBarberPole(6.4, -0.4, -2.2, 0.85);
+
+        // Partículas flutuantes azul elétrico e prata
+        const particlesCount = 140;
+        const posArray = new Float32Array(particlesCount * 3);
+        for (let i = 0; i < particlesCount * 3; i++) {
+          posArray[i] = (Math.random() - 0.5) * 24;
+        }
+        const particlesGeo = new THREE.BufferGeometry();
+        particlesGeo.setAttribute('position', new THREE.BufferAttribute(posArray, 3));
+        const particlesMat = new THREE.PointsMaterial({
+          size: 0.09,
+          color: 0x00a2ff,
+          transparent: true,
+          opacity: 0.75
+        });
+        const particlesMesh = new THREE.Points(particlesGeo, particlesMat);
+        scene.add(particlesMesh);
+
+        // Interação com mouse e toque
+        let targetRotX = 0;
+        let targetRotY = 0;
+        let isDragging = false;
+        let prevX = 0;
+        let prevY = 0;
+
+        window.addEventListener('mousemove', (e) => {
+          const nx = (e.clientX / window.innerWidth) * 2 - 1;
+          const ny = (e.clientY / window.innerHeight) * 2 - 1;
+          targetRotY = nx * 0.35;
+          targetRotX = ny * 0.2;
+        });
+
+        container.addEventListener('mousedown', (e) => {
+          isDragging = true;
+          prevX = e.clientX;
+          prevY = e.clientY;
+        });
+        window.addEventListener('mouseup', () => { isDragging = false; });
+        window.addEventListener('mousemove', (e) => {
+          if (!isDragging) return;
+          leftPole.group.rotation.y += (e.clientX - prevX) * 0.01;
+          rightPole.group.rotation.y += (e.clientX - prevX) * 0.01;
+          prevX = e.clientX;
+          prevY = e.clientY;
+        });
+
+        // Responsividade ao redimensionar janela
+        window.addEventListener('resize', () => {
+          if (!container) return;
+          camera.aspect = container.clientWidth / container.clientHeight;
+          camera.updateProjectionMatrix();
+          renderer.setSize(container.clientWidth, container.clientHeight);
+        });
+
+        // Loop de animação
+        const clock = new THREE.Clock();
+        function animate() {
+          requestAnimationFrame(animate);
+          const elapsed = clock.getElapsedTime();
+
+          // Rotação contínua dos cilindros
+          leftPole.cylinder.rotation.y += 0.028;
+          rightPole.cylinder.rotation.y -= 0.025;
+
+          leftPole.ring.rotation.z = elapsed * 0.6;
+          rightPole.ring.rotation.z = -elapsed * 0.6;
+
+          // Flutuação suave
+          leftPole.group.position.y = Math.sin(elapsed * 1.4) * 0.25;
+          rightPole.group.position.y = Math.cos(elapsed * 1.3) * 0.25 - 0.3;
+
+          particlesMesh.rotation.y = elapsed * 0.04;
+
+          scene.rotation.y += (targetRotY - scene.rotation.y) * 0.05;
+          scene.rotation.x += (targetRotX - scene.rotation.x) * 0.05;
+
+          renderer.render(scene, camera);
+        }
+
+        animate();
+      } catch (err) {
+        console.warn('WebGL fallback ativo:', err);
+      }
+    }
+
+    // =========================================================================
+    // INICIALIZAÇÃO NO WINDOW LOAD
+    // =========================================================================
+    window.addEventListener('load', () => {
+      document.getElementById('current-year').textContent = new Date().getFullYear();
+      initFinanceData();
+      renderCatalogAndBooking();
+      applyPresetServicePrice();
+      initTiltCards();
+      initThreeJSHero();
+    });
+  </script>
+</body>
+</html>
